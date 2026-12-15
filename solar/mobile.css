@@ -1,0 +1,188 @@
+#boot11{font-family:system-ui,sans-serif;color:#102f4b;padding:24px;margin:15vh auto 1rem;max-width:470px;font-size:16px;line-height:1.55}
+#boot11 p{margin:12px 0;font-size:16px}#boot11 a{display:inline-block;background:#096d62;color:white;font-weight:650;padding:12px 17px;border-radius:10px;text-decoration:none}
+body.loading11>header,body.loading11>main{display:none!important}
+#mobile11,#more11,#shelf11{display:none}button,summary,a,select{touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+select,#roof select,#project10 select,#studio9 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' width='14' height='14' fill='none' stroke='%233d5b79' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E")!important;background-size:14px 14px!important;background-position:right 9px center!important;background-repeat:no-repeat!important;padding-right:28px!important}
+@media screen and (max-width:870px){
+ :root{--sticky11:67px;scroll-padding-top:var(--sticky11);scroll-padding-bottom:16px}
+ body{padding-bottom:env(safe-area-inset-bottom);background:#f2f6fa}
+ header nav{width:100%;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 11px max(14px,env(safe-area-inset-left));gap:6px}
+ header .brand{font-size:17px;gap:7px;line-height:1.15;white-space:nowrap}
+ header .brand small{font-size:10px;letter-spacing:1.3px;margin-top:4px;text-transform:none}
+ header .brand svg{width:33px}
+ header .actions{gap:7px;flex-wrap:nowrap}
+ header nav .actions button{font-size:14px;padding:8px 12px;min-height:44px;white-space:nowrap}
+ #mobile11{position:sticky;z-index:100;top:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px max(10px,env(safe-area-inset-right)) 5px max(10px,env(safe-area-inset-left));background:white;box-shadow:0 1px 3px #1837501c}
+ #mobile11 button{min-width:0;min-height:49px;display:flex;gap:4px;align-items:center;justify-content:center;font-size:14px;flex-direction:column;border:none;background:none;color:#4d657b;border-radius:9px;font-weight:600;line-height:1.13;padding:5px 2px}
+ #mobile11 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+ #mobile11 button[aria-pressed=true],#mobile11 button[aria-expanded=true]{background:#e2f5ef;color:#006858}
+ #mobile11 #more11:not([hidden]){display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px 0}
+ #mobile11 #more11 button{background:#edf3f9;min-height:45px;color:#143a5e;line-height:1.3}
+ #mobile11 #more11 button[aria-pressed=true]{background:#143a5e;color:white}
+ body.wide9 #mobile11,main>.switch{display:none!important}
+ main.wrap{width:auto;max-width:750px;margin:auto;padding:12px max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+ .lead{margin:0 0 12px}.lead h1{font-size:21px}.lead #pTag{display:block;font-size:14px;max-width:82vw}.lead #leadPV{display:none}
+ body[data-screen="projectTab"] .lead{display:none}
+ #notice:not(:empty){width:100%;background:#e2f4ee;border-radius:8px;padding:10px 14px;font-size:14px}
+ #pState:not([hidden]){font-size:14px;overflow-wrap:anywhere}
+ main button:not(#save),main summary,#project10 .side10 button,#studio9 .top9 button,#studio9 .tools9 button,#studio9 #dPlus,#studio9 #dMinus,#project10 .item10 button{min-height:44px}
+ main input:not([type=checkbox]):not([type=range]):not([type=file]),main select,main textarea,#project10 .item10 input,#project10 .item10 select,#roof select,#studio9 select,#studio9 #dSpeed{font-size:16px!important;min-width:0}
+ main select{min-height:44px}
+ .entry{min-height:44px;min-width:0}
+ main summary{align-items:center;line-height:1.4;gap:8px}
+ main input[type=range]{min-height:30px}
+ main label,#roof label,#project10 label,#project10 .item10 label span{font-size:14px}
+ .layout>*,.stack,.panel,.pair>*,.row>div{min-width:0}
+ .panel p,.panel b,article h2,#pCover h2,.row{overflow-wrap:anywhere}
+ #project10 .grid10,#project10 .pile10{gap:12px}
+ #project10 .side10{padding:6px 8px;background:white}
+ #project10 #shelf11{display:inline-flex;align-items:center;gap:8px;border:0;font-size:15px;background:#fff;color:#123653}
+ #project10 #shelf11 svg{width:16px;fill:none;stroke:currentColor;stroke-width:2}
+ #project10 #shelf11[aria-expanded=true] svg{transform:rotate(180deg)}
+ #project10 #shelf11[aria-expanded=false]~#shelfBody11{display:none}
+ #project10 #shelf11[aria-expanded=false] + #shelfBody11{display:none}
+ #project10 .side10:not(.open11) #shelfBody11,#project10 .side10 #shelfTitle11{display:none}
+ #project10 #pCount{font-size:15px}
+ #project10 .side10 #shelfBody11{padding:0 4px 8px}
+ #project10 .side10 #pNew{padding:8px 14px;font-size:14px}
+ #project10 .side10 button{font-size:14px}
+ #project10 .side10 .sub10,#project10 .sub10{font-size:14px}
+ #project10 #pList{display:grid;grid-template-columns:1fr;max-height:195px;overflow:auto}
+ #project10 #pList button{padding:9px 11px}#pList small{display:inline-block;margin:4px 10px 0 0}
+ #project10 .hero10{grid-template-columns:minmax(0,1fr) 35%;border-radius:15px;background:#102f4b;position:relative}
+ #project10 #pCover{padding:19px 0 17px 17px;gap:7px;position:relative;z-index:1;pointer-events:none}
+ #pCover .bar10{pointer-events:auto;width:calc(145% - 12px);gap:8px;margin-top:6px}
+ #pCover .bar10 button{padding:9px 14px}
+ #project10 #pCover small{font-size:12px;letter-spacing:.9px}
+ #project10 #pCover h2{font-size:23px}
+ #project10 #pArt{display:flex;justify-content:center;align-self:start;align-items:center;height:132px;background:transparent;overflow:hidden;border-radius:0;margin-right:1px}
+ #project10 #pArt svg{height:auto;width:108%;max-width:none;flex:none}
+ #project10 #pArt svg>rect,#project10 #pArt svg>text,#project10 #pArt svg>g[transform],#project10 #pArt svg>path,#project10 #pArt svg>g[clip-path]>path:first-child,#project10 #pArt svg>g[clip-path]>path:nth-child(2){display:none}
+ #project10 .nums10{gap:6px}
+ #project10 .nums10>div{padding:11px 8px}#project10 .nums10 small{font-size:12px}
+ #project10 .nums10 b{font-size:clamp(15px,4.1vw,20px);line-height:1.3}
+ #project10 .tabs10{flex-wrap:nowrap;gap:4px;justify-content:space-between}
+ #project10 .tabs10 button{padding:8px 3px;font-size:14px;line-height:1.2}
+ #project10 .tabs10 button[aria-pressed=true]{font-weight:700}
+ #project10 .note10{font-size:14px}
+ #project10 .fields10{grid-template-columns:1fr}
+ #project10 .item10{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.1fr);gap:8px}
+ #project10 .item10.title10{display:none}
+ #project10 .item10>div:first-child{grid-column:1/-1}
+ #project10 .item10 label span{display:block}
+ #project10 .item10 .num10{align-self:end}
+ #project10 .item10 b.num10,#project10 .item10 label.num10 b{min-height:44px;display:flex;align-items:center;justify-content:flex-end}
+ #project10 .item10 input{min-height:44px}
+ #project10 .item10 input[data-k=qty]::placeholder{font-size:16px}
+ #project10 .item10 input[type=number]{padding:7px 4px}
+ #project10 .item10 .small10{font-size:13px}
+ #project10 .extra10 input[data-k=unit]{width:72px}
+ #project10 #pRows .item10>div b{font-size:15px}
+ #project10 .paper10{grid-template-columns:1fr}
+ #project10 .paper10 p{font-size:15px}
+ #project10 .paper10>article button{min-height:48px;font-size:16px}
+ #studio9 .mode9 button{padding:6px 10px;font-size:14px}
+ #studio9 .tools9{display:grid;gap:6px;grid-template-columns:1fr 1fr 44px 44px}
+ #studio9 #dPlus,#studio9 #dMinus{width:44px}
+ #studio9 .tools9 button{font-size:14px;padding:6px}
+ #studio9 #dHome{grid-column:1/3}#studio9 #dExport{grid-column:3/-1;margin:0;font-size:13px}
+ #studio9 #dSpeed{width:auto;max-width:102px}
+ #studio9 .top9{gap:5px}
+ #studio9 .act9 button{font-size:14px}
+ #studio9 #dPlay{min-width:95px}
+ #roof .shBand button{min-height:0}
+ #roof .shDateRow button{flex:1;padding:7px 3px}
+ #roof .shBarActions button{flex:1 1 130px}
+ #roof .rHead button,#roof .rInfo button{min-height:44px;font-size:14px}
+ #roof .rHead .actions{flex-wrap:wrap}
+ #studio9 #stage9,#studio9 .rPlan{margin:0 -6px}
+ #studio9.wide9 #stage9,#studio9.wide9 .rPlan{margin:0}
+ #roof .sunDock .shMeasure b{font-size:16px}
+ #roof .sunTicks button{min-height:42px}
+}
+@media screen and (max-width:400px){
+ header .brand small{display:none}header nav .actions button{font-size:14px;padding:8px 10px}
+ #project10 .nums10{grid-template-columns:1fr 1fr}#project10 .nums10>div:last-child{grid-column:1/-1;display:flex;justify-content:space-between;gap:4px;align-items:center}
+ #project10 .nums10>div:last-child b{margin:0}
+ #project10 .item10{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr)}
+ #project10 .item10 b.num10{grid-column:1/-1;min-height:25px}
+ #project10 .item10 b.num10:before{content:"Thành tiền";margin-right:auto;font-weight:500;color:#557189}
+ #studio9 .top9{display:grid;grid-template-columns:1fr}
+ #studio9 .mode9 button,#studio9 .act9 #dPlay{flex:1}
+ #studio9 .tools9{grid-template-columns:1fr 1fr 44px 44px}
+ #studio9 .tools9 button{font-size:13px}
+ #project10 .tabs10 button{font-size:13px}
+ #pCover .bar10 button{padding:9px 10px;font-size:14px}
+}
+@media screen and (max-width:355px){
+ #mobile11 button{font-size:13px}
+ header .brand{font-size:15px}
+ header .brand svg{width:24px}
+ header nav .actions button{font-size:13px;padding:7px 9px}
+ #project10 .item10 .extra10 select{min-width:125px}
+ #project10 .tabs10 button{font-size:13px;padding:6px 1px}
+ #roof .rModes button{font-size:12px}
+ #project10 #pCover h2{font-size:20px}
+ #project10 #pCover{padding-left:13px}
+}
+@media print{#mobile11,#shelf11,#boot11{display:none!important}}
+#project10 #pPv{color:#153c5d;background:#f5faff;border-color:#c6d9e8}
+#project10 #pArt{color:#fff}
+@media screen and (max-width:870px){
+ #project10 #pCover small{letter-spacing:0;font-size:12px}
+ #project10 .hero10{grid-template-columns:minmax(0,1fr) 33%}
+ #project10 #pArt svg{width:109%}
+ #project10 #pCover h2{font-size:21px}
+ #project10 #pCover .bar10{flex-wrap:wrap}
+ #project10 #pCover .bar10 button{pointer-events:auto;position:relative;z-index:2}
+ #project10 #pCover{pointer-events:auto}
+ #project10 .side10 #shelf11{font-size:15px}
+ #project10 .item10 .num10>span{font-size:13px;font-weight:600}
+ #project10 .item10 input{margin-top:4px}
+ #roof #studio9 .top9 button,#roof #studio9 .tools9 button,#roof #studio9 .sunTicks button,#roof #studio9 #shToggle,#roof #studio9 #dSpeed{min-height:44px}
+ #roof #studio9 .tools9{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr) 44px 44px}
+ #roof #studio9 .tools9 #dExport{width:auto}
+ #roof #studio9 .tools9 button{padding:5px 2px}
+ #roof #studio9 .mode9{padding:1px}
+ #roof #studio9 .mode9 button{padding:7px 10px}
+ #roof #studio9 #dSpeed{width:96px;min-width:85px}
+ #roof #studio9 #dWide{min-width:44px}
+ #roof #studio9 #dPlay{min-width:108px;padding:8px}
+ #roof .rKey{gap:8px 14px}
+ #studio9 .cam9 label{font-size:14px}
+ #studio9 .rPlan{touch-action:pan-y}
+ #studio9 .rPlan [data-ob]{touch-action:none}
+ #rForm .pair .entry input{width:100%}
+ #studio9.wide9 #stage9{width:auto;max-width:100%;align-self:stretch;margin:0 auto}
+}
+@media screen and (max-width:470px){
+ #roof #studio9 .top9{display:grid;grid-template-columns:1fr;gap:7px}
+ #roof #studio9 .mode9 button{flex:1}
+ #roof #studio9 .mode9 button svg{display:block}
+ #roof #studio9 .act9{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,.9fr) 44px}
+ #roof #studio9 #dSpeed{width:100%}
+ #roof #studio9 #dPlay{min-width:0;font-size:14px}
+ #project10 .hero10{grid-template-columns:minmax(0,1fr) 34%}
+ #project10 .nums10 small{display:block;line-height:1.25}
+}
+@media screen and (max-width:370px){
+ #project10 #pCover small{line-height:1.38}
+ #project10 #pCover h2{font-size:19px}
+ #roof #studio9 #dPlay{font-size:13px;padding:6px 2px}
+ #project10 #pCover .bar10 button{padding:8px 10px}
+ #roof #studio9 .tools9{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) 44px 44px}
+ #roof #studio9 .tools9 button{font-size:12px}
+}
+#files11{border:0;width:min(410px,92%);padding:18px;border-radius:20px;color:#143550;box-shadow:0 12px 40px #0e274444}
+#files11::backdrop{background:#0a2348a8}
+#files11>div:first-child{display:flex;justify-content:space-between;align-items:center;font-size:19px}
+#files11>div:first-child button{width:44px;height:44px;font-size:24px;line-height:1;padding:0;background:#edf4fb;border:none}
+#files11 p{font-size:15px;overflow-wrap:anywhere;margin:10px 0}
+#file11list{display:grid;gap:9px;margin:18px 0 14px}
+#file11list a,#file11list button{padding:13px 10px;border-radius:11px;text-decoration:none;color:#173957;background:#eef4fa;border:none;text-align:center;font-weight:650;font-size:16px}
+#file11list :first-child{background:#057365;color:white}
+@media screen and (max-width:870px){
+ #project10 #pLabel{font-size:12px;letter-spacing:0}
+ #roof #studio9 #dSpeed{max-width:none;padding-left:10px}
+}

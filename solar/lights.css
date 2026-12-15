@@ -1,0 +1,49 @@
+header,.hero10{position:relative;isolation:isolate;overflow:hidden}
+header{background:linear-gradient(112deg,#102640 15%,#12405a 64%,#102640)}
+header nav{position:relative;z-index:1}
+#project10 .hero10{background:radial-gradient(ellipse at 85% 95%,#137675 0,transparent 49%),linear-gradient(125deg,#102d49 20%,#103955 75%,#14516a)}
+#project10 #pCover,#project10 #pArt{z-index:1;position:relative}
+#project10 #pArt{background:transparent;overflow:visible}
+#project10 #pArt svg>rect,#project10 #pArt svg>text,#project10 #pArt svg>g[transform],#project10 #pArt svg>path,#project10 #pArt svg>g[clip-path]>path:first-child,#project10 #pArt svg>g[clip-path]>path:nth-child(2){display:none}
+#project10 #pArt svg{filter:drop-shadow(0 8px 6px #031a3280)}
+#project10 #pArt:focus-visible{outline-offset:-4px}
+header nav #glintSwitch{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0;background:#ffffff0a;border:1px solid #ffffff40;color:#b2c6d9;border-radius:50%;touch-action:manipulation}
+header nav #glintSwitch[aria-pressed=true]{background:#ffcc6424;color:#ffdd8e;border-color:#ffc76c80;box-shadow:inset 0 0 14px #ffca5c1a}
+#glintSwitch svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#glintSwitch[aria-pressed=true] svg path:first-child{fill:#ffce88}
+.sunDust,.sunDust *,.glintBurst,.glintBurst *{pointer-events:none!important;user-select:none}
+.sunDust{position:absolute;inset:0;overflow:hidden;z-index:0;contain:strict}
+html:not(.lit) .sunDust{display:none}
+.sunDust i,.glintBurst i{display:block;position:absolute;width:var(--size);height:var(--size);border-radius:50%;background:var(--hue);box-shadow:0 0 5px var(--hue),0 0 12px var(--hue)}
+.sunDust i{top:105%;opacity:0;animation:loft var(--duration) var(--delay) linear infinite}
+.sunDust i.ray,.glintBurst i.ray{border-radius:0;clip-path:polygon(50% 0,61% 37%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 37%)}
+@keyframes loft{
+ 0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}
+ 20%{opacity:.85}
+ 47%{opacity:.38;transform:translate3d(var(--wind),calc(-.52 * var(--lift)),0) rotate(65deg)}
+ 66%{opacity:1}
+ 100%{opacity:0;transform:translate3d(calc(var(--wind) * .25),calc(-1 * var(--lift)),0) rotate(150deg)}
+}
+.sunDust .haze{position:absolute;width:66%;height:120%;right:-17%;top:-72%;border-radius:50%;background:radial-gradient(ellipse,#ffcd7299,transparent 68%);animation:dawn 9s ease-in-out infinite alternate}
+@keyframes dawn{from{transform:translate3d(6%,0,0);opacity:.6}to{transform:translate3d(-14%,6%,0);opacity:1}}
+.sunDust .trail{position:absolute;right:-5%;width:62%;height:100%;top:3%;overflow:visible;opacity:.92}
+.sunDust .travel{stroke-dasharray:6 94;stroke-dashoffset:6;animation:travel 8s ease-in-out infinite}
+.sunDust .tip{stroke-dasharray:.05 99.95;stroke-dashoffset:0;animation:travelTip 8s ease-in-out infinite}
+.sunDust .late{animation-delay:-4s;animation-duration:10s}
+@keyframes travel{0%{stroke-dashoffset:6;opacity:0}20%,75%{opacity:.85}100%{stroke-dashoffset:-94;opacity:0}}
+@keyframes travelTip{0%{stroke-dashoffset:0;opacity:0}20%,75%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+html.lit #pArt svg{animation:driftRoof 6s ease-in-out infinite}
+@keyframes driftRoof{0%,100%{transform:translateY(2px)}50%{transform:translateY(-5px)}}
+html.lit header .brand svg{filter:drop-shadow(0 0 6px #ffc25e88)}
+.glintBurst{position:fixed;left:0;top:0;z-index:101}
+.glintBurst i{animation:scatter .74s ease-out forwards}
+@keyframes scatter{from{opacity:.92;transform:translate3d(0,0,0) scale(.75)}55%{opacity:.86}to{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(.18) rotate(90deg)}}
+html.pausedLights .sunDust *,html.pausedLights #pArt svg{animation-play-state:paused}
+@media(max-width:870px){
+ .sunDust .trail{right:-9%;width:64%;height:92%;top:-5%}
+ .sunDust .haze{right:-15%;top:-75%}
+ header nav .actions{gap:6px}
+ #project10 #pArt svg{filter:drop-shadow(0 6px 4px #081f4280)}
+}
+@media(max-width:355px){header nav{padding-left:9px;padding-right:9px}header .brand{font-size:14px}header nav .actions button{padding:6px 8px}header nav .actions{gap:4px}}
+@media print{.sunDust,.glintBurst,#glintSwitch{display:none!important}#project10 #pArt svg{animation:none;filter:none}}

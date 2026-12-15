@@ -1,0 +1,25 @@
+body.sunOpen{background:#0b111d}body.sunOpen>header,body.sunOpen>main,body.sunOpen>#mobile11{display:none!important}#sunBack{background:#142c42;color:#ffdb85;border:0;margin:12px 0;padding:10px 14px;border-radius:12px;display:block;min-height:44px}
+#sunHome{min-height:100dvh;color:#f2f7ff;background:radial-gradient(ellipse at 50% 48%,#223349,transparent 60%),#0b111d;font:15px/1.4 system-ui,sans-serif}
+#sunHome.sunDay{background:radial-gradient(ellipse at 50% 48%,#2d485d,transparent 63%),#0b1422}
+.sunInner{width:min(900px,94%);margin:auto;padding:16px 0 30px}
+#sunHome button{border:1px solid #ffffff26;color:#e8f1ff;background:#ffffff09;padding:8px 14px;border-radius:14px;font-size:14px;font-weight:600;min-height:44px;touch-action:manipulation;cursor:pointer}
+#sunHome button:hover,#sunHome button:active{background:#31445a}
+#sunHome #sunGo{background:#ffcb68;color:#132032}
+.sunBar,.sunTitle,.sunTime,#sunScene section,.sunTools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sunBar strong{letter-spacing:1px;font-size:17px}.sunBar i{font-style:normal;color:#ffc658;font-size:26px;vertical-align:middle}
+#sunHome small{color:#65e1cb;font-size:11px;letter-spacing:1.3px;font-weight:700}
+.sunTitle{margin:15px 0}.sunTitle>div{min-width:0}#sunHome h1{font-size:clamp(20px,4vw,29px);margin:3px 0;color:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sunHome #sunMode{white-space:nowrap;color:#ffdb8f}
+.sunStats,.sunLinks{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.sunStats,.sunTime{background:linear-gradient(120deg,#ffffff0f,#ffffff06);border:1px solid #ffffff17;border-radius:19px;padding:17px 7px;color:#b2c2d5;font-size:13px}
+.sunStats div+div{border-left:1px solid #ffffff24}
+#sunHome b{display:block;font-weight:650;color:#fff;font-size:clamp(19px,3vw,27px);font-variant-numeric:tabular-nums}#sunHome em{font-style:normal;font-size:.56em;color:#b4c7db}
+#sunScene{margin:17px auto;max-width:710px}
+#sunScene section{padding:0 6%;font-size:14px;color:#bdcce0}
+#sunScene section div:last-child{text-align:right}
+#sunScene #sunPV{color:#ffd173}#sunScene #sunBat{color:#67e4bf}
+#sunModel{display:block;width:100%;height:clamp(240px,41vh,435px);touch-action:none;cursor:grab;max-height:75vw}
+.sunTools{justify-content:center;margin-top:12px}#sunHome .sunTools button{min-width:44px;padding:7px 10px;font-size:18px}#sunHome #sunReset{font-size:13px}
+.sunTime{padding:10px 16px;gap:14px}#sunHome .sunTime b{font-size:17px}.sunTime span{white-space:nowrap}#sunHome input{min-width:0;flex:1;accent-color:#ffd06c;padding:0;cursor:pointer;background:transparent}
+.sunLinks{grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}#sunHome .sunLinks button{padding:7px 2px}
+#sunHome p{color:#acbbcf;font-size:13px;margin:6px 2px}#sunHome #sunInfo{color:#d4e2f1}
+@media(max-width:560px){#sunHome .sunLinks button{font-size:12px}.sunStats{font-size:11px;padding:13px 2px}#sunHome .sunStats b{font-size:clamp(15px,4.6vw,21px)}#sunScene section{padding:0 3%}.sunInner{padding-top:10px}.sunTitle{margin:10px 0}.sunBar strong{font-size:15px}#sunHome #sunMode{padding:6px 9px;font-size:12px}.sunLinks{gap:4px}}
