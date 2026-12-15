@@ -57,9 +57,9 @@ $('pose').onclick=()=>{
  poseIndex=(poseIndex+1)%4;
  $('world').dataset.pose=poseIndex;
  const msg=$('speech');
- msg.dataset.vi=['Nạp đầy năng lượng!','Chào bạn nha!','Đừng chạm vào tôi! 😆','Đón gió nào!'][poseIndex];
- msg.dataset.en=['Fully charged!','Hey there!','Don’t touch me! 😆','Catch the wind!'][poseIndex];
- msg.textContent=msg.dataset[lang];msg.hidden=false;clearTimeout(speechTimer);speechTimer=setTimeout(()=>msg.hidden=true,1900)
+ msg.dataset.vi=['Nạp đầy năng lượng!','Chào bạn nha!','','Đón gió nào!'][poseIndex];
+ msg.dataset.en=['Fully charged!','Hey there!','','Catch the wind!'][poseIndex];
+ msg.textContent=msg.dataset[lang];msg.hidden=!msg.textContent;clearTimeout(speechTimer);speechTimer=setTimeout(()=>msg.hidden=true,1900)
 };
 document.querySelectorAll('.openProject').forEach(b=>b.onclick=()=>b.nextElementSibling.showModal());
 function calculate(){
