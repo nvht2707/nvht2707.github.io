@@ -1,25 +1,27 @@
-# TAI.WORLD — Final
+# TAI.WORLD
 
-Portfolio cá nhân phong cách game blocky, không liên kết chính thức với Roblox.
+Portfolio của Nguyễn Văn Hữu Tài, sinh viên Năng lượng tái tạo tại HCMUTE.
 
-## Chạy thử
-Mở `index.html` trực tiếp trên trình duyệt.
+- [Trang chủ](https://nvht2707.github.io/)
+- [Tài Solar Engineering Pro](https://nvht2707.github.io/solar/)
+- [Tài Radar · TÀI NPC](https://t.me/taidzbot)
+- [Tài Finance](https://t.me/Taifinancebot)
 
-## Đăng GitHub Pages
-1. Tạo repository public, ví dụ `tai-world`.
-2. Upload `index.html` và `README.md` vào thư mục gốc repository (có thể thêm `.nojekyll`). Commit changes.
-3. Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save.
-4. Xem địa chỉ chính thức trong Settings → Pages.
+## Chạy và cập nhật
 
-## Chỉnh sửa
-Mọi nội dung, CSS và JavaScript nằm trong index.html. Các đoạn data-vi/data-en dùng cho chuyển ngôn ngữ. Thông tin liên hệ nằm trong PROFILE và href của hai nút tương ứng.
+Mở `index.html` trong trình duyệt. Giữ các tệp `tai-*.webp`, `tai-site.css` và `tai-site.js` cùng thư mục với trang chủ. Trang sử dụng HTML, CSS và JavaScript thuần. GitHub Pages phục vụ nội dung từ thư mục gốc nhánh `main`. Ứng dụng trong `solar/` hoạt động độc lập.
 
-## Riêng tư
-Số Zalo hiện nằm trong mã nguồn và sẽ công khai khi đăng. Xóa cả số trong PROFILE và href nếu không muốn công khai; bỏ nút Zalo và chức năng sao chép tương ứng.
+Nội dung tiếng Việt nằm trong HTML, bản dịch tiếng Anh trong thuộc tính `data-en` và `data-label`. Các thông báo tương tác nằm trong `tai-site.js`. Kiểm tra lại đường dẫn trên thẻ dự án và trong hộp thoại khi đổi địa chỉ ứng dụng hoặc tên bot.
 
-Avatar là minh họa vector; dự án được ghi theo trạng thái ý tưởng/khám phá. Chưa có CV hoặc ảnh thật.
+## Bản dùng thử
 
-Instagram: chỉnh `PROFILE.instagram` và liên kết dự phòng `id="instagram"` trong index.html.
+- Solar ước tính sản lượng 30 ngày từ công suất lắp đặt, số giờ nắng đỉnh và tỷ lệ tổn thất. Với 3 kWp, 4 giờ nắng đỉnh mỗi ngày và tổn thất 20%, kết quả là 288 kWh.
+- Radar minh họa hai chủ đề với nội dung mẫu.
+- Finance dùng ngân sách giả định 100.000 ₫. Đóng hộp thoại sẽ xóa các khoản chi mẫu.
 
+Các bản dùng thử chạy tại trình duyệt. Trang chỉ lưu tùy chọn ngôn ngữ, giao diện và hiệu ứng trên thiết bị. Liên kết Zalo chứa số điện thoại công khai. Nút sao chép lấy số từ chính liên kết này.
 
-World FX: pixel landscape, falling stars and mouse effects. Use the FX button to disable animations. Instagram retained.
+## Kiểm tra trước khi đăng
+
+Thử điều hướng bằng bàn phím và menu trên điện thoại, đổi ngôn ngữ, đổi giao diện, bật hoặc tắt hiệu ứng, mở cả ba bản dùng thử và kiểm tra các liên kết ra ngoài. Các liên kết chính vẫn truy cập được khi tắt JavaScript.
+
