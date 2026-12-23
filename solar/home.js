@@ -504,13 +504,174 @@ function render(){
     box(-6,.54,2.65,-2.4,5.67,2.86,'#334359','#243550','#b7c8da')
     for(let i=1;i<=3;i++)face([[-5.95,.6+i*1.25,2.87],[-2.45,.6+i*1.25,2.87]],null,'rgba(255,255,255,.16)',.8)
     if(c>0){
-      face([[-5.7,.58,0],[-2.74,.58,0],[-2.74,.58,2.31],[-5.7,.58,2.31]],['#162236','#344156'])
-      for(let i=1;i<=10;i++)face([[-5.7,.57,i*.21],[-2.74,.57,i*.21]],null,'#5a677e',.75)
-      face([[-5.6,.55,2.4],[-2.85,.55,2.4]],null,day?'#ffe29a':'#ffcf6a',day?2:3.2)
+      // Paved driveway strip in front of garage
+      face([[-5.55,-1.18,.02],[-2.88,-1.18,.02],[-2.88,.58,.02],[-5.55,.58,.02]],'#283446','rgba(200,220,240,.22)',1)
+      // Open dark garage interior with warm ceiling strip light
+      face([[-5.7,.59,0],[-2.74,.59,0],[-2.74,.59,2.31],[-5.7,.59,2.31]],['#0d1524','#1d2a40'])
+      face([[-5.7,.59,0],[-2.74,.59,0],[-2.74,3.1,0],[-5.7,3.1,0]],'#1a2536')
+      face([[-5.25,.66,2.24],[-3.15,.66,2.24]],null,'#ffe8a6',3.2,day?8:16,'#ffd36b')
+
+      // Lamborghini parked inside garage (Giallo yellow wedge profile!)
+      const carClose=(Math.hypot(taiPos.x-(-4.2),taiPos.y-.05)<1.55)
+      const lightsOn=!day||carClose
+      // Floor underglow / shadow
+      const cg=proj([-4.22,1.12,.04])
+      ctx.save()
+      ctx.fillStyle='rgba(0,0,0,.55)'
+      ctx.beginPath()
+      ctx.ellipse(cg[0],cg[1]+2,k*1.08,k*.34,0,0,Math.PI*2)
+      ctx.fill()
+      if(lightsOn){
+        // Headlight beams spilling onto driveway!
+        const lb1=proj([-4.82,.55,.22]),lb2=proj([-5.35,-1.18,.04]),lb3=proj([-4.38,-1.18,.04])
+        const rb1=proj([-3.62,.55,.22]),rb2=proj([-4.02,-1.18,.04]),rb3=proj([-3.08,-1.18,.04])
+        const bg=ctx.createLinearGradient(0,lb1[1],0,lb2[1])
+        bg.addColorStop(0,day?'rgba(255,244,185,.34)':'rgba(255,245,195,.62)')
+        bg.addColorStop(1,'rgba(255,240,175,0)')
+        ctx.fillStyle=bg
+        ctx.beginPath();ctx.moveTo(lb1[0],lb1[1]);ctx.lineTo(lb2[0],lb2[1]);ctx.lineTo(lb3[0],lb3[1]);ctx.closePath();ctx.fill()
+        ctx.beginPath();ctx.moveTo(rb1[0],rb1[1]);ctx.lineTo(rb2[0],rb2[1]);ctx.lineTo(rb3[0],rb3[1]);ctx.closePath();ctx.fill()
+      }
+      ctx.restore()
+
+      // Lower chassis & front bumper (facing -Y out of garage)
+      const lY=['#ffd426','#e5a400'],lSide=['#d69400','#9e6900'],lTop=['#ffe766','#ffc81f'],lGlass=['#101e33','#29486b']
+      // Rear spoiler (carbon black)
+      box(-4.92,2.22,.72,-3.52,2.44,.79,'#18212e','#111822','#364659')
+      // Main body block (low, wide supercar stance)
+      box(-4.98,.58,.15,-3.46,2.38,.52,lY,lSide,lTop)
+      // Sloped front hood
+      face([[-4.9,.28,.21],[-3.54,.28,.21],[-3.46,.98,.52],[-4.98,.98,.52]],lTop,'#fff099',.7)
+      // Front aggressive splitter + air intakes
+      face([[-4.96,.25,.14],[-3.48,.25,.14],[-3.48,.28,.24],[-4.96,.28,.24]],'#141c28')
+      face([[-4.83,.25,.18],[-4.5,.25,.18],[-4.52,.26,.25],[-4.81,.26,.25]],'#050910')
+      face([[-3.94,.25,.18],[-3.61,.25,.18],[-3.63,.26,.25],[-3.92,.26,.25]],'#050910')
+      // Side air intake vent
+      if(s>0)face([[-3.45,1.28,.24],[-3.45,1.82,.24],[-3.45,1.9,.44],[-3.45,1.38,.44]],'#121a26')
+      else face([[-4.99,1.28,.24],[-4.99,1.82,.24],[-4.99,1.9,.44],[-4.99,1.38,.44]],'#121a26')
+      // Cabin / low sleek windshield & roof
+      face([[-4.76,.8,.51],[-3.68,.8,.51],[-3.76,1.5,.79],[-4.68,1.5,.79]],lGlass,'#6899c4',.8)
+      face([[-4.68,1.5,.79],[-3.76,1.5,.79],[-3.7,2.08,.67],[-4.74,2.08,.67]],lTop,'#fff099',.6)
+      if(s>0)face([[-3.68,.8,.51],[-3.46,1.02,.52],[-3.5,1.88,.52],[-3.7,2.08,.67],[-3.76,1.5,.79]],lGlass,'#4e7499',.6)
+      else face([[-4.76,.8,.51],[-4.98,1.02,.52],[-4.94,1.88,.52],[-4.74,2.08,.67],[-4.68,1.5,.79]],lGlass,'#4e7499',.6)
+      // Center badge on hood
+      const bdg=proj([-4.22,.56,.37])
+      ctx.fillStyle='#151b26';ctx.beginPath();ctx.arc(bdg[0],bdg[1],1.8,0,Math.PI*2);ctx.fill()
+      // Wheels & alloy rims
+      for(const [wx,wy] of [[-4.98,.78],[-4.98,1.98],[-3.46,.78],[-3.46,1.98]]){
+        if((s>0&&wx<-4)||(s<=0&&wx>-4))continue
+        const wp=proj([wx,wy,.18])
+        ctx.save()
+        ctx.fillStyle='#111722'
+        ctx.beginPath();ctx.ellipse(wp[0],wp[1],Math.max(3,k*.21),Math.max(2.6,k*.17),0,0,Math.PI*2);ctx.fill()
+        ctx.fillStyle='#b8c7d6'
+        ctx.beginPath();ctx.ellipse(wp[0],wp[1],Math.max(1.5,k*.11),Math.max(1.3,k*.09),0,0,Math.PI*2);ctx.fill()
+        ctx.restore()
+      }
+      // Iconic Y-shaped LED headlights
+      const hlCol=lightsOn?'#fffef0':'#d5e5f5'
+      ctx.save()
+      if(lightsOn){ctx.shadowBlur=12;ctx.shadowColor='#fff2b0'}
+      face([[-4.9,.3,.27],[-4.6,.33,.32]],null,hlCol,lightsOn?2.4:1.6)
+      face([[-3.54,.3,.27],[-3.84,.33,.32]],null,hlCol,lightsOn?2.4:1.6)
+      ctx.restore()
+
+      // Raised roller door slats at the top (showing open garage!)
+      face([[-5.7,.56,1.88],[-2.74,.56,1.88],[-2.74,.56,2.31],[-5.7,.56,2.31]],['#1e293d','#39475e'])
+      for(let i=0;i<3;i++)face([[-5.7,.55,1.96+i*.12],[-2.74,.55,1.96+i*.12]],null,'#64748b',.9)
+      face([[-5.6,.54,2.4],[-2.85,.54,2.4]],null,day?'#ffe29a':'#ffcf6a',day?2:3.2)
     }else{
       face([[-5.2,5.61,.9],[-3.2,5.61,.9],[-3.2,5.61,2.0],[-5.2,5.61,2.0]],glass,'#2b3d54',1.4,day?0:8)
     }
   }
+
+  // Cute voxel/isometric character + optional mini activity icon
+  function drawPerson(px,py,pz,shirt,pants,hair,walkAmp,phase,icon){
+    const bob=fxOn?Math.abs(Math.sin(phase))*.045*walkAmp:0
+    const swing=fxOn?Math.sin(phase)*.2*walkAmp:0
+    // Soft ground shadow
+    const sp=proj([px,py,pz])
+    ctx.save()
+    ctx.fillStyle='rgba(0,0,0,.36)'
+    ctx.beginPath()
+    ctx.ellipse(sp[0],sp[1]+1,Math.max(4,k*.26),Math.max(2,k*.12),0,0,Math.PI*2)
+    ctx.fill()
+    ctx.restore()
+
+    // Legs
+    box(px-.14,py-.08+swing,pz,px-.02,py+.08+swing,pz+.38,pants,'#1b2434',pants)
+    box(px+.02,py-.08-swing,pz,px+.14,py+.08-swing,pz+.38,pants,'#1b2434',pants)
+    // Torso
+    box(px-.16,py-.1,pz+.38+bob,px+.16,py+.1,pz+.78+bob,shirt,'#9eb2c7',shirt)
+    // Arms
+    box(px-.24,py-.07-swing,pz+.46+bob,px-.16,py+.07-swing,pz+.74+bob,'#f1c49d','#d9a77e','#f5d0ad')
+    box(px+.16,py-.07+swing,pz+.46+bob,px+.24,py+.07+swing,pz+.74+bob,'#f1c49d','#d9a77e','#f5d0ad')
+    // Head & hair
+    box(px-.14,py-.11,pz+.78+bob,px+.14,py+.11,pz+1.06+bob,'#f2c59c','#d8a57c','#f6d5b2')
+    box(px-.15,py-.12,pz+.98+bob,px+.15,py+.12,pz+1.12+bob,hair,'#111622',hair)
+    // Tiny eyes facing front
+    if(c>0){
+      const e1=proj([px-.055,py-.115,pz+.92+bob]),e2=proj([px+.055,py-.115,pz+.92+bob])
+      ctx.fillStyle='#192231'
+      ctx.fillRect(e1[0]-1,e1[1]-1,2,2.4)
+      ctx.fillRect(e2[0]-1,e2[1]-1,2,2.4)
+    }
+
+    // Crisp vector activity bubble above head
+    if(icon){
+      const bp=proj([px,py,pz+1.52+bob+(fxOn?Math.sin(animT*3.6)*.06:0)])
+      ctx.save()
+      ctx.fillStyle='rgba(12,22,40,.84)'
+      ctx.strokeStyle=icon==='car'?'#ffd426':icon==='ac'?'#7ce6ff':icon==='pv'?'#52f0ad':'#9be0ff'
+      ctx.lineWidth=1.4
+      ctx.beginPath()
+      ctx.arc(bp[0],bp[1],Math.max(7.5,k*.24),0,Math.PI*2)
+      ctx.fill();ctx.stroke()
+      ctx.translate(bp[0],bp[1])
+      if(icon==='car'){
+        ctx.fillStyle='#ffd426'
+        ctx.fillRect(-4.5,-1,9,3.5);ctx.beginPath();ctx.moveTo(-3,-1);ctx.lineTo(-1.2,-3.5);ctx.lineTo(1.8,-3.5);ctx.lineTo(3.2,-1);ctx.fill()
+      }else if(icon==='ac'){
+        ctx.strokeStyle='#7ce6ff';ctx.lineWidth=1.4
+        for(let a=0;a<3;a++){ctx.save();ctx.rotate(a*Math.PI/3);ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(4,0);ctx.stroke();ctx.restore()}
+      }else if(icon==='fan'){
+        ctx.strokeStyle='#9be0ff';ctx.lineWidth=1.4
+        ctx.rotate(fxOn?animT*7:0)
+        for(let a=0;a<3;a++){ctx.save();ctx.rotate(a*Math.PI*2/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(4,0);ctx.stroke();ctx.restore()}
+      }else if(icon==='pv'){
+        ctx.fillStyle='#52f0ad'
+        ctx.beginPath();ctx.moveTo(1,-4.5);ctx.lineTo(-3,.5);ctx.lineTo(0,.5);ctx.lineTo(-1,4.5);ctx.lineTo(3,-.5);ctx.lineTo(0,-.5);ctx.closePath();ctx.fill()
+      }
+      ctx.restore()
+    }
+  }
+
+  // Appliance schedules tied to simulation hour & load
+  const acOn=hour>=9&&hour<22&&load>=1.2
+  const fanOn=hour>=6.5&&hour<23
+  const tvOn=!day||hour>=17.5
+
+  // Character 1 (Tài): loops out front door -> inspects Lambo -> checks inverter/AC -> back in!
+  const loopT=(fxOn?(animT*.042+.36):.40)%1
+  let taiPos={x:-.9,y:-.55,walk:1,icon:null}
+  if(loopT<.16){
+    const u=loopT/.16;taiPos={x:lerp(-.9,-.9,u),y:lerp(.05,-.62,u),walk:1,icon:null}
+  }else if(loopT<.34){
+    const u=(loopT-.16)/.18;taiPos={x:lerp(-.9,-4.1,u),y:-.62,walk:1,icon:'car'}
+  }else if(loopT<.50){
+    taiPos={x:-4.1,y:-.52,walk:0,icon:'car'}
+  }else if(loopT<.74){
+    const u=(loopT-.50)/.24;taiPos={x:lerp(-4.1,3.35,u),y:lerp(-.52,-.35,u),walk:1,icon:null}
+  }else if(loopT<.88){
+    taiPos={x:3.35,y:lerp(-.35,2.2,Math.min(1,(loopT-.74)/.08)),walk:(loopT-.74)<.08?1:0,icon:acOn?'ac':'pv'}
+  }else{
+    const u=(loopT-.88)/.12;taiPos={x:lerp(3.35,-.9,u),y:lerp(2.2,.05,u),walk:1,icon:null}
+  }
+
+  // Character 2 (inside living room visible through glass!)
+  const roomT=(fxOn?(animT*.055+.55):.52)%1
+  const inX=roomT<.35?lerp(-1.5,.2,roomT/.35):roomT<.7?lerp(.2,1.2,(roomT-.35)/.35):lerp(1.2,-1.5,(roomT-.7)/.3)
+  const inIcon=inX<-.5&&acOn?'ac':Math.abs(inX)<.65&&fanOn?'fan':null
 
   const far=s*5-c*3.4<0
   if(far)pole()
@@ -522,7 +683,69 @@ function render(){
   face([[-2.5,Y,0],[2.5,Y,0],[2.5,Y,3.35],[0,Y,5.65],[-2.5,Y,3.35]],wall)
   face([[X,0,0],[X,6,0],[X,6,3.35],[X,0,3.35]],side)
 
-  // Gable windows (front & back)
+  // Draw indoor interior behind front glass when facing front (Y===0)!
+  if(c>0){
+    // Dark cozy room backing behind lower front windows so appliances & person pop!
+    face([[-2.18,.04,.19],[2.18,.04,.19],[2.18,.04,2.62],[-2.18,.04,2.62]],day?'#19324a':'#342c28')
+    // Indoor TV on right wall
+    box(1.18,.12,.68,1.98,.2,1.25,'#0e1522','#1b2535','#2c3a4f')
+    if(tvOn){
+      const flicker=fxOn?(.7+.3*Math.sin(animT*5.2)):.85
+      face([[1.22,.11,.72],[1.94,.11,.72],[1.94,.11,1.2],[1.22,.11,1.2]],`rgba(105,195,255,${flicker})`,null,0,8,'#60a5fa')
+    }
+    // Standing fan in living room center (animated spinning blades!)
+    const fanBase=proj([.05,.24,.22]),fanHead=proj([.05,.24,1.16])
+    ctx.save()
+    ctx.strokeStyle='#c7d6e6';ctx.lineWidth=2.2
+    ctx.beginPath();ctx.moveTo(fanBase[0],fanBase[1]);ctx.lineTo(fanHead[0],fanHead[1]);ctx.stroke()
+    ctx.fillStyle='#dce9f5'
+    ctx.beginPath();ctx.ellipse(fanBase[0],fanBase[1],5.5,2.4,0,0,Math.PI*2);ctx.fill()
+    // Fan cage
+    ctx.fillStyle='rgba(20,40,65,.55)'
+    ctx.strokeStyle=fanOn?'#9ce6ff':'#8da2b8'
+    ctx.lineWidth=1.5
+    ctx.beginPath();ctx.arc(fanHead[0],fanHead[1],Math.max(6.5,k*.26),0,Math.PI*2);ctx.fill();ctx.stroke()
+    // 3 spinning blades
+    ctx.save();ctx.translate(fanHead[0],fanHead[1]);ctx.rotate(fxOn&&fanOn?animT*11:.4)
+    ctx.fillStyle=fanOn?'#e0f7ff':'#9ab0c4'
+    for(let b=0;b<3;b++){ctx.rotate(Math.PI*2/3);ctx.beginPath();ctx.ellipse(Math.max(3,k*.12),0,Math.max(3,k*.12),2.1,0,0,Math.PI*2);ctx.fill()}
+    ctx.restore()
+    if(fanOn&&fxOn){
+      // Soft airflow ripples from fan
+      for(let wv=0;wv<2;wv++){
+        const off=((animT*1.6+wv*.5)%1)
+        ctx.strokeStyle=`rgba(145,230,255,${(1-off)*.55})`
+        ctx.lineWidth=1.4
+        ctx.beginPath();ctx.arc(fanHead[0]+off*14,fanHead[1]+off*4,5+off*4,-.5,.5);ctx.stroke()
+      }
+    }
+    ctx.restore()
+
+    // Indoor AC wall unit on upper-left window + cool air waves!
+    box(-1.95,.1,2.08,-.98,.26,2.4,'#f0f5fa','#cbd8e6','#ffffff')
+    face([[-1.88,.09,2.14],[-1.05,.09,2.14]],null,acOn?'#5ce1ff':'#889bb0',1.8)
+    if(acOn){
+      ctx.save()
+      for(let i=0;i<3;i++){
+        const phase=(fxOn?animT*1.9:0)+i*.85
+        const drop=(phase%1)*14
+        const p=proj([-1.72+i*.27,.08,2.06])
+        ctx.strokeStyle=`rgba(124,230,255,${fxOn?(1-(phase%1))*.8:.55})`
+        ctx.lineWidth=1.8
+        ctx.beginPath()
+        ctx.moveTo(p[0],p[1]+drop)
+        ctx.quadraticCurveTo(p[0]+4,p[1]+drop+6,p[0]-2,p[1]+drop+11)
+        ctx.stroke()
+      }
+      ctx.restore()
+    }
+
+    // Person walking inside the living room
+    drawPerson(inX,.24,.2,'#36bfa0','#243247','#3a2b25',1,animT*7,inIcon)
+  }
+
+  // Gable windows (semi-transparent on lower front so interior shows clearly!)
+  const glassLower=c>0?(day?(warm?['rgba(247,203,158,.26)','rgba(93,121,154,.3)']:['rgba(146,201,226,.22)','rgba(40,78,115,.28)']):['rgba(255,189,94,.28)','rgba(255,243,196,.24)','rgba(245,172,73,.28)']):glass
   for(let i=0;i<3;i++){
     const a=-2.16+i*1.48,b=a+1.36
     for(const row of [0,1]){
@@ -531,13 +754,32 @@ function render(){
       const pts=[[a,Y,z],[b,Y,z],[b,Y,top(b)]]
       if(row&&a<0&&b>0)pts.push([0,Y,5.19])
       pts.push([a,Y,top(a)])
-      face(pts,glass,'#30445b',1.6,day?0:11,'#ffbe63')
+      face(pts,row===0&&c>0?glassLower:glass,'#30445b',1.6,(day||row===0&&c>0)?0:11,'#ffbe63')
     }
   }
 
-  // Side windows + Inverter + Battery unit
+  // Side windows + AC outdoor unit + Inverter + Battery unit
   if(s>0){
     for(const y of [.55,1.94])face([[X,y,.35],[X,y+1.18,.35],[X,y+1.18,2.74],[X,y,2.74]],glass,'#2f415a',2,day?0:9,'#ffbe63')
+    // AC outdoor condenser unit with spinning fan!
+    box(X,1.95,.62,2.87,2.82,1.28,'#cfdbe8','#edf2f7','#fff')
+    const acFan=proj([2.88,2.34,.95])
+    ctx.save()
+    ctx.fillStyle='#243347'
+    ctx.beginPath();ctx.ellipse(acFan[0],acFan[1],Math.max(4,k*.17),Math.max(4.5,k*.19),0,0,Math.PI*2);ctx.fill()
+    ctx.translate(acFan[0],acFan[1]);ctx.rotate(fxOn&&acOn?animT*12:.5)
+    ctx.strokeStyle=acOn?'#8ee8ff':'#7c8fa3';ctx.lineWidth=1.7
+    for(let b=0;b<3;b++){ctx.rotate(Math.PI*2/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.max(3.5,k*.14),0);ctx.stroke()}
+    ctx.restore()
+    if(acOn&&fxOn){
+      const puff=((animT*1.4)%1)
+      ctx.save()
+      ctx.strokeStyle=`rgba(190,235,255,${(1-puff)*.45})`
+      ctx.lineWidth=1.5
+      ctx.beginPath();ctx.arc(acFan[0]+6+puff*10,acFan[1]+puff*2,4+puff*4,-.6,.6);ctx.stroke()
+      ctx.restore()
+    }
+
     face([[X,4.34,3.35],[X,4.34,.55],[X,5.95,.55]],null,pv>.05?'#ffd166':'#8999aa',2.2)
     box(X,3.87,1.58,2.79,4.83,2.56,'#a3b4cb','#e8f0f6','#fff')
     const invCol=pv>.05?'#3be8b0':Math.abs(charge)>.05?'#64d8ff':'#70859c'
@@ -605,6 +847,10 @@ function render(){
   if(s<=0){garage();tree(-5.2,-.45,.95)}
   else{tree(3.85,.1,.88);lamp(3.15,-.45)}
   lamp(-2.8,-.6)
+  // Draw Tài walking around outside (yard, Lamborghini, inverter/AC!)
+  if(c>0||taiPos.x>2.6||taiPos.y<-.1){
+    drawPerson(taiPos.x,taiPos.y,0,'#f4f7fc','#243550','#1a202c',taiPos.walk,animT*8,taiPos.icon)
+  }
   if(!far)pole()
 
   // Animated energy flow beams
