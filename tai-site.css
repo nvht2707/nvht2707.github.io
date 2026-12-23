@@ -425,3 +425,62 @@ html[data-fx=off] {scroll-behavior:auto}
   #fx-toggle,#lights {display:none}
 }
 
+/* ===== v2.1 · Recruiter polish ===== */
+/* Hero: role line, value proposition, CTA ghost, proof strip */
+.status i {animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse {50%{box-shadow:0 0 0 7px #b5fb6500,0 0 16px #b5fb6570}}
+.intro .role {font-family:var(--mono);font-weight:700;font-size:clamp(14px,1.05vw,16px);color:#e6ecfa;letter-spacing:.02em;margin:-6px 0 14px;line-height:1.5}
+.intro .lead {max-width:30em}
+.ghost {background:transparent;color:#f5f7ff;border-color:#ffffff47}
+@media (hover:hover) {.ghost:hover {border-color:var(--lime);color:var(--lime)}}
+.proof {display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:16px 0 0;margin-top:14px;border-top:1px solid #ffffff26;max-width:31em}
+.proof li {display:flex;align-items:baseline;gap:7px;font-size:14px;color:#c7d2e7}
+.proof strong {font-family:var(--mono);font-size:22px;color:var(--lime);line-height:1}
+
+/* Case study cards */
+.case {display:grid;gap:10px;margin:12px 0 14px}
+.case div {display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline}
+.case dt {font-family:var(--mono);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tone)}
+.case dd {margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.stack {display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 16px}
+.stack li {font-family:var(--mono);font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid var(--line);background:var(--raised);color:var(--text)}
+.actions .icon:not(.up-right):not(.arrow) {width:16px;height:16px}
+.actions {flex-wrap:wrap;column-gap:16px}
+.actions a,.demo {white-space:nowrap}
+/* Placeholder cần điền số liệu thật trước khi đăng */
+mark.todo {background:#ffcc5426;color:#ffd77a;border:1px dashed #ffcc54;border-radius:5px;padding:0 5px;font-size:.92em}
+[data-theme=light] mark.todo {background:#fff1c7;color:#7a4a00;border-color:#c98a00}
+
+/* Profile facts + skill groups */
+.facts {display:flex;flex-wrap:wrap;gap:8px 26px;margin:12px 0 4px}
+.facts dt {font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.facts dd {margin:2px 0 0;font-weight:650;font-size:15px}
+.skills {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 22px;margin-top:4px}
+.skills h4 {font-size:13px;color:var(--muted);font-weight:600}
+.skills .chips {margin-top:8px}
+
+/* Scroll reveal: nhẹ, chỉ dùng opacity/transform (GPU), tôn trọng FX + reduced motion */
+.js .reveal {opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),border-color .2s}
+.js .reveal.in {opacity:1;transform:none}
+[data-fx=off] .reveal {opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce) {.js .reveal {opacity:1;transform:none}}
+
+@media (max-width:1190px) {
+  .skills {grid-template-columns:1fr 1fr}
+  .case div {grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:840px) {
+  .case div {grid-template-columns:78px 1fr;gap:10px}
+}
+@media (max-width:700px) {
+  .intro .role {font-size:13.5px;margin-top:-4px}
+  .proof {gap:6px 16px}
+  .proof strong {font-size:19px}
+  .skills {grid-template-columns:1fr}
+  .facts {gap:8px 20px}
+}
+@media (max-width:590px) {
+  .hero .buttons .ghost {grid-column:1/-1}
+  .contact .buttons {grid-template-columns:1fr 1fr}
+}
+

@@ -232,6 +232,34 @@
   }
   for (const btn of all('button.share')) btn.onclick = share;
 
+  // Scroll reveal nhẹ cho các khối nội dung bên dưới hero.
+  const revealTargets = all('.section-head, .card, .profile, .steps li, .contact > *');
+  if ('IntersectionObserver' in window && !reduced.matches && root.dataset.fx !== 'off') {
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('in');
+        setTimeout(() => entry.target.style.transitionDelay = '', 900);
+        io.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealTargets.forEach((el, i) => {
+      // Khối đã nằm trong màn hình lúc tải thì hiện ngay, không ẩn.
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add('reveal');
+      el.style.transitionDelay = (i % 3) * 70 + 'ms';
+      io.observe(el);
+    });
+  }
+
+  // Chỉ hiện nút CV khi file PDF thực sự tồn tại, tránh link hỏng.
+  const cvLinks = all('[data-cv]');
+  if (cvLinks.length && location.protocol.startsWith('http')) {
+    fetch(cvLinks[0].href, { method: 'HEAD' })
+      .then(res => { if (res.ok) cvLinks.forEach(a => a.hidden = false); })
+      .catch(() => {});
+  }
+
   $('year').textContent = Math.max(2026, new Date().getFullYear());
   root.classList.add('js');
   language(read('lang') === 'en' ? 'en' : 'vi');

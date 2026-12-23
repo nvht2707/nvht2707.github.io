@@ -1,0 +1,13 @@
+{
+  "name": "TAI.WORLD · Nguyễn Văn Hữu Tài",
+  "short_name": "TAI.WORLD",
+  "description": "Portfolio sinh viên Năng lượng tái tạo HCMUTE",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090e1b",
+  "theme_color": "#090e1b",
+  "lang": "vi",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
