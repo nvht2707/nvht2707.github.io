@@ -1,0 +1,57 @@
+/* EVN 5-tier tariff & 20-year cash flow module */
+#evnRoiPanel{margin-top:18px;width:100%}
+#evnRoiPanel .evn-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+#evnRoiPanel .evn-badge{font-size:12px;font-weight:650;color:#006957;background:#dff4ee;border:1px solid #b8e3d6;border-radius:999px;padding:4px 10px;white-space:nowrap}
+#evnRoiPanel .evn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin:12px 0}
+#evnRoiPanel .evn-field{min-width:0}
+#evnRoiPanel .evn-field label{margin:0 0 4px;font-size:13px;font-weight:600;color:#35506b;display:block}
+#evnRoiPanel .evn-field input,#evnRoiPanel .evn-field select{width:100%;min-width:0;height:38px;border:1px solid #cfdae6;border-radius:8px;padding:0 10px;background:#f8fbfe;font-weight:650;font-size:14px;color:#142943}
+#evnRoiPanel .evn-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+#evnRoiPanel .evn-kpi{background:#f2f7fc;border:1px solid #dde6f0;border-radius:11px;padding:12px 13px}
+#evnRoiPanel .evn-kpi.good{background:#e7f7f2;border-color:#bce3d6}
+#evnRoiPanel .evn-kpi small{display:block;font-size:12px;color:#4f6882;margin-bottom:2px}
+#evnRoiPanel .evn-kpi b{display:block;font-size:clamp(16px,1.8vw,20px);color:#102a45;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+#evnRoiPanel .evn-kpi.good b{color:#006e5c}
+#evnRoiPanel .evn-kpi span{display:block;font-size:12px;color:#516880;margin-top:2px}
+#evnRoiPanel .evn-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+#evnRoiPanel .evn-actions button{min-height:36px;padding:6px 13px;font-size:13px}
+#evnRoiPanel .evn-apply{background:#0b6e61;color:#fff;border-color:#0b6e61}
+#evnRoiPanel .evn-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+#evnRoiPanel .evn-tier{background:#f7fafe;border:1px solid #dbe5ef;border-radius:8px;padding:8px}
+#evnRoiPanel .evn-tier span{display:block;font-size:12px;color:#4d657e;margin-bottom:4px}
+#evnRoiPanel .evn-tier input{width:100%;height:32px;border:1px solid #cfdae6;border-radius:6px;padding:0 7px;background:#fff;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+#evnRoiPanel .evn-sub{font-size:12.5px;color:#526b84;margin:8px 0 0;line-height:1.5}
+#evnRoiPanel .evn-msg{font-size:13px;color:#0a6c5a;font-weight:600;margin:4px 0 0;min-height:18px}
+#evnRoiPanel .evn-toggle{display:inline-flex;background:#edf2f7;border-radius:8px;padding:3px;gap:2px}
+#evnRoiPanel .evn-toggle button{border:0;background:transparent;padding:6px 10px;font-size:12.5px;border-radius:6px;color:#48617a;min-height:30px}
+#evnRoiPanel .evn-toggle button[aria-pressed=true]{background:#fff;color:#0c5ea8;box-shadow:0 1px 3px rgba(16,38,64,.14)}
+#evnRoiPanel .cf-plot-wrap{position:relative;margin:14px 0 6px;padding:14px 12px 26px;background:#f8fbfe;border:1px solid #dfe7f0;border-radius:11px}
+#evnRoiPanel .cf-plot{display:flex;align-items:stretch;gap:4px;height:190px;position:relative}
+#evnRoiPanel .cf-zero{position:absolute;left:0;right:0;top:50%;height:1px;background:#7e95ac;pointer-events:none;z-index:1}
+#evnRoiPanel .cf-col{flex:1;height:100%;position:relative;border:0;background:transparent;padding:0;border-radius:3px;cursor:pointer;min-width:0;z-index:2}
+#evnRoiPanel .cf-col:hover,#evnRoiPanel .cf-col:focus-visible{background:rgba(20,106,191,.09);outline:none}
+#evnRoiPanel .cf-col i{position:absolute;left:14%;right:14%;display:block;border-radius:3px}
+#evnRoiPanel .cf-col i.neg{background:#dc6b50;top:50%;border-top-left-radius:0;border-top-right-radius:0}
+#evnRoiPanel .cf-col i.pos{background:#0b8a75;bottom:50%;border-bottom-left-radius:0;border-bottom-right-radius:0}
+#evnRoiPanel .cf-col span{position:absolute;left:50%;transform:translateX(-50%);bottom:-20px;font-size:10.5px;color:#556e87;font-weight:600}
+#evnRoiPanel .cf-detail{font-size:13px;background:#eef4fa;border-radius:8px;padding:8px 11px;margin-top:8px;color:#17324d;font-variant-numeric:tabular-nums}
+#evnRoiPanel .evn-table-wrap{overflow-x:auto;margin-top:10px}
+#evnRoiPanel table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+#evnRoiPanel th,#evnRoiPanel td{padding:6px 8px;border-bottom:1px solid #e2e9f0;text-align:right;white-space:nowrap}
+#evnRoiPanel th:first-child,#evnRoiPanel td:first-child{text-align:left}
+#evnRoiPanel th{color:#415b75;background:#f3f7fb;font-weight:650}
+#evnRoiPanel .neg-txt{color:#a83c24;font-weight:650}
+#evnRoiPanel .pos-txt{color:#056e5c;font-weight:650}
+#evnRoiPanel details{margin-top:10px;border-top:1px solid #e4eaf0;padding-top:10px}
+#evnRoiPanel summary{font-size:13.5px;color:#154b7e}
+#evnRoiPanel hr{margin:18px 0 14px}
+@media(max-width:640px){
+  #evnRoiPanel .evn-kpis{grid-template-columns:1fr}
+  #evnRoiPanel .cf-plot{gap:2px;height:140px}
+  #evnRoiPanel .cf-col span{font-size:9px}
+  #evnRoiPanel .evn-col-hide-m{display:none}
+}
+@media print{
+  #evnRoiPanel .evn-actions,#evnRoiPanel details.evn-edit{display:none!important}
+  #evnRoiPanel{break-inside:avoid}
+}

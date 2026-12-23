@@ -1,0 +1,14 @@
+{
+  "name": "Tài Solar Engineering Pro",
+  "short_name": "Tài Solar",
+  "description": "Công cụ thiết kế điện mặt trời mái nhà 3D, mô phỏng bóng che, MPPT, dây DC/AC, pin lưu trữ, báo giá PDF và tính hoàn vốn EVN.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#102640",
+  "lang": "vi",
+  "icons": [
+    { "src": "../favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
