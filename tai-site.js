@@ -55,6 +55,7 @@
     for (const [el, vi, en] of alts) el.setAttribute('alt', tr(vi, en));
     $('toast').hidden = $('speech').hidden = true;
     syncTools();
+    syncCharacterMode(activeMode, false);
     calculate();
     balance();
     schedule();
@@ -143,19 +144,90 @@
     }).observe($('home'));
   }
 
-  // Interactive voxel character
-  $('pose').onclick = () => {
-    const pose = (Number($('world').dataset.pose) + 1) % 4;
-    $('world').dataset.pose = pose;
-    const messages = tr(
-      ['Nạp đầy năng lượng!', 'Chào bạn nha!', 'Hôm nay trời đẹp!', 'Đón gió nào!'],
-      ['Fully charged!', 'Hey there!', 'Sunny day!', 'Catch the wind!']
-    );
-    $('speech').textContent = messages[pose];
+  // Interactive pixel-art character stage: 3 modes + click-to-talk + subtle 3D parallax
+  const world = $('world');
+  const avatarStage = $('avatar-stage');
+  const hudText = $('hud-text');
+  const modeButtons = all('.mode-bar button[data-mode]');
+  const modes = {
+    solar: {
+      hud: ['PV · 4.96 kWp · PR 80%', 'PV · 4.96 kWp · PR 80%'],
+      lines: [
+        ['Bố trí mái 3D & đo bóng che từng 30 phút!', '3D rooftop layout & 30-min shading!'],
+        ['Nắng TP.HCM ~4,33 h/ngày, lắp pin quá hợp!', 'HCMC gets ~4.33 PSH/day — ideal for PV!']
+      ]
+    },
+    code: {
+      hud: ['JS · 0 BACKEND · OFFLINE', 'JS · 0 BACKEND · OFFLINE'],
+      lines: [
+        ['Học công thức nào, code tool chạy luôn!', 'Learn an equation, ship a working tool!'],
+        ['Xuất thẳng bản vẽ DXF & báo giá PDF!', 'Exports AutoCAD DXF & PDF quotes!']
+      ]
+    },
+    intern: {
+      hud: ['HCMUTE · SOLAR PV INTERN', 'HCMUTE · SOLAR PV INTERN'],
+      lines: [
+        ['Sẵn sàng thực tập & ra công trình thực tế!', 'Ready for solar PV internships & field work!'],
+        ['Nhắn Zalo hoặc gửi email HCMUTE cho mình nha!', 'Reach me via Zalo or HCMUTE email!']
+      ]
+    }
+  };
+  let activeMode = 'solar';
+  let lineTick = 0;
+
+  function showSpeech(text) {
+    $('speech').textContent = text;
     $('speech').hidden = false;
     clearTimeout(speechTimer);
-    speechTimer = setTimeout(() => $('speech').hidden = true, 1800);
-  };
+    speechTimer = setTimeout(() => { $('speech').hidden = true; }, 2400);
+  }
+
+  function syncCharacterMode(mode, announce = true) {
+    if (!modes[mode]) return;
+    activeMode = mode;
+    world.dataset.mode = mode;
+    for (const btn of modeButtons) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
+    }
+    if (hudText) hudText.textContent = tr(...modes[mode].hud);
+    if (announce) {
+      const pool = modes[mode].lines;
+      showSpeech(tr(...pool[lineTick % pool.length]));
+      lineTick++;
+    }
+  }
+
+  for (const btn of modeButtons) {
+    btn.onclick = () => {
+      syncCharacterMode(btn.dataset.mode, true);
+      avatarStage.classList.remove('pop');
+      void avatarStage.offsetWidth;
+      avatarStage.classList.add('pop');
+    };
+  }
+
+  if (avatarStage) {
+    avatarStage.onclick = () => {
+      avatarStage.classList.remove('pop');
+      void avatarStage.offsetWidth;
+      avatarStage.classList.add('pop');
+      const pool = modes[activeMode].lines;
+      showSpeech(tr(...pool[lineTick % pool.length]));
+      lineTick++;
+    };
+    avatarStage.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || root.dataset.fx === 'off' || reduced.matches) return;
+      const rect = avatarStage.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      avatarStage.style.setProperty('--rx', (nx * 12).toFixed(2) + 'deg');
+      avatarStage.style.setProperty('--ry', (-ny * 12).toFixed(2) + 'deg');
+    });
+    avatarStage.addEventListener('pointerleave', () => {
+      avatarStage.style.setProperty('--rx', '0deg');
+      avatarStage.style.setProperty('--ry', '0deg');
+    });
+  }
 
   // Upgraded Solar Estimator with Vietnam city presets, EVN savings, CO2 & deep-link to /solar/
   const cityButtons = all('.city-bar button[data-psh]');

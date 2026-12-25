@@ -51,8 +51,8 @@
       if (localStorage.getItem('tai-fx') === 'off') document.documentElement.dataset.fx = 'off';
     } catch {}
   </script>
-  <link rel="stylesheet" href="tai-site.css?v=2.2">
-  <script defer src="tai-site.js?v=2.2"></script>
+  <link rel="stylesheet" href="tai-site.css?v=2.3">
+  <script defer src="tai-site.js?v=2.3"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -210,105 +210,51 @@
   </section>
 
   <section id="about" class="wrap block">
-    <div class="section-head"><h2><svg class="icon solid person" aria-hidden="true"><use href="#i-person"/></svg><span data-en="Player profile">Hồ sơ nhân vật</span></h2><div class="rule"></div></div>
+    <div class="section-head"><h2><svg class="icon solid person" aria-hidden="true"><use href="#i-person"/></svg><span data-en="About me">Về mình</span></h2><div class="rule"></div></div>
     <div class="profile">
-      <div id="world" data-pose="0">
-        <div class="grid-floor"></div>
-        <svg class="player" viewBox="42 18 425 375" aria-hidden="true">
-          <defs>
-            <linearGradient id="floor" x2="0" y2="1">
-              <stop stop-color="#6e94af"/>
-              <stop offset="1" stop-color="#35536e"/>
-            </linearGradient>
-          </defs>
-          <g opacity=".65" fill="#bce0ff">
-            <rect x="76" y="93" width="5" height="5"/>
-            <rect x="409" y="100" width="7" height="7"/>
-            <rect x="366" y="56" width="4" height="4"/>
-            <rect x="110" y="190" width="4" height="4"/>
-          </g>
-          <path d="M66 313 250 255 444 315 250 376Z" fill="#203448"/>
-          <path d="M66 301 250 244 444 303 250 363Z" fill="url(#floor)"/>
-          <path d="M66 301 250 363 250 376 66 313Z" fill="#2a4359"/>
-          <path d="M250 363 444 303 444 315 250 376Z" fill="#192d43"/>
-          <g transform="translate(332 219)">
-            <path d="M0 0 85 -27 112 20 28 48Z" fill="#18314f" stroke="#95c3e9" stroke-width="3"/>
-            <path d="M9 12 94 -15M19 24 104 -3M28 36 112 10M28 -9 56 39M56 -18 84 30" stroke="#6da5d7" stroke-width="2"/>
-            <path d="M52 41v33m-14 6 33 -11" stroke="#9ab0bd" stroke-width="5"/>
-          </g>
-          <ellipse cx="244" cy="310" rx="85" ry="19" fill="#14273a" opacity=".65"/>
-          <g stroke-linejoin="round">
-            <path d="M184 225 237 225 237 302 183 302Z" fill="#263348"/>
-            <path d="M237 225 252 216 252 290 237 302Z" fill="#111d31"/>
-            <path d="M250 225 304 225 304 302 250 302Z" fill="#263348"/>
-            <path d="M304 225 320 216 320 290 304 302Z" fill="#111d31"/>
-            <path d="M181 289h57v25h-62zM249 289h57v25h-57z" fill="#e9edf3"/>
-            <path d="M238 289 252 280 252 304 238 314ZM306 289 320 280 320 304 306 314Z" fill="#a8b8c9"/>
-            <path d="M177 151 306 151 306 238 177 238Z" fill="#eaf1f7"/>
-            <path d="M306 151 329 139 329 225 306 238Z" fill="#a7bfd8"/>
-            <path d="M177 151 200 139 329 139 306 151Z" fill="#fff"/>
-            <path d="M218 151 243 174 270 151 259 145 243 156 231 145Z" fill="#86a6c6"/>
-            <path d="M239 173h8l4 57h-12z" fill="#315a8a"/>
-            <rect x="273" y="179" width="21" height="17" rx="1" fill="#244d7b"/>
-            <text x="283.5" y="190" text-anchor="middle" font-family="Arial" font-size="6" font-weight="bold" fill="#fff">UTE</text>
-            <g id="armL">
-              <path d="M139 153 175 153 175 207 139 207Z" fill="#eaf1f7"/>
-              <path d="M139 207h36v36h-36z" fill="#e5b58b"/>
-              <path d="M175 153 186 145 186 235 175 243Z" fill="#b8c6d5"/>
-            </g>
-            <g id="armR">
-              <path d="M311 155 348 155 348 207 311 207Z" fill="#eaf1f7"/>
-              <path d="M311 207h37v36h-37z" fill="#e5b58b"/>
-              <path d="M348 155 362 145 362 232 348 243Z" fill="#a4b9d0"/>
-            </g>
-            <g id="face">
-              <path d="M205 74 281 74 281 147 205 147Z" fill="#edbc93"/>
-              <path d="M281 74 302 60 302 133 281 147Z" fill="#c99570"/>
-              <path d="M205 74 226 60 302 60 281 74Z" fill="#f8d3ab"/>
-              <path d="M199 61 221 46 303 46 310 76 285 88 269 72 253 86 235 73 218 91 199 85Z" fill="#252a35"/>
-              <path d="M199 61 221 46 303 46 281 62Z" fill="#4a5060"/>
-              <path d="M281 62 303 46 310 76 285 88Z" fill="#151d2a"/>
-              <rect x="222" y="101" width="9" height="12" rx="2" fill="#282a32"/>
-              <rect x="258" y="101" width="9" height="12" rx="2" fill="#282a32"/>
-              <path d="M236 124q9 8 18 0" fill="none" stroke="#8c5240" stroke-width="3" stroke-linecap="round"/>
-            </g>
-          </g>
-          <g transform="translate(92 254)">
-            <path d="M0 10 24 0 46 12 22 23Z" fill="#c3ee67"/>
-            <path d="M0 10 22 23 22 46 0 33Z" fill="#6eaa3c"/>
-            <path d="M22 23 46 12 46 35 22 46Z" fill="#4e7a37"/>
-          </g>
-        </svg>
-        <button class="js-only" id="pose"><svg class="icon cycle" aria-hidden="true"><use href="#i-cycle"/></svg><span data-en="Change pose">Đổi dáng</span></button>
+      <div id="world" data-mode="solar">
+        <div class="stage-grid" aria-hidden="true"></div>
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="stage-hud mono" aria-live="polite"><i aria-hidden="true"></i><span id="hud-text">PV · 4.96 kWp · PR 80%</span></div>
+        <button type="button" id="avatar-stage" class="avatar-stage" aria-label="Tương tác với nhân vật của Tài" data-label="Interact with Tài's character">
+          <img src="tai-avatar.webp" width="800" height="800" loading="lazy" decoding="async" alt="Minh họa nhân vật pixel-art Nguyễn Văn Hữu Tài cầm máy tính bảng mô phỏng điện mặt trời bên tấm pin và tua-bin gió" data-alt-en="Pixel-art isometric diorama of Nguyễn Văn Hữu Tài holding a holographic solar tablet next to a PV panel and wind turbine">
+        </button>
         <span id="speech" role="status" hidden></span>
+        <div class="mode-bar js-only" role="group" aria-label="Chọn chế độ hiển thị nhân vật" data-label="Select character mode">
+          <button type="button" data-mode="solar" aria-pressed="true"><span data-en="Solar PV">Solar PV</span></button>
+          <button type="button" data-mode="code" aria-pressed="false"><span data-en="Builder">Lập trình</span></button>
+          <button type="button" data-mode="intern" aria-pressed="false"><span data-en="Internship">Thực tập</span></button>
+        </div>
       </div>
       <div class="bio">
-        <span class="mono">@nvht2707 &nbsp; / &nbsp; HCMUTE</span>
-        <h3>Nguyễn Văn Hữu Tài</h3>
-        <dl class="facts">
-          <div><dt data-en="School">Trường</dt><dd>HCMUTE</dd></div>
-          <div><dt data-en="Major">Ngành</dt><dd data-en="Renewable Energy">Năng lượng tái tạo</dd></div>
-          <div><dt data-en="Graduation">Tốt nghiệp</dt><dd data-en="2029 (expected)">2029 (dự kiến)</dd></div>
-        </dl>
-        <p data-en="I’m working towards becoming a renewable energy engineer. How many panels fit on a rooftop, how much shading hits them, and how fast does the system pay back? I build Tài Solar to answer each question with real equations.">Mình hướng tới mục tiêu trở thành kỹ sư năng lượng tái tạo. Khi học điện mặt trời, mình luôn tự hỏi một mái nhà lắp được bao nhiêu tấm pin, đổ bóng ra sao và bao lâu hoàn vốn — Tài Solar là cách mình tự kiểm chứng từng phương án bằng số liệu.</p>
-        <div class="skills">
-          <div><h4 data-en="Energy engineering">Kỹ thuật năng lượng</h4><ul class="chips"><li>Solar PV</li><li data-en="MPPT &amp; String Sizing">Tính chuỗi MPPT</li><li data-en="DC/AC Cable Drop">Dây DC/AC &amp; Sụt áp</li><li data-en="NOAA Shading">Bóng che NOAA</li><li data-en="EVN 5-tier ROI">Hoàn vốn EVN 5 bậc</li></ul></div>
-          <div><h4 data-en="Used in projects">Đã dùng trong dự án</h4><ul class="chips"><li>JavaScript</li><li>HTML / CSS</li><li>SVG / DXF</li><li>Open-Meteo API</li><li>Telegram Bot API</li></ul></div>
-          <div><h4 data-en="Learning next">Đang học</h4><ul class="chips"><li>AutoCAD</li><li>PVsyst / PVGIS</li><li>Python</li><li>IoT</li><li data-en="Electronics">Điện tử</li></ul></div>
+        <div class="bio-head">
+          <span class="mono">@nvht2707 &nbsp;·&nbsp; HCMUTE &nbsp;·&nbsp; TP.HCM</span>
+          <h3>Nguyễn Văn Hữu Tài</h3>
+          <p class="bio-lead" data-en="I’m a Renewable Energy student with a habit of coding what I learn. Instead of leaving solar formulas on paper, I build Tài Solar to answer real rooftop questions: how many panels fit, how shading moves, and when the system pays back.">Mình là sinh viên Năng lượng tái tạo có thói quen học tới đâu, xây công cụ kiểm chứng tới đó. Thay vì chỉ giữ công thức trên giấy, mình viết Tài Solar để trả lời câu hỏi thực tế: mái nhà này lắp được bao nhiêu tấm pin, đổ bóng ra sao và bao lâu hoàn vốn.</p>
         </div>
-        <div class="rank">
-          <svg class="crest" viewBox="0 0 200 145" aria-hidden="true">
-            <defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffac7"/><stop offset=".5" stop-color="#ffcc54"/><stop offset="1" stop-color="#ca641b"/></linearGradient></defs>
-            <g fill="url(#gold)"><path id="wing" d="M81 53 8 27 24 55 62 69 23 63 39 81 70 88 43 88 61 101 84 101Z"/><use href="#wing" transform="translate(200 0) scale(-1 1)"/>
-            <path d="m100 7 19 26 28-12-7 66-40 47-40-47-7-66 28 12Z"/></g>
-            <path fill="#743219" d="m100 26 15 22 23-13-9 49-29 36-29-36-9-49 23 13Z"/>
-            <path fill="#241a37" d="m100 31 20 22 10-6-7 35-23 29-23-29-7-35 10 6Z"/>
-            <path fill="#fff2ac" d="m100 37 8 24 22 6-22 7-8 27-8-27-22-7 22-6Z"/>
-            <path fill="#ff9049" d="m100 52 7 15-7 15-7-15Z"/><path fill="white" d="m100 52 7 15h-7Z"/>
-            <path fill="#ffe17c" d="M34 8h4v6h6v4h-6v6h-4v-6h-6v-4h6zM157 104h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/>
-          </svg>
-          <div><h4 data-en="Arena of Valor · Highest rank">Liên Quân · Hạng cao nhất</h4><strong data-en="Chiến Thần (Master)">Chiến Thần</strong></div>
-          <div class="hobbies"><h4 data-en="Off campus">Ngoài giờ học</h4><span data-en="Making TikToks, coffee and fashion">Làm TikTok, cà phê và thời trang</span></div>
+        <dl class="facts-grid">
+          <div><dt data-en="University">Trường</dt><dd>HCMUTE</dd><small data-en="Renewable Energy">Năng lượng tái tạo</small></div>
+          <div><dt data-en="Graduation">Lộ trình</dt><dd data-en="2025 – 2029">2025 – 2029</dd><small data-en="Open to internships">Sẵn sàng thực tập</small></div>
+          <div><dt data-en="Focus">Thế mạnh</dt><dd>Solar PV + Web</dd><small data-en="Design automation">Tự động hóa thiết kế</small></div>
+        </dl>
+        <ul class="pillars" aria-label="Điểm nổi bật" data-label="Highlights">
+          <li>
+            <strong data-en="Build-to-Learn">Học bằng cách xây</strong>
+            <span data-en="Turn every PV calculation into a working browser tool anyone can test.">Biến từng công thức PV thành ứng dụng chạy thật ngay trên trình duyệt.</span>
+          </li>
+          <li>
+            <strong data-en="Real Engineering Data">Ưu tiên số liệu thực</strong>
+            <span data-en="Uses real datasheets, Open-Meteo ERA5, NOAA sun equations &amp; 5-tier EVN tariffs.">Dùng datasheet hãng, bức xạ Open-Meteo ERA5, phương trình NOAA &amp; EVN 5 bậc.</span>
+          </li>
+          <li>
+            <strong data-en="Field-Ready Mindset">Hướng tới công trình</strong>
+            <span data-en="Eager to pair AutoCAD/PVsyst workflows with real rooftop operating data.">Sẵn sàng học AutoCAD/PVsyst và đối chiếu mô phỏng với dữ liệu vận hành thực tế.</span>
+          </li>
+        </ul>
+        <div class="skill-rows">
+          <div class="skill-row energy"><h4 data-en="Solar PV">Kỹ thuật PV</h4><ul class="chips"><li>Solar PV</li><li data-en="MPPT &amp; Strings">Chuỗi MPPT</li><li data-en="DC/AC Cable Drop">Cáp DC/AC &amp; Sụt áp</li><li data-en="NOAA Shading">Bóng che NOAA</li><li data-en="EVN 5-tier ROI">EVN 5 bậc</li></ul></div>
+          <div class="skill-row build"><h4 data-en="Tech Stack">Công cụ &amp; Code</h4><ul class="chips"><li>JavaScript</li><li>HTML / CSS</li><li>SVG / DXF</li><li>Open-Meteo API</li><li>Telegram Bot API</li></ul></div>
+          <div class="skill-row next"><h4 data-en="Learning Next">Đang mở rộng</h4><ul class="chips"><li>AutoCAD</li><li>PVsyst / PVGIS</li><li>Python</li><li data-en="IoT &amp; Electronics">IoT &amp; Điện tử</li></ul></div>
         </div>
       </div>
     </div>
