@@ -982,5 +982,7 @@ $('sunSlider').oninput=update
 window.addEventListener('resize',render)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();else startLoop()})
 
-show(true)
+const deepKwp=Number(new URLSearchParams(location.search).get('kwp'))
+if(Number.isFinite(deepKwp)&&deepKwp>0)show(false,'energyTab')
+else show(true)
 })()

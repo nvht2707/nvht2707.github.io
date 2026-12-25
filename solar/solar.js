@@ -2301,3 +2301,30 @@ function offer11(a,blob){
  dlg.onclose=()=>{dlg.remove();setTimeout(()=>URL.revokeObjectURL(u),90000)}
  document.body.append(dlg);dlg.showModal()
 }
+// Optional deep-link preset from TAI.WORLD mini estimator (?kwp=5&psh=4.3&pr=80)
+;(() => {
+  try {
+    const q = new URLSearchParams(location.search);
+    const kwp = Number(q.get('kwp'));
+    const psh = Number(q.get('psh'));
+    const pr = Number(q.get('pr'));
+    if (!Number.isFinite(kwp) || kwp <= 0) return;
+    const panels = Math.max(1, Math.min(999, Math.round((kwp * 1000) / 500)));
+    const wp = Math.max(100, Math.min(1500, Math.round((kwp * 1000) / panels)));
+    if ($('n')) $('n').value = panels;
+    if ($('w')) $('w').value = wp;
+    if ($('ac')) $('ac').value = Math.max(1, Math.round(kwp * 10) / 10);
+    if (Number.isFinite(psh) && psh >= 1 && psh <= 10 && $('sun')) {
+      $('sun').value = psh;
+      $('handSolar')?.click();
+    }
+    if (Number.isFinite(pr) && pr >= 40 && pr <= 100 && $('pr')) $('pr').value = pr;
+    $('energyTab')?.click();
+    $('form')?.dispatchEvent(new Event('input', { bubbles: true }));
+    const msg = 'Đã nạp cấu hình ' + fmt(kwp, 1) + ' kWp' + (Number.isFinite(psh) ? ' · ' + fmt(psh, 1) + ' h/ngày' : '') + (Number.isFinite(pr) ? ' · PR ' + fmt(pr, 0) + '%' : '') + ' từ TAI.WORLD';
+    if ($('notice')) {
+      put('notice', msg);
+      setTimeout(() => { if ($('notice')) put('notice', msg); }, 80);
+    }
+  } catch {}
+})();

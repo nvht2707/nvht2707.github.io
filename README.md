@@ -1,27 +1,21 @@
 # TAI.WORLD
 
-Portfolio của Nguyễn Văn Hữu Tài, sinh viên Năng lượng tái tạo tại HCMUTE.
+Portfolio của **Nguyễn Văn Hữu Tài**, sinh viên ngành Năng lượng tái tạo tại HCMUTE.
 
 - [Trang chủ](https://nvht2707.github.io/)
+- [CV chuẩn in PDF](https://nvht2707.github.io/cv/)
 - [Tài Solar Engineering Pro](https://nvht2707.github.io/solar/)
-- [Tài Radar · TÀI NPC](https://t.me/taidzbot)
-- [Tài Finance](https://t.me/Taifinancebot)
+- [Tài Radar](https://t.me/taidzbot) (`@taidzbot`)
+- [Tài Finance](https://t.me/Taifinancebot) (`@Taifinancebot`)
 
-## Chạy và cập nhật
+## Kiến trúc & tính năng (v2.2)
 
-Mở `index.html` trong trình duyệt. Giữ các tệp `tai-*.webp`, `tai-site.css` và `tai-site.js` cùng thư mục với trang chủ. Trang sử dụng HTML, CSS và JavaScript thuần. GitHub Pages phục vụ nội dung từ thư mục gốc nhánh `main`. Ứng dụng trong `solar/` hoạt động độc lập.
+- HTML, CSS và JavaScript thuần — không phụ thuộc thư viện nặng, tối ưu Core Web Vitals và hỗ trợ PWA offline qua `sw.js`.
+- Bố cục Featured Showcase cho **Tài Solar Engineering Pro** kèm hộp thoại **Case Study** kỹ thuật chi tiết.
+- Công cụ **Tính nhanh sản lượng** hỗ trợ chọn nhanh 6 thành phố Việt Nam, ước tính tiết kiệm EVN, giảm phát thải CO₂ và truyền trực tiếp thông số (`?kwp=...&psh=...&pr=...`) sang `/solar/`.
+- Trang **CV Web in PDF** tại `/cv/` tự động đồng bộ ngôn ngữ (VI/EN) và giao diện sáng/tối.
+- Song ngữ đầy đủ VI/EN (bao gồm `<title>`, `<meta description>`, `alt` hình ảnh và hộp thoại), tối ưu vùng chạm mobile `>= 44×44px` theo WCAG 2.1 AA.
 
-Nội dung tiếng Việt nằm trong HTML, bản dịch tiếng Anh trong thuộc tính `data-en` và `data-label`. Các thông báo tương tác nằm trong `tai-site.js`. Kiểm tra lại đường dẫn trên thẻ dự án và trong hộp thoại khi đổi địa chỉ ứng dụng hoặc tên bot.
+## Chạy và kiểm tra
 
-## Bản dùng thử
-
-- Solar ước tính sản lượng 30 ngày từ công suất lắp đặt, số giờ nắng đỉnh và tỷ lệ tổn thất. Với 3 kWp, 4 giờ nắng đỉnh mỗi ngày và tổn thất 20%, kết quả là 288 kWh.
-- Radar minh họa hai chủ đề với nội dung mẫu.
-- Finance dùng ngân sách giả định 100.000 ₫. Đóng hộp thoại sẽ xóa các khoản chi mẫu.
-
-Các bản dùng thử chạy tại trình duyệt. Trang chỉ lưu tùy chọn ngôn ngữ, giao diện và hiệu ứng trên thiết bị. Liên kết Zalo chứa số điện thoại công khai. Nút sao chép lấy số từ chính liên kết này.
-
-## Kiểm tra trước khi đăng
-
-Thử điều hướng bằng bàn phím và menu trên điện thoại, đổi ngôn ngữ, đổi giao diện, bật hoặc tắt hiệu ứng, mở cả ba bản dùng thử và kiểm tra các liên kết ra ngoài. Các liên kết chính vẫn truy cập được khi tắt JavaScript.
-
+Mở trực tiếp trên máy chủ tĩnh cục bộ (hoặc `index.html`) để kiểm tra điều hướng bàn phím, menu di động, chuyển ngôn ngữ VI/EN, Dark/Light mode, các hộp thoại tương tác, liên kết deep-link sang `/solar/` và bản in PDF tại `/cv/`.

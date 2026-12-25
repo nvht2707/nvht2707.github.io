@@ -7,9 +7,18 @@
   const read = key => { try { return localStorage.getItem('tai-' + key); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem('tai-' + key, value); } catch {} };
   const tr = (vi, en) => root.lang === 'vi' ? vi : en;
-  const number = n => n.toLocaleString(tr('vi-VN', 'en-US'), { maximumFractionDigits: 2 });
+  const number = (n, digits = 2) => n.toLocaleString(tr('vi-VN', 'en-US'), { maximumFractionDigits: digits });
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const titleVI = document.title;
+  const titleEN = 'Nguyễn Văn Hữu Tài · Renewable Energy Student, Solar PV · TAI.WORLD';
+  const descVI = metaDesc ? metaDesc.content : '';
+  const descEN = 'Portfolio of Nguyễn Văn Hữu Tài, Renewable Energy student at HCMUTE: Tài Solar Engineering Pro 3D rooftop design app and Telegram automation bots. Open to renewable energy internships.';
+
   const translations = all('[data-en]').map(el => [el, el.textContent, el.dataset.en]);
   const labels = all('[data-label]').map(el => [el, el.ariaLabel || el.getAttribute('aria-label'), el.dataset.label]);
+  const alts = all('[data-alt-en]').map(el => [el, el.getAttribute('alt') || '', el.dataset.altEn]);
+
   const menu = $('menu');
   const nav = $('nav');
   const mobile = matchMedia('(max-width: 840px)');
@@ -27,7 +36,8 @@
     const fxLabel = motion ? tr('Tắt hiệu ứng', 'Pause effects') : tr('Bật hiệu ứng', 'Enable effects');
     $('theme').setAttribute('aria-label', themeLabel);
     $('theme').title = themeLabel;
-    document.querySelector('meta[name="theme-color"]').content = light ? '#f4f7fc' : '#090e1b';
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.content = light ? '#f4f7fc' : '#090e1b';
     fx.setAttribute('aria-pressed', String(motion));
     fx.setAttribute('aria-label', fxLabel);
     fx.title = fxLabel;
@@ -38,14 +48,18 @@
 
   function language(value) {
     root.lang = value;
+    document.title = tr(titleVI, titleEN);
+    if (metaDesc) metaDesc.content = tr(descVI, descEN);
     for (const [el, vi, en] of translations) el.textContent = tr(vi, en);
     for (const [el, vi, en] of labels) el.setAttribute('aria-label', tr(vi, en));
+    for (const [el, vi, en] of alts) el.setAttribute('alt', tr(vi, en));
     $('toast').hidden = $('speech').hidden = true;
     syncTools();
     calculate();
     balance();
     schedule();
   }
+
   $('lang').onclick = () => {
     language(tr('en', 'vi'));
     save('lang', root.lang);
@@ -97,7 +111,6 @@
       if (page.section.getBoundingClientRect().top <= threshold) active = page;
     }
     if (max - scrollY < 3) {
-      // The final two anchors can share a scroll position on tall screens.
       active = location.hash === '#quests' ? pages[3] : pages[4];
     }
     if (current !== active) {
@@ -115,6 +128,7 @@
     addEventListener(event, schedule, { passive: true });
   }
 
+  // Hero ambient sparks
   const stars = [[21,10],[34,15],[50,22],[46,42],[56,12],[62,7],[84,11],[90,23]];
   const flies = [[49,92],[53,77],[65,79],[69,70],[80,79],[85,88],[91,75],[96,64]];
   [...stars, ...flies].forEach(([x, y], i) => {
@@ -129,6 +143,7 @@
     }).observe($('home'));
   }
 
+  // Interactive voxel character
   $('pose').onclick = () => {
     const pose = (Number($('world').dataset.pose) + 1) % 4;
     $('world').dataset.pose = pose;
@@ -142,20 +157,52 @@
     speechTimer = setTimeout(() => $('speech').hidden = true, 1800);
   };
 
-  // Everything in the three previews lives in memory on this page.
+  // Upgraded Solar Estimator with Vietnam city presets, EVN savings, CO2 & deep-link to /solar/
+  const cityButtons = all('.city-bar button[data-psh]');
+  function syncCityChips(sunVal) {
+    for (const btn of cityButtons) {
+      btn.setAttribute('aria-pressed', String(Math.abs(Number(btn.dataset.psh) - sunVal) < 0.05));
+    }
+  }
   function calculate() {
     const capacity = $('size').valueAsNumber;
     const sun = $('sun').valueAsNumber;
     const loss = $('loss').valueAsNumber;
-    const daily = capacity * sun * (1 - loss / 100);
+    const pr = Math.max(0, 100 - loss);
+    const daily = capacity * sun * (pr / 100);
+    const monthly = daily * 30;
+    const annual = daily * 365;
+    const monthlySavingsVnd = monthly * 0.7 * 3100;
+    const co2KgYr = annual * 0.6766;
+
     $('kw').value = number(capacity) + ' kWp';
-    $('psh').value = number(sun) + ' h';
+    $('psh').value = number(sun, 1) + ' h';
     $('pct').value = loss + '%';
-    $('result').value = number(daily * 30) + ' kWh';
-    $('daily').textContent = number(daily) + tr(' kWh/ngày', ' kWh/day');
+    $('result').value = number(monthly, 0) + ' kWh';
+    $('daily').textContent = number(daily, 1) + tr(' kWh/ngày · ', ' kWh/day · ') + number(annual, 0) + tr(' kWh/năm', ' kWh/yr');
+    $('savings').textContent = '~' + number(monthlySavingsVnd / 1e6, 2) + tr(' tr ₫/tháng', 'M ₫/mo');
+    $('co2').textContent = '~' + number(co2KgYr, 0) + ' kg CO₂';
+    syncCityChips(sun);
+
+    const deepLink = $('solar-deep-link');
+    if (deepLink) {
+      const params = new URLSearchParams({
+        kwp: String(capacity),
+        psh: String(sun),
+        pr: String(pr)
+      });
+      deepLink.href = 'solar/?' + params.toString();
+    }
   }
   $('solar').addEventListener('input', calculate);
+  for (const btn of cityButtons) {
+    btn.onclick = () => {
+      $('sun').value = btn.dataset.psh;
+      calculate();
+    };
+  }
 
+  // Tài Radar preview tabs
   for (const btn of all('[data-preview]')) {
     btn.onclick = () => {
       for (const tab of all('[data-preview]')) {
@@ -165,12 +212,13 @@
     };
   }
 
+  // Tài Finance sample budget
   function balance() {
     const spent = expenses.reduce((sum, cost) => sum + cost, 0);
     const remaining = 100000 - spent;
-    $('balance').value = number(remaining) + ' ₫';
+    $('balance').value = number(remaining, 0) + ' ₫';
     $('balance').classList.toggle('negative', remaining < 0);
-    $('spent').textContent = tr('Đã chi ', 'Spent ') + number(spent) + ' ₫ · ' + expenses.length
+    $('spent').textContent = tr('Đã chi ', 'Spent ') + number(spent, 0) + ' ₫ · ' + expenses.length
       + tr(' khoản', expenses.length === 1 ? ' entry' : ' entries');
     $('undo').disabled = !expenses.length;
   }
@@ -189,12 +237,24 @@
     balance();
   });
 
+  // Native modal dialogs + switch between case study & estimator
+  function openDialog(id) {
+    const dialog = $(id);
+    if (!dialog) return;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
   for (const btn of all('[data-dialog]')) {
-    const dialog = $(btn.dataset.dialog);
+    btn.onclick = () => openDialog(btn.dataset.dialog);
+  }
+  for (const btn of all('[data-switch-dialog]')) {
     btn.onclick = () => {
-      dialog.showModal();
-      dialog.scrollTop = 0;
+      const parent = btn.closest('dialog');
+      if (parent) parent.close();
+      openDialog(btn.dataset.switchDialog);
     };
+  }
+  for (const dialog of all('dialog')) {
     dialog.addEventListener('click', e => {
       if (e.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
@@ -203,6 +263,7 @@
     });
   }
 
+  // Copy Email, Copy Zalo & Web Share
   async function copyText(text, confirmation) {
     try {
       await navigator.clipboard.writeText(text);
@@ -214,6 +275,10 @@
       window.prompt(tr('Sao chép nội dung bên dưới', 'Copy the text below'), text);
     }
   }
+  $('copy-email').onclick = () => {
+    const email = $('email').href.replace(/^mailto:/i, '');
+    copyText(email, tr('Đã sao chép email HCMUTE', 'Email address copied'));
+  };
   $('copy').onclick = () => {
     const phone = new URL($('zalo').href).pathname.slice(1);
     copyText(phone, tr('Đã sao chép số Zalo', 'Zalo number copied'));
@@ -232,36 +297,32 @@
   }
   for (const btn of all('button.share')) btn.onclick = share;
 
-  // Scroll reveal nhẹ cho các khối nội dung bên dưới hero.
-  const revealTargets = all('.section-head, .card, .profile, .steps li, .contact > *');
+  // Snappy scroll reveal (does not obscure content near viewport)
+  const revealTargets = all('.card, .profile, .steps li, .contact > *');
   if ('IntersectionObserver' in window && !reduced.matches && root.dataset.fx !== 'off') {
     const io = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add('in');
-        setTimeout(() => entry.target.style.transitionDelay = '', 900);
+        setTimeout(() => entry.target.style.transitionDelay = '', 650);
         io.unobserve(entry.target);
       }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    revealTargets.forEach((el, i) => {
-      // Khối đã nằm trong màn hình lúc tải thì hiện ngay, không ẩn.
-      if (el.getBoundingClientRect().top < innerHeight) return;
+    }, { rootMargin: '0px 0px -2% 0px', threshold: 0.01 });
+    revealTargets.forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight * 1.05) return;
       el.classList.add('reveal');
-      el.style.transitionDelay = (i % 3) * 70 + 'ms';
       io.observe(el);
     });
   }
 
-  // Chỉ hiện nút CV khi file PDF thực sự tồn tại, tránh link hỏng.
-  const cvLinks = all('[data-cv]');
-  if (cvLinks.length && location.protocol.startsWith('http')) {
-    fetch(cvLinks[0].href, { method: 'HEAD' })
-      .then(res => { if (res.ok) cvLinks.forEach(a => a.hidden = false); })
-      .catch(() => {});
+  // Register lightweight offline Service Worker on HTTP(S)
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
   }
 
   $('year').textContent = Math.max(2026, new Date().getFullYear());
   root.classList.add('js');
   language(read('lang') === 'en' ? 'en' : 'vi');
 })();
-

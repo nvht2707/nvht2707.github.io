@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CV · Nguyễn Văn Hữu Tài · Sinh viên Năng lượng tái tạo (HCMUTE)</title>
+  <meta name="description" content="Hồ sơ năng lực (CV) của Nguyễn Văn Hữu Tài, sinh viên ngành Năng lượng tái tạo tại HCMUTE, ứng tuyển thực tập Solar PV & Kỹ thuật năng lượng.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#090e1b">
+  <link rel="canonical" href="https://nvht2707.github.io/cv/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <script>
+    try {
+      if (localStorage.getItem('tai-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090e1b;
+      --bar: rgba(8, 13, 27, .95);
+      --sheet: #ffffff;
+      --ink: #111b2b;
+      --muted: #46556e;
+      --line: #d8e1ee;
+      --accent: #1d5e2a;
+      --accent-soft: #eef7f0;
+      --lime: #b4fa68;
+      --mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', monospace;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    :root[data-theme=light] {
+      color-scheme: light;
+      --bg: #eef2f8;
+      --bar: rgba(255, 255, 255, .96);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14.5px; line-height: 1.5; }
+    a { color: #125699; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid #64c7ff; outline-offset: 3px; }
+
+    /* Top bar (screen only) */
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bar); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(130, 150, 185, .22);
+      padding: 12px 16px;
+    }
+    .toolbar-inner {
+      max-width: 840px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tbtn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 0 15px; border-radius: 10px;
+      font-size: 14px; font-weight: 650; cursor: pointer; border: 1px solid #354463;
+      background: #141f36; color: #f5f7ff; font-family: inherit;
+    }
+    :root[data-theme=light] .tbtn { background: #ffffff; color: #111b2b; border-color: #cbd5e6; }
+    .tbtn:hover { border-color: var(--lime); }
+    .tbtn.primary { background: var(--lime); color: #111d0e; border-color: var(--lime); }
+    .tbtn.primary:hover { filter: brightness(1.06); }
+
+    /* A4 Resume Sheet */
+    main { padding: 26px 16px 48px; }
+    .sheet {
+      max-width: 820px; margin: 0 auto;
+      background: var(--sheet); color: var(--ink);
+      border-radius: 14px; padding: 38px 44px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, .35);
+    }
+    :root[data-theme=light] .sheet { box-shadow: 0 10px 35px rgba(17, 27, 43, .1); border: 1px solid var(--line); }
+
+    .cv-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;
+      padding-bottom: 18px; border-bottom: 2px solid var(--ink);
+    }
+    .cv-head h1 { margin: 0; font-size: 28px; letter-spacing: -.03em; line-height: 1.15; }
+    .cv-role { margin: 5px 0 0; font-size: 15px; font-weight: 650; color: var(--accent); }
+    .cv-meta {
+      list-style: none; margin: 0; padding: 0;
+      text-align: right; font-size: 13.5px; color: var(--muted);
+      display: grid; gap: 3px;
+    }
+    .cv-meta a { color: var(--ink); font-weight: 550; }
+
+    section { margin-top: 20px; }
+    h2 {
+      margin: 0 0 10px; font-family: var(--mono); font-size: 12.5px;
+      letter-spacing: .09em; text-transform: uppercase; color: var(--accent);
+      display: flex; align-items: center; gap: 10px;
+    }
+    h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    p { margin: 0; color: #243247; }
+
+    .row-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .row-item h3 { margin: 0; font-size: 16px; color: var(--ink); }
+    .row-item .meta { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+    .sub { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+
+    .proj { margin-bottom: 14px; }
+    .proj:last-child { margin-bottom: 0; }
+    .proj ul { margin: 6px 0 0; padding-left: 18px; color: #243247; }
+    .proj li { margin-bottom: 4px; }
+    .proj-links { font-size: 13px; margin-top: 2px; color: var(--muted); }
+
+    .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .skill-box {
+      background: #f7f9fc; border: 1px solid var(--line); border-radius: 9px; padding: 11px 13px;
+    }
+    .skill-box h3 { margin: 0 0 6px; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+    .skill-box p { font-size: 13.5px; line-height: 1.5; color: #243247; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .badge {
+      background: var(--accent-soft); color: var(--accent); border: 1px solid #c3e2ca;
+      font-size: 12px; font-weight: 650; padding: 3px 9px; border-radius: 6px; font-family: var(--mono);
+    }
+
+    @media (max-width: 720px) {
+      .sheet { padding: 24px 20px; border-radius: 10px; }
+      .cv-head { flex-direction: column; gap: 12px; }
+      .cv-meta { text-align: left; }
+      .skill-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 11mm 12mm; }
+      body { background: #ffffff !important; font-size: 10.2pt; line-height: 1.42; }
+      .toolbar { display: none !important; }
+      main { padding: 0; }
+      .sheet {
+        max-width: none; margin: 0; padding: 0;
+        box-shadow: none !important; border: none !important; border-radius: 0;
+      }
+      .cv-head h1 { font-size: 20pt; }
+      section { margin-top: 13px; }
+      .proj, .skill-box { break-inside: avoid; }
+      .skill-box { background: #ffffff; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <a class="tbtn" href="../">← <span data-en="Back to TAI.WORLD">Về TAI.WORLD</span></a>
+      <div class="toolbar-group">
+        <button type="button" class="tbtn" id="lang-btn" aria-label="Switch to English">EN / VI</button>
+        <button type="button" class="tbtn primary" id="print-btn"><span data-en="Print / Save PDF">In / Lưu PDF</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="sheet">
+      <div class="cv-head">
+        <div>
+          <h1>Nguyễn Văn Hữu Tài</h1>
+          <p class="cv-role" data-en="Renewable Energy Student · Solar PV Design &amp; Engineering Tools">Sinh viên Năng lượng tái tạo · Thiết kế Solar PV &amp; Công cụ kỹ thuật</p>
+          <div class="badge-row">
+            <span class="badge" data-en="Open to Internships">Sẵn sàng thực tập</span>
+            <span class="badge">HCMUTE · 2029</span>
+          </div>
+        </div>
+        <ul class="cv-meta">
+          <li><a href="mailto:25154104@student.hcmute.edu.vn">25154104@student.hcmute.edu.vn</a></li>
+          <li>Zalo / Tel: <a href="https://zalo.me/0788629507" target="_blank" rel="noopener">0788 629 507</a></li>
+          <li>Portfolio: <a href="https://nvht2707.github.io/" target="_blank" rel="noopener">nvht2707.github.io</a></li>
+          <li>GitHub: <a href="https://github.com/nvht2707" target="_blank" rel="noopener">github.com/nvht2707</a></li>
+          <li data-en="Ho Chi Minh City, Vietnam">TP. Hồ Chí Minh, Việt Nam</li>
+        </ul>
+      </div>
+
+      <section>
+        <h2 data-en="Objective">Mục tiêu nghề nghiệp</h2>
+        <p data-en="Renewable Energy undergraduate at HCMUTE seeking a Solar PV / Renewable Energy Internship. Strong habit of turning photovoltaic engineering theory into working browser-based simulation tools (3D rooftop layout, NOAA shading, MPPT sizing, cable drop, EVN payback) and eager to verify simulated designs against real EPC projects.">Sinh viên ngành Công nghệ Kỹ thuật Năng lượng tái tạo tại HCMUTE, tìm kiếm cơ hội thực tập mảng Điện mặt trời (Solar PV) / Năng lượng tái tạo. Có thế mạnh chuyển hóa lý thuyết kỹ thuật thành phần mềm mô phỏng chạy thực tế (bố trí mái 3D, bóng che NOAA, phân bổ MPPT, tính dây DC/AC, hoàn vốn EVN 5 bậc) và mong muốn đối chiếu thiết kế với công trình vận hành thực tế.</p>
+      </section>
+
+      <section>
+        <h2 data-en="Education">Học vấn</h2>
+        <div class="row-item">
+          <h3 data-en="Ho Chi Minh City University of Technology and Education (HCMUTE)">Trường Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh (HCMUTE)</h3>
+          <span class="meta" data-en="Expected 2029">Dự kiến tốt nghiệp 2029</span>
+        </div>
+        <p class="sub" data-en="Major: Renewable Energy Engineering Technology · Focus: Engineering Physics, Basic Electronics, Technical Drawing (AutoCAD), Solar PV Systems">Ngành: Công nghệ Kỹ thuật Năng lượng tái tạo · Trọng tâm: Vật lý kỹ thuật, Điện tử cơ bản, Vẽ kỹ thuật (AutoCAD), Hệ thống điện mặt trời</p>
+      </section>
+
+      <section>
+        <h2 data-en="Featured Engineering Projects">Dự án kỹ thuật nổi bật</h2>
+
+        <div class="proj">
+          <div class="row-item">
+            <h3>Tài Solar Engineering Pro (V1.2)</h3>
+            <span class="meta">Vanilla JS · 3D/SVG/DXF · Open-Meteo · EVN 5-tier</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://nvht2707.github.io/solar/" target="_blank" rel="noopener">nvht2707.github.io/solar/</a> ·
+            <a href="https://github.com/nvht2707/nvht2707.github.io/tree/main/solar" target="_blank" rel="noopener">github.com/nvht2707/nvht2707.github.io/tree/main/solar</a>
+          </div>
+          <ul>
+            <li data-en="Built a zero-backend rooftop solar PV engineering web app with 7 integrated modules, running offline on both desktop and mobile browsers.">Xây dựng web app thiết kế điện mặt trời mái nhà 7 phân hệ không cần backend, chạy offline mượt mà trên cả máy tính và điện thoại.</li>
+            <li data-en="Implemented 3D/2D freeform polygon roof designer (up to 32 vertices), draggable roof obstacles, 30-minute NOAA solar-position shading simulation, and AutoCAD DXF / SVG drawing export.">Tích hợp thiết kế mái đa giác 3D/2D (tối đa 32 đỉnh), kéo thả vật cản mái, mô phỏng bóng che mỗi 30 phút bằng phương trình Mặt Trời NOAA và xuất bản vẽ AutoCAD DXF / SVG.</li>
+            <li data-en="Preloaded 29 real equipment datasheets (LONGi Hi-MO 7, Trina Vertex S+, Huawei SUN2000 L1, SolaX X1-BOOST G4) for temperature-corrected MPPT string checks, DC/AC copper &amp; aluminum cable drop, and Battery Lab (LiFePO₄, NMC, Lead-acid).">Tích hợp 29 thiết bị thực tế (LONGi Hi-MO 7, Trina Vertex S+, Huawei SUN2000 L1, SolaX X1-BOOST G4) để kiểm tra chuỗi MPPT theo nhiệt độ, tính sụt áp cáp DC/AC đồng – nhôm và Battery Lab (LiFePO₄, NMC, ắc quy chì).</li>
+            <li data-en="Integrated Open-Meteo ERA5 tilted-plane irradiance, automated Bill of Materials (BOM), PDF technical/quotation reports, and 20-year cash flow using Vietnam's 5-tier EVN tariff (Decision 2892/QĐ-BCT).">Kết nối bức xạ mặt phẳng nghiêng Open-Meteo ERA5, tự động bóc tách vật tư (BOM), xuất hồ sơ kỹ thuật/báo giá PDF và dòng tiền 20 năm theo biểu giá EVN 5 bậc (QĐ 2892/QĐ-BCT).</li>
+          </ul>
+        </div>
+
+        <div class="proj">
+          <div class="row-item">
+            <h3>Tài Radar (<a href="https://t.me/taidzbot" target="_blank" rel="noopener">@taidzbot</a>)</h3>
+            <span class="meta">Telegram Bot API · Automation</span>
+          </div>
+          <ul>
+            <li data-en="Automated Telegram news digest bot curating renewable energy and AI updates on user-selected topics and daily schedules, with direct links to original sources.">Bot Telegram tự động tổng hợp và gửi bản tin Năng lượng tái tạo &amp; AI theo chủ đề và khung giờ người dùng chọn, đính kèm liên kết bài gốc.</li>
+          </ul>
+        </div>
+
+        <div class="proj">
+          <div class="row-item">
+            <h3>Tài Finance (<a href="https://t.me/Taifinancebot" target="_blank" rel="noopener">@Taifinancebot</a>)</h3>
+            <span class="meta">Telegram Bot API · AI Vision</span>
+          </div>
+          <ul>
+            <li data-en="Personal finance Telegram bot logging income, expenses and debts with AI Vision parsing of bank transfer screenshots.">Bot Telegram quản lý thu chi, công nợ và đọc thông tin giao dịch tự động từ ảnh chụp màn hình chuyển khoản bằng AI Vision.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-en="Technical Skills">Kỹ năng kỹ thuật</h2>
+        <div class="skill-grid">
+          <div class="skill-box">
+            <h3 data-en="Solar PV &amp; Energy">Kỹ thuật Solar PV</h3>
+            <p data-en="PV yield modeling (PSH, PR), MPPT &amp; string sizing, DC/AC cable &amp; voltage drop, NOAA shading geometry, battery backup (SOC/DoD), 5-tier EVN ROI.">Mô phỏng sản lượng (PSH, PR), phân bổ chuỗi MPPT, tính cáp DC/AC &amp; sụt áp, bóng che NOAA, lưu trữ (SOC/DoD), hoàn vốn EVN 5 bậc.</p>
+          </div>
+          <div class="skill-box">
+            <h3 data-en="Software &amp; Web">Phần mềm &amp; Lập trình</h3>
+            <p data-en="JavaScript (ES6+), HTML5 / CSS3, SVG &amp; DXF generation, Open-Meteo REST API, Telegram Bot API, Git &amp; GitHub Pages.">JavaScript (ES6+), HTML5 / CSS3, sinh bản vẽ SVG &amp; DXF, Open-Meteo API, Telegram Bot API, Git &amp; GitHub Pages.</p>
+          </div>
+          <div class="skill-box">
+            <h3 data-en="Learning Next">Đang phát triển thêm</h3>
+            <p data-en="AutoCAD 2D electrical &amp; layout drawings, PVsyst &amp; PVGIS cross-validation, Python data analysis, IoT solar monitoring.">AutoCAD 2D (layout &amp; SLD), đối chiếu PVsyst / PVGIS, Python phân tích dữ liệu, IoT giám sát điện mặt trời.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const items = [...document.querySelectorAll('[data-en]')].map(el => [el, el.textContent, el.dataset.en]);
+      const titleVI = document.title;
+      const titleEN = 'CV · Nguyễn Văn Hữu Tài · Renewable Energy Student (HCMUTE)';
+      const langBtn = document.getElementById('lang-btn');
+
+      function applyLang(lang) {
+        root.lang = lang;
+        const isVI = lang === 'vi';
+        document.title = isVI ? titleVI : titleEN;
+        for (const [el, vi, en] of items) el.textContent = isVI ? vi : en;
+        langBtn.textContent = isVI ? 'EN' : 'VI';
+        langBtn.setAttribute('aria-label', isVI ? 'Switch to English' : 'Đổi sang tiếng Việt');
+      }
+
+      langBtn.onclick = () => {
+        const next = root.lang === 'vi' ? 'en' : 'vi';
+        applyLang(next);
+        try { localStorage.setItem('tai-lang', next); } catch {}
+      };
+      document.getElementById('print-btn').onclick = () => window.print();
+
+      let saved = 'vi';
+      try { if (localStorage.getItem('tai-lang') === 'en') saved = 'en'; } catch {}
+      applyLang(saved);
+    })();
+  </script>
+</body>
+</html>
