@@ -7,14 +7,14 @@
   const STATE_KEY = 'tai-solar-consumer-state';
   const $ = id => document.getElementById(id);
 
-  // Vietnam cities (lat, lon, avg PSH h/day, monthly solar weighting)
+  // Vietnam cities (lat, lon, avg PSH h/day — unified with TAI.WORLD ERA5 baseline)
   const CITIES = [
-    { name: 'TP.HCM', lat: 10.8231, lon: 106.6297, psh: 4.9, idx: 0 },
-    { name: 'Hà Nội', lat: 21.0278, lon: 105.8342, psh: 3.7, idx: 1 },
-    { name: 'Đà Nẵng', lat: 16.0544, lon: 108.2022, psh: 4.5, idx: 2 },
-    { name: 'Nha Trang', lat: 12.2388, lon: 109.1967, psh: 5.2, idx: 3 },
-    { name: 'Cần Thơ', lat: 10.0452, lon: 105.7469, psh: 4.8, idx: 4 },
-    { name: 'Phan Rang', lat: 11.5643, lon: 108.9886, psh: 5.5, idx: 5 }
+    { name: 'TP.HCM', lat: 10.8231, lon: 106.6297, psh: 4.33, idx: 0 },
+    { name: 'Hà Nội', lat: 21.0278, lon: 105.8342, psh: 3.5, idx: 1 },
+    { name: 'Đà Nẵng', lat: 16.0544, lon: 108.2022, psh: 4.2, idx: 2 },
+    { name: 'Nha Trang', lat: 12.2388, lon: 109.1967, psh: 4.9, idx: 3 },
+    { name: 'Cần Thơ', lat: 10.0452, lon: 105.7469, psh: 4.5, idx: 4 },
+    { name: 'Phan Rang', lat: 11.5643, lon: 108.9886, psh: 5.3, idx: 5 }
   ];
 
   // EVN 5-tier residential tariff (QĐ 2892/QĐ-BCT, before 8% VAT)
@@ -285,7 +285,7 @@
     <!-- TAB 1: NHU CẦU (Screenshot 1) -->
     <div class="sx-pane" data-pane="need">
       <div class="sx-hero-text">
-        <h1 id="sxHeroTitle">Nhà bạn nên lắp 8 tấm pin</h1>
+        <h2 id="sxHeroTitle">Nhà bạn nên lắp 8 tấm pin</h2>
         <p id="sxHeroSub"></p>
       </div>
       <div class="sx-house-stage" id="sxHouseStage"></div>
@@ -598,12 +598,14 @@
   // Sync Consumer specs into the Pro ("Thợ") inputs seamlessly
   function syncToPro() {
     const sys = computeSystem();
+    const city = CITIES[state.cityIdx] || CITIES[0];
     if ($('countPV')) $('countPV').value = String(sys.panels);
     if ($('powerPV')) $('powerPV').value = String(state.panelWp);
     if ($('acPV')) $('acPV').value = String(sys.invKw);
     if ($('n')) $('n').value = String(sys.panels);
     if ($('w')) $('w').value = String(state.panelWp);
     if ($('ac')) $('ac').value = String(sys.invKw);
+    if ($('sun')) $('sun').value = String(city.psh);
     if ($('inv')) $('inv').value = String(Number((sys.totalCost / 1e6).toFixed(1)));
     if ($('pvform')) $('pvform').dispatchEvent(new Event('input', { bubbles: true }));
     if ($('form')) $('form').dispatchEvent(new Event('input', { bubbles: true }));
@@ -1030,7 +1032,27 @@
   $('sxRoofTilt').onchange = e => { state.tilt = Number(e.target.value); saveState(); renderAll(); };
   $('sxTimeRange').oninput = e => { stopSunPlay(); state.minute = Number(e.target.value); saveState(); renderSunTab(); };
   $('sxSpeed').onchange = e => { state.speed = Number(e.target.value); saveState(); };
-  $('sxReset').onclick = () => { Object.assign(state, DEFAULTS); saveState(); renderAll(); };
+  let prevResetState = null;
+  $('sxReset').onclick = () => {
+    const btn = $('sxReset');
+    if (prevResetState) {
+      Object.assign(state, prevResetState);
+      prevResetState = null;
+      btn.textContent = 'Nhập lại';
+    } else {
+      prevResetState = { ...state };
+      Object.assign(state, DEFAULTS);
+      btn.textContent = 'Hoàn tác';
+      setTimeout(() => {
+        if (prevResetState) {
+          prevResetState = null;
+          btn.textContent = 'Nhập lại';
+        }
+      }, 6000);
+    }
+    saveState();
+    renderAll();
+  };
 
   // Bridges from Consumer tabs straight into Pro Engineering tabs
   $('sxOpenProEnergy').onclick = () => setRole('pro', 'energyTab');
@@ -1050,13 +1072,13 @@
     }
   }, true);
 
-  // Respect 3D House quick-navigation buttons without touching home.js!
+  // Respect 3D House quick-navigation buttons without touching home.js
   const sunHome = $('sunHome');
   if (sunHome) {
     sunHome.addEventListener('click', e => {
       const btn = e.target.closest('button');
       if (!btn) return;
-      if (btn.id === 'sunGo') setRole('user');
+      if (btn.id === 'sunGo') setRole('pro', 'projectTab');
       else if (btn.dataset.tab) setRole('pro', btn.dataset.tab);
     }, true);
   }

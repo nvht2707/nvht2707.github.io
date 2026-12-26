@@ -7,17 +7,22 @@ try{if(localStorage.getItem(FX_KEY)==='off')fxOn=false}catch{}
 
 const main=document.createElement('div')
 main.id='sunHome'
+main.setAttribute('role','region')
+main.setAttribute('aria-label','Mô hình nhà năng lượng mặt trời 3D')
 main.innerHTML=`<div class="sunInner">
 <div class="sunBar">
-  <strong><i>☀</i> TÀI SOLAR <small>PRO</small></strong>
+  <div class="sunBrandRow">
+    <a class="sunHomeLink" href="../">← TAI.WORLD</a>
+    <strong>TÀI SOLAR <small>3D</small></strong>
+  </div>
   <div class="sunBarRight">
-    <button type="button" id="sunFx" aria-pressed="${fxOn}" aria-label="Bật hoặc tắt hiệu ứng chuyển động">✨ FX</button>
+    <button type="button" id="sunFx" aria-pressed="${fxOn}" aria-label="Bật hoặc tắt hiệu ứng chuyển động">FX</button>
     <button type="button" id="sunGo">Dự án ↗</button>
   </div>
 </div>
 <div class="sunTitle">
-  <div><small>MÔ PHỎNG · NHÀ Ở 3D</small><h1 id="sunName"></h1><p id="sunPhase"></p></div>
-  <button type="button" id="sunMode">☾ Buổi tối</button>
+  <div><h2 id="sunName"></h2><p id="sunPhase"></p></div>
+  <button type="button" id="sunMode">Buổi tối</button>
 </div>
 <div class="sunStats">
   <div>Hệ pin<b id="sunPower"></b></div>
@@ -70,7 +75,7 @@ document.body.append(main)
 const back=document.createElement('button')
 back.id='sunBack'
 back.type='button'
-back.textContent='⌂  Tổng quan năng lượng 3D'
+back.textContent='Xem mô hình nhà 3D'
 document.querySelector('main.wrap').prepend(back)
 
 const canvas=$('sunModel'),ctx=canvas.getContext('2d')
@@ -511,56 +516,35 @@ function render(){
       face([[-5.7,.59,0],[-2.74,.59,0],[-2.74,3.1,0],[-5.7,3.1,0]],'#1a2536')
       face([[-5.25,.66,2.24],[-3.15,.66,2.24]],null,'#ffe8a6',3.2,day?8:16,'#ffd36b')
 
-      // Lamborghini parked inside garage (Giallo yellow wedge profile!)
-      const carClose=(Math.hypot(taiPos.x-(-4.2),taiPos.y-.05)<1.55)
-      const lightsOn=!day||carClose
-      // Floor underglow / shadow
-      const cg=proj([-4.22,1.12,.04])
+      // Solar EV Wallbox Charger mounted on left garage wall
+      box(-5.65,1.25,1.02,-5.42,1.62,1.52,'#e2e8f0','#94a3b8','#f8fafc')
+      const evLed=proj([-5.4,1.44,1.34])
+      ctx.fillStyle=pv>.2?'#34e6b0':'#60a5fa'
+      ctx.beginPath();ctx.arc(evLed[0],evLed[1],2.4,0,Math.PI*2);ctx.fill()
+
+      // Compact neutral electric vehicle charging in garage
+      const cg=proj([-4.22,1.22,.04])
       ctx.save()
-      ctx.fillStyle='rgba(0,0,0,.55)'
+      ctx.fillStyle='rgba(0,0,0,.45)'
       ctx.beginPath()
-      ctx.ellipse(cg[0],cg[1]+2,k*1.08,k*.34,0,0,Math.PI*2)
+      ctx.ellipse(cg[0],cg[1]+2,k*1.04,k*.32,0,0,Math.PI*2)
       ctx.fill()
-      if(lightsOn){
-        // Headlight beams spilling onto driveway!
-        const lb1=proj([-4.82,.55,.22]),lb2=proj([-5.35,-1.18,.04]),lb3=proj([-4.38,-1.18,.04])
-        const rb1=proj([-3.62,.55,.22]),rb2=proj([-4.02,-1.18,.04]),rb3=proj([-3.08,-1.18,.04])
-        const bg=ctx.createLinearGradient(0,lb1[1],0,lb2[1])
-        bg.addColorStop(0,day?'rgba(255,244,185,.34)':'rgba(255,245,195,.62)')
-        bg.addColorStop(1,'rgba(255,240,175,0)')
-        ctx.fillStyle=bg
-        ctx.beginPath();ctx.moveTo(lb1[0],lb1[1]);ctx.lineTo(lb2[0],lb2[1]);ctx.lineTo(lb3[0],lb3[1]);ctx.closePath();ctx.fill()
-        ctx.beginPath();ctx.moveTo(rb1[0],rb1[1]);ctx.lineTo(rb2[0],rb2[1]);ctx.lineTo(rb3[0],rb3[1]);ctx.closePath();ctx.fill()
-      }
       ctx.restore()
 
-      // Lower chassis & front bumper (facing -Y out of garage)
-      const lY=['#ffd426','#e5a400'],lSide=['#d69400','#9e6900'],lTop=['#ffe766','#ffc81f'],lGlass=['#101e33','#29486b']
-      // Rear spoiler (carbon black)
-      box(-4.92,2.22,.72,-3.52,2.44,.79,'#18212e','#111822','#364659')
-      // Main body block (low, wide supercar stance)
-      box(-4.98,.58,.15,-3.46,2.38,.52,lY,lSide,lTop)
-      // Sloped front hood
-      face([[-4.9,.28,.21],[-3.54,.28,.21],[-3.46,.98,.52],[-4.98,.98,.52]],lTop,'#fff099',.7)
-      // Front aggressive splitter + air intakes
-      face([[-4.96,.25,.14],[-3.48,.25,.14],[-3.48,.28,.24],[-4.96,.28,.24]],'#141c28')
-      face([[-4.83,.25,.18],[-4.5,.25,.18],[-4.52,.26,.25],[-4.81,.26,.25]],'#050910')
-      face([[-3.94,.25,.18],[-3.61,.25,.18],[-3.63,.26,.25],[-3.92,.26,.25]],'#050910')
-      // Side air intake vent
-      if(s>0)face([[-3.45,1.28,.24],[-3.45,1.82,.24],[-3.45,1.9,.44],[-3.45,1.38,.44]],'#121a26')
-      else face([[-4.99,1.28,.24],[-4.99,1.82,.24],[-4.99,1.9,.44],[-4.99,1.38,.44]],'#121a26')
-      // Cabin / low sleek windshield & roof
-      face([[-4.76,.8,.51],[-3.68,.8,.51],[-3.76,1.5,.79],[-4.68,1.5,.79]],lGlass,'#6899c4',.8)
-      face([[-4.68,1.5,.79],[-3.76,1.5,.79],[-3.7,2.08,.67],[-4.74,2.08,.67]],lTop,'#fff099',.6)
-      if(s>0)face([[-3.68,.8,.51],[-3.46,1.02,.52],[-3.5,1.88,.52],[-3.7,2.08,.67],[-3.76,1.5,.79]],lGlass,'#4e7499',.6)
-      else face([[-4.76,.8,.51],[-4.98,1.02,.52],[-4.94,1.88,.52],[-4.74,2.08,.67],[-4.68,1.5,.79]],lGlass,'#4e7499',.6)
-      // Center badge on hood
-      const bdg=proj([-4.22,.56,.37])
-      ctx.fillStyle='#151b26';ctx.beginPath();ctx.arc(bdg[0],bdg[1],1.8,0,Math.PI*2);ctx.fill()
-      // Wheels & alloy rims
-      for(const [wx,wy] of [[-4.98,.78],[-4.98,1.98],[-3.46,.78],[-3.46,1.98]]){
+      const evFront=['#5c7794','#3f5873'],evSide=['#3a526c','#273b52'],evTop=['#849eb8','#65819e'],evGlass=['#101e33','#264363']
+      // Main body & greenhouse
+      box(-4.92,.66,.18,-3.52,2.34,.58,evFront,evSide,evTop)
+      face([[-4.86,.44,.24],[-3.58,.44,.24],[-3.52,.98,.58],[-4.92,.98,.58]],evTop,'#b3c8dd',.7)
+      face([[-4.74,.88,.57],[-3.7,.88,.57],[-3.76,1.46,.92],[-4.68,1.46,.92]],evGlass,'#7da8cf',.8)
+      face([[-4.68,1.46,.92],[-3.76,1.46,.92],[-3.74,2.08,.88],[-4.7,2.08,.88]],evTop,'#b3c8dd',.6)
+      if(s>0)face([[-3.7,.88,.57],[-3.52,1.06,.58],[-3.54,1.92,.58],[-3.74,2.08,.88],[-3.76,1.46,.92]],evGlass,'#53789c',.6)
+      else face([[-4.74,.88,.57],[-4.92,1.06,.58],[-4.9,1.92,.58],[-4.7,2.08,.88],[-4.68,1.46,.92]],evGlass,'#53789c',.6)
+      // Charging cable from wallbox to EV port
+      face([[-5.42,1.44,1.06],[-5.15,1.28,.72],[-4.92,1.12,.52]],null,pv>.2?'#34e6b0':'#7dd3fc',1.8)
+      // Wheels
+      for(const [wx,wy] of [[-4.92,.84],[-4.92,1.98],[-3.52,.84],[-3.52,1.98]]){
         if((s>0&&wx<-4)||(s<=0&&wx>-4))continue
-        const wp=proj([wx,wy,.18])
+        const wp=proj([wx,wy,.2])
         ctx.save()
         ctx.fillStyle='#111722'
         ctx.beginPath();ctx.ellipse(wp[0],wp[1],Math.max(3,k*.21),Math.max(2.6,k*.17),0,0,Math.PI*2);ctx.fill()
@@ -568,15 +552,12 @@ function render(){
         ctx.beginPath();ctx.ellipse(wp[0],wp[1],Math.max(1.5,k*.11),Math.max(1.3,k*.09),0,0,Math.PI*2);ctx.fill()
         ctx.restore()
       }
-      // Iconic Y-shaped LED headlights
-      const hlCol=lightsOn?'#fffef0':'#d5e5f5'
-      ctx.save()
-      if(lightsOn){ctx.shadowBlur=12;ctx.shadowColor='#fff2b0'}
-      face([[-4.9,.3,.27],[-4.6,.33,.32]],null,hlCol,lightsOn?2.4:1.6)
-      face([[-3.54,.3,.27],[-3.84,.33,.32]],null,hlCol,lightsOn?2.4:1.6)
-      ctx.restore()
+      // Subtle daytime running headlights
+      const hlCol=!day?'#eef6ff':'#c4d6e8'
+      face([[-4.84,.46,.32],[-4.58,.47,.34]],null,hlCol,1.8)
+      face([[-3.6,.46,.32],[-3.86,.47,.34]],null,hlCol,1.8)
 
-      // Raised roller door slats at the top (showing open garage!)
+      // Raised roller door slats at the top (showing open garage)
       face([[-5.7,.56,1.88],[-2.74,.56,1.88],[-2.74,.56,2.31],[-5.7,.56,2.31]],['#1e293d','#39475e'])
       for(let i=0;i<3;i++)face([[-5.7,.55,1.96+i*.12],[-2.74,.55,1.96+i*.12]],null,'#64748b',.9)
       face([[-5.6,.54,2.4],[-2.85,.54,2.4]],null,day?'#ffe29a':'#ffcf6a',day?2:3.2)
@@ -984,5 +965,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();
 
 const deepKwp=Number(new URLSearchParams(location.search).get('kwp'))
 if(Number.isFinite(deepKwp)&&deepKwp>0)show(false,'energyTab')
-else show(true)
+else show(false)
 })()

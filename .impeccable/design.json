@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T20:50:00Z",
+  "title": "Design System: TAI.WORLD",
+  "extensions": {
+    "colorMeta": {
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Deep Telemetry Navy",
+        "canonical": "#05080f",
+        "tonalRamp": [
+          "#020408",
+          "#05080f",
+          "#0b111c",
+          "#131e30",
+          "#22344f",
+          "#4a6386",
+          "#9bb0cc",
+          "#edf3fc"
+        ]
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "Blueprint Canvas",
+        "canonical": "#f1f5fa",
+        "tonalRamp": [
+          "#0b1320",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#96adc7",
+          "#cbd6e4",
+          "#f1f5fa"
+        ]
+      },
+      "signal-emerald": {
+        "role": "primary",
+        "displayName": "Signal Emerald",
+        "canonical": "#34f59a",
+        "tonalRamp": [
+          "#04150d",
+          "#073621",
+          "#0b5735",
+          "#0f7a4a",
+          "#17a866",
+          "#34f59a",
+          "#8ffac6",
+          "#e6f6ee"
+        ]
+      },
+      "signal-cyan": {
+        "role": "secondary",
+        "displayName": "Telemetry Cyan",
+        "canonical": "#38bdf8",
+        "tonalRamp": [
+          "#082f49",
+          "#0c4a6e",
+          "#075985",
+          "#0369a1",
+          "#1463b4",
+          "#38bdf8",
+          "#7dd3fc",
+          "#e6f2ff"
+        ]
+      },
+      "solar-amber": {
+        "role": "primary",
+        "displayName": "Solar Amber",
+        "canonical": "#f5b335",
+        "tonalRamp": [
+          "#2e1702",
+          "#5c2e05",
+          "#824207",
+          "#b45309",
+          "#d97706",
+          "#f5b335",
+          "#fcd36a",
+          "#fff2d8"
+        ]
+      },
+      "fault-rose": {
+        "role": "semantic",
+        "displayName": "Fault Rose",
+        "canonical": "#fb7185",
+        "tonalRamp": [
+          "#4c0519",
+          "#881337",
+          "#9f1239",
+          "#b91c1c",
+          "#e11d48",
+          "#fb7185",
+          "#fda4af",
+          "#ffe5e3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline on portfolio."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headers and app titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project cards and module panels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, case summaries, and CV bullets."
+      },
+      "label-mono": {
+        "displayName": "Mono Label",
+        "purpose": "Measurements, units, coordinates, and form labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog-shadow",
+        "value": "0 18px 40px rgba(3, 8, 18, 0.45)",
+        "purpose": "Modal dialogs and popovers."
+      },
+      {
+        "name": "sheet-shadow-dark",
+        "value": "0 18px 48px rgba(0, 0, 0, 0.36)",
+        "purpose": "A4 CV sheet on dark backdrop."
+      },
+      {
+        "name": "sheet-shadow-light",
+        "value": "0 8px 24px rgba(15, 23, 42, 0.08)",
+        "purpose": "A4 CV sheet on light backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-snappy",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Hover, panel reveal, and control transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1120px"
+      },
+      {
+        "name": "md",
+        "value": "860px"
+      },
+      {
+        "name": "sm",
+        "value": "700px"
+      },
+      {
+        "name": "xs",
+        "value": "590px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Dark Telemetry)",
+      "kind": "button",
+      "refersTo": "button-primary-dark",
+      "description": "Main action CTA on dark portfolio surfaces.",
+      "html": "<button class=\"ds-btn-primary\">Xem dự án</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #34f59a; background: #34f59a; color: #04150d; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: background-color 0.15s ease, transform 0.15s ease; } .ds-btn-primary:hover { background: #58ffaf; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2.5px solid #38bdf8; outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Solar Workbench Primary Button",
+      "kind": "button",
+      "refersTo": "button-solar-primary",
+      "description": "High-contrast amber CTA for PDF export and core actions in /solar/.",
+      "html": "<button class=\"ds-btn-solar\">In / PDF</button>",
+      "css": ".ds-btn-solar { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border-radius: 10px; border: 1px solid #f5b335; background: #f5b335; color: #0e1d30; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: filter 0.15s ease, transform 0.12s ease; } .ds-btn-solar:hover { filter: brightness(1.05); } .ds-btn-solar:focus-visible { outline: 2.5px solid #1463b4; outline-offset: 2px; } .ds-btn-solar:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Machined Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action button with 1px structural border.",
+      "html": "<button class=\"ds-btn-secondary\">Xem / In CV</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid #2d4668; background: #0b111c; color: #edf3fc; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14.5px; font-weight: 600; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; } .ds-btn-secondary:hover { border-color: #34f59a; color: #34f59a; } .ds-btn-secondary:focus-visible { outline: 2.5px solid #38bdf8; outline-offset: 3px; } .ds-btn-secondary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Instrument Spec Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Structured engineering container with corner ticks reserved for technical instruments.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-panel-title\">OSC-PV · TP.HCM (10.82°N)</div><div class=\"ds-panel-val\">3,97 kW</div></div>",
+      "css": ".ds-panel { background: #0b111c; border: 1px solid #1e2d44; border-radius: 10px; padding: 18px 20px; color: #edf3fc; font-family: 'Be Vietnam Pro', system-ui, sans-serif; } .ds-panel-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #9bb0cc; margin-bottom: 6px; } .ds-panel-val { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #34f59a; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Engineering Text Input",
+      "kind": "input",
+      "description": "Accessible form input with AA placeholder contrast and clear focus state.",
+      "html": "<label class=\"ds-field\"><span>EMAIL LIÊN HỆ</span><input type=\"email\" placeholder=\"hr@company.vn\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; } .ds-field span { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #9bb0cc; } .ds-field input { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 6px; border: 1px solid #2d4668; background: #131e30; color: #edf3fc; font-size: 14.5px; } .ds-field input::placeholder { color: #8da4c2; opacity: 1; } .ds-field input:focus-visible { border-color: #34f59a; outline: 2.5px solid #38bdf8; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Precision Solar Blueprint",
+    "overview": "TAI.WORLD blends the calm clarity of an engineering blueprint with the live readability of a photovoltaic telemetry panel. Every visual choice exists to reinforce technical credibility: crisp Vietnamese diacritics, tabular numerals for measurements, structured specification layouts, and high-contrast surfaces that stay legible in bright field sunlight or dark late-night workspaces.\n\nWe intentionally reject decorative \"AI slop\" tropes: gradient display text, zero-offset neon halos, decorative pulsing dots, click confetti bursts, ambient dust particles, and cosmetic SCADA labels stamped onto non-instrument prose. Instrument detailing (corner registration ticks, status indicators) is reserved strictly for genuine technical instruments such as the live 24h PV oscilloscope and featured Solar specification panel.",
+    "keyCharacteristics": [
+      "Shared Light Blueprint and Dark Telemetry token architecture synced via tai-theme-v4 across /, /cv/, and /solar/.",
+      "Be Vietnam Pro for all Vietnamese/English UI and display copy, paired with JetBrains Mono (tabular-nums) strictly for code, measurements, units, and coordinates.",
+      "Restrained elevation built from 1px structural borders and tonal surface steps rather than heavy glow shadows.",
+      "Minimum 12px functional UI labels and 44x44px touch targets on mobile/coarse pointers."
+    ],
+    "rules": [
+      {
+        "name": "The Earned-Signal Rule",
+        "body": "Never apply neon glow halos (box-shadow: 0 0 ...) or pulsing animations to static labels; reserve signal hues strictly for live metrics, active states, and semantic warnings.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Theme-Key Rule",
+        "body": "All three surfaces (/, /cv/, /solar/) read and write tai-theme-v4, ensuring seamless Light Blueprint and Dark Telemetry transitions with zero dark-only dead toggles.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat-Instrument Rule",
+        "body": "Do not nest bordered cards inside bordered cards; use hairline dividers (1px solid var(--line)) or subtle surface tints to separate sub-blocks within a panel.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep all functional UI text at 12px or larger and verify >= 4.5:1 contrast (including form placeholders and chart labels) in both Dark and Light themes.",
+      "Do use Be Vietnam Pro + JetBrains Mono (tabular-nums) consistently across /, /cv/, and /solar/.",
+      "Do preserve visible :focus-visible outlines on every interactive button, link, tab, and chart bar.",
+      "Do target prefers-reduced-motion: reduce selectively to disable ambient/looping motion while preserving instant state feedback."
+    ],
+    "donts": [
+      "Don't use gradient-clipped text (background-clip: text), zero-offset neon halos, decorative pulsing dots, or click confetti bursts.",
+      "Don't apply left-bar side-tabs (border-left: 3px on rounded boxes) or hardcode dark-only backgrounds inside themeable views.",
+      "Don't stretch pseudo-element click overlays across multi-action cards or text blocks.",
+      "Don't diverge city PSH constants or localStorage theme keys between / and /solar/."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "1045c1d47d1f0d69eb325cfa15cd98d8d986b1b95d1a837aa8ca2896992ccc97"
+  }
+}

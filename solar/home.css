@@ -1,128 +1,109 @@
-/* TÀI SOLAR 3D Showcase */
+/* TÀI SOLAR 3D Showcase — Unified Typography, AA Contrast & Touch Targets */
 body.sunOpen{background:#070d1b}
 body.sunOpen>header,body.sunOpen>main,body.sunOpen>#mobile11{display:none!important}
 #sunBack{
-  background:linear-gradient(135deg,#132c44,#0f2235);
-  color:#ffdf8c;border:1px solid rgba(255,215,120,.26);
-  margin:12px 0;padding:10px 16px;border-radius:12px;
+  background:var(--surface);
+  color:var(--ink-strong);border:1px solid var(--line-hi);
+  margin:10px 0 12px;padding:10px 16px;border-radius:10px;
   display:inline-flex;align-items:center;gap:8px;min-height:44px;
-  font-weight:650;box-shadow:0 6px 18px rgba(7,13,27,.18);
-  transition:transform .2s,border-color .2s,background .2s;
+  font-weight:650;font-size:13.5px;
+  transition:border-color .18s,background-color .18s,color .18s;
 }
-#sunBack:hover{transform:translateY(-1px);border-color:rgba(255,215,120,.6)}
+#sunBack:hover{border-color:var(--blue);color:var(--blue)}
+:root[data-theme="dark"] #sunBack{background:var(--surface-alt);color:#ffdf8c;border-color:rgba(255,215,120,.3)}
+:root[data-theme="dark"] #sunBack:hover{border-color:rgba(255,215,120,.65);color:#ffe9ad}
 
 #sunHome{
   --sky-top:#070d1d;
-  --sky-mid:#111d38;
-  --sky-glow:rgba(66,130,210,.22);
+  --sky-mid:#0f1c34;
   --accent:#ffcf6a;
-  --glass:rgba(255,255,255,.06);
-  --glass-hi:rgba(255,255,255,.11);
-  --border:rgba(255,255,255,.14);
-  --muted:#aec0d6;
+  --glass:rgba(12,22,40,.8);
+  --glass-hi:rgba(18,32,56,.92);
+  --border:rgba(164,204,240,.22);
+  --muted:#c9daee;
   min-height:100dvh;color:#f4f8ff;position:relative;overflow-x:clip;
-  background:
-    radial-gradient(ellipse 72% 48% at 50% 42%,var(--sky-glow),transparent 70%),
-    linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 58%,#090f1e 100%);
-  font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
-  transition:background .6s ease;
+  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 58%,#090f1e 100%);
+  font:15px/1.5 var(--font-ui,'Be Vietnam Pro',system-ui,-apple-system,sans-serif);
 }
-.sunInner{width:min(960px,94%);margin:auto;padding:12px 0 26px;position:relative;z-index:1}
+.sunInner{width:min(960px,94%);margin:auto;padding:14px 0 28px;position:relative;z-index:1}
 
-/* Buttons */
-#sunHome button{
+/* Buttons & Links */
+#sunHome button,
+.sunHomeLink{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
   border:1px solid var(--border);color:#edf4ff;background:var(--glass);
-  padding:8px 14px;border-radius:13px;font-size:14px;font-weight:600;
-  min-height:42px;touch-action:manipulation;cursor:pointer;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  transition:background .2s,border-color .2s,transform .18s,box-shadow .2s;
+  padding:8px 14px;border-radius:10px;font-size:14px;font-weight:600;
+  min-height:44px;touch-action:manipulation;cursor:pointer;text-decoration:none;
+  transition:background-color .18s,border-color .18s,color .18s;
 }
-#sunHome button:hover{background:var(--glass-hi);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
-#sunHome button:active{transform:translateY(0)}
-#sunHome button:focus-visible{outline:2px solid #75c8ff;outline-offset:2px}
+#sunHome button:hover,.sunHomeLink:hover{background:var(--glass-hi);border-color:rgba(196,222,250,.48)}
+#sunHome button:focus-visible,.sunHomeLink:focus-visible{outline:2.5px solid #75c8ff;outline-offset:2px}
 #sunHome #sunGo{
-  background:linear-gradient(135deg,#ffd67a,#f4b23c);
-  color:#142236;border-color:rgba(255,232,165,.8);
-  box-shadow:0 6px 20px rgba(255,193,71,.28);
+  background:#f5b335;
+  color:#0e1d30;border-color:#f5b335;font-weight:700;
 }
-#sunHome #sunGo:hover{box-shadow:0 8px 24px rgba(255,193,71,.42);filter:brightness(1.04)}
-#sunHome #sunFx{min-width:56px;padding:6px 11px;font-size:12.5px;letter-spacing:.04em}
-#sunHome #sunFx[aria-pressed=false]{opacity:.6;text-decoration:line-through}
+#sunHome #sunGo:hover{filter:brightness(1.06)}
+#sunHome #sunFx{min-width:54px;padding:6px 12px;font-size:12.5px;letter-spacing:.04em}
+#sunHome #sunFx[aria-pressed=false]{opacity:.68;text-decoration:line-through}
 
 /* Top bar & title */
-.sunBar,.sunTitle,.sunTime,#sunScene section,.sunTools,.sunBarRight{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.sunBarRight{gap:8px}
-.sunBar strong{display:inline-flex;align-items:center;gap:6px;letter-spacing:.08em;font-size:16px}
-.sunBar i{
-  font-style:normal;color:#ffcb57;font-size:23px;line-height:1;display:inline-block;
-  filter:drop-shadow(0 0 10px rgba(255,203,87,.55));
-  animation:sunSpin 18s linear infinite;
-}
-#sunHome.fxOff .sunBar i{animation:none}
-@keyframes sunSpin{to{transform:rotate(360deg)}}
+.sunBar,.sunTitle,.sunTime,#sunScene section,.sunTools,.sunBarRight,.sunBrandRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sunBarRight,.sunBrandRow{gap:8px}
+.sunBar strong{display:inline-flex;align-items:center;gap:6px;letter-spacing:.05em;font-size:15.5px;color:#fff}
+.sunBar small{color:#7ee6d4;letter-spacing:.06em;font-size:12px;font-weight:700}
 
-#sunHome small{color:#62e6cc;font-size:11px;letter-spacing:1.5px;font-weight:750;text-transform:uppercase}
-.sunBar small{color:#7ee6d4;letter-spacing:.08em;font-size:10.5px}
-.sunTitle{margin:10px 0 10px;gap:12px}
+.sunTitle{margin:12px 0 12px;gap:12px}
 .sunTitle>div{min-width:0}
-#sunHome h1{
-  font-size:clamp(22px,3.8vw,32px);margin:2px 0;color:#fff;font-weight:780;
-  letter-spacing:-.025em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  text-shadow:0 2px 18px rgba(0,0,0,.35);
+#sunHome h2{
+  font-size:clamp(22px,3.6vw,30px);margin:0 0 2px;color:#fff;font-weight:750;
+  letter-spacing:-.02em;line-height:1.2;
 }
-#sunHome #sunPhase{font-size:12.5px;color:#b8cbe0;margin:0}
-#sunHome #sunMode{white-space:nowrap;color:#ffe29b;border-color:rgba(255,214,122,.28);background:rgba(255,204,92,.09)}
+#sunHome #sunPhase{font-size:13px;color:#c9daee;margin:0}
+#sunHome #sunMode{white-space:nowrap;color:#ffe29b;border-color:rgba(255,214,122,.35);background:rgba(255,204,92,.12)}
 
-/* Glass KPI strip */
+/* High-contrast KPI strip */
 .sunStats{
   display:grid;grid-template-columns:repeat(3,1fr);text-align:center;
-  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
-  border:1px solid var(--border);border-radius:18px;padding:11px 8px;
-  color:var(--muted);font-size:12.5px;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.1);
+  background:rgba(7,15,29,.84);
+  border:1px solid var(--border);border-radius:14px;padding:12px 8px;
+  color:#d6e4f5;font-size:12.5px;
 }
-.sunStats div+div{border-left:1px solid rgba(255,255,255,.14)}
-#sunHome b{display:block;font-weight:700;color:#fff;font-size:clamp(19px,2.9vw,27px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-#sunHome em{font-style:normal;font-size:.54em;color:#b7cbe0;font-weight:600}
+.sunStats div+div{border-left:1px solid rgba(164,204,240,.2)}
+#sunHome b{display:block;font-weight:700;color:#fff;font-size:clamp(18px,2.8vw,26px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#sunHome em{font-style:normal;font-size:max(12px,.56em);color:#c9daee;font-weight:600}
 
 /* 3D Stage */
 #sunScene{
   margin:12px auto;max-width:860px;position:relative;
-  border-radius:24px;padding:12px 0 11px;
-  border:1px solid rgba(255,255,255,.11);
-  background:radial-gradient(ellipse 80% 60% at 50% 48%,rgba(255,255,255,.04),rgba(5,10,22,.28));
-  box-shadow:0 24px 60px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08);
+  border-radius:18px;padding:12px 0 12px;
+  border:1px solid var(--border);
+  background:rgba(7,15,29,.76);
   overflow:hidden;
 }
 #sunScene section{
-  padding:0 18px;font-size:13px;color:#c2d2e5;position:relative;z-index:2;pointer-events:none;
+  padding:0 16px;font-size:13px;color:#d6e4f5;position:relative;z-index:2;pointer-events:none;
 }
 .sunNode{
-  pointer-events:auto;min-width:128px;
-  background:rgba(10,18,34,.58);border:1px solid rgba(255,255,255,.13);
-  border-radius:15px;padding:9px 13px;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  box-shadow:0 8px 24px rgba(0,0,0,.22);
-  transition:border-color .25s,box-shadow .25s;
+  pointer-events:auto;min-width:130px;
+  background:rgba(10,18,34,.86);border:1px solid rgba(164,204,240,.2);
+  border-radius:12px;padding:9px 13px;
+  transition:border-color .2s;
 }
-.sunNode.active{border-color:rgba(255,210,115,.45);box-shadow:0 8px 26px rgba(255,193,71,.16)}
-.sunNode.export{border-color:rgba(96,165,250,.48);box-shadow:0 8px 26px rgba(96,165,250,.18)}
-.sunNode.import{border-color:rgba(251,113,133,.46);box-shadow:0 8px 26px rgba(251,113,133,.18)}
-.sunNode.charge{border-color:rgba(71,232,184,.48);box-shadow:0 8px 26px rgba(71,232,184,.18)}
-.sunNode.discharge{border-color:rgba(255,163,108,.48);box-shadow:0 8px 26px rgba(255,163,108,.18)}
-.sunNode.low{border-color:rgba(251,113,133,.36);box-shadow:0 8px 22px rgba(251,113,133,.12)}
-.sunNode .nodeLabel{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#b8cbe0;font-weight:600}
-.sunDot{width:7px;height:7px;border-radius:999px;background:#687e99;flex:none}
-.sunNode.active .sunDot{background:#ffd166;box-shadow:0 0 10px #ffd166;animation:dotPulse 1.8s ease-in-out infinite}
-.sunNode.export .sunDot{background:#60a5fa;box-shadow:0 0 10px #60a5fa;animation:dotPulse 1.8s ease-in-out infinite}
-.sunNode.import .sunDot{background:#fb7185;box-shadow:0 0 10px #fb7185;animation:dotPulse 1.8s ease-in-out infinite}
-.sunNode.charge .sunDot{background:#47e8b8;box-shadow:0 0 10px #47e8b8;animation:dotPulse 1.6s ease-in-out infinite}
-.sunNode.discharge .sunDot{background:#ffa36c;box-shadow:0 0 10px #ffa36c;animation:dotPulse 1.6s ease-in-out infinite}
+.sunNode.active{border-color:rgba(255,210,115,.55)}
+.sunNode.export{border-color:rgba(96,165,250,.55)}
+.sunNode.import{border-color:rgba(251,113,133,.55)}
+.sunNode.charge{border-color:rgba(71,232,184,.55)}
+.sunNode.discharge{border-color:rgba(255,163,108,.55)}
+.sunNode.low{border-color:rgba(251,113,133,.48)}
+.sunNode .nodeLabel{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#c9daee;font-weight:600}
+.sunDot{width:7px;height:7px;border-radius:999px;background:#8096b2;flex:none}
+.sunNode.active .sunDot{background:#ffd166}
+.sunNode.export .sunDot{background:#60a5fa}
+.sunNode.import .sunDot{background:#fb7185}
+.sunNode.charge .sunDot{background:#47e8b8}
+.sunNode.discharge .sunDot{background:#ffa36c}
 .sunNode.low .sunDot{background:#fb7185}
-.sunNode.load .sunDot{background:#72d6ff;box-shadow:0 0 8px rgba(114,214,255,.7)}
-#sunHome.fxOff .sunDot{animation:none}
-@keyframes dotPulse{50%{transform:scale(1.38);opacity:.72}}
+.sunNode.load .sunDot{background:#72d6ff}
 
 #sunScene section .sunNode:last-child{text-align:right}
 #sunScene section .sunNode:last-child .nodeLabel{justify-content:flex-end}
@@ -133,44 +114,43 @@ body.sunOpen>header,body.sunOpen>main,body.sunOpen>#mobile11{display:none!import
 #sunScene #sunBat{color:#66ecc4}
 #sunScene #sunBat.isDischarge{color:#ffb487}
 #sunScene #sunBat.isLow{color:#ff9e9e}
-.socTrack{height:5px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
-.socFill{height:100%;width:50%;border-radius:99px;background:linear-gradient(90deg,#25c99f,#79f5cf);transition:width .25s ease,background .3s ease}
+.socTrack{height:5px;border-radius:99px;background:rgba(255,255,255,.16);margin-top:6px;overflow:hidden}
+.socFill{height:100%;width:50%;border-radius:99px;background:linear-gradient(90deg,#25c99f,#79f5cf);transition:width .25s ease}
 .socFill.low{background:linear-gradient(90deg,#ef6454,#ff9c6e)}
 
 #sunModel{
   display:block;width:100%;height:clamp(260px,42vh,395px);max-height:80vw;
-  touch-action:none;cursor:grab;margin:-26px 0 -24px;position:relative;z-index:1;
+  touch-action:none;cursor:grab;margin:-12px 0 -10px;position:relative;z-index:1;
 }
 #sunModel:active{cursor:grabbing}
 
-.sunTools{justify-content:center;margin-top:8px;position:relative;z-index:2;flex-wrap:wrap;padding:0 12px}
-#sunHome .sunTools button{min-width:44px;min-height:40px;padding:6px 11px;font-size:17px;border-radius:12px;background:rgba(10,18,34,.62)}
-#sunHome #sunReset{font-size:12.5px;padding:6px 14px}
+.sunTools{justify-content:center;margin-top:10px;position:relative;z-index:2;flex-wrap:wrap;padding:0 12px}
+#sunHome .sunTools button{min-width:44px;min-height:44px;padding:6px 12px;font-size:16px;border-radius:10px;background:rgba(10,18,34,.82)}
+#sunHome #sunReset{font-size:13px;padding:6px 14px}
 
 /* Timeline + Auto-play */
 .sunTime{
-  background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
-  border:1px solid var(--border);border-radius:18px;
+  background:rgba(7,15,29,.84);
+  border:1px solid var(--border);border-radius:14px;
   padding:10px 14px;gap:11px;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
 #sunHome #sunPlay{
-  min-width:42px;min-height:38px;padding:0 12px;font-size:13px;border-radius:11px;
-  background:rgba(255,209,102,.15);border-color:rgba(255,209,102,.4);color:#ffe196;white-space:nowrap;
+  min-width:68px;min-height:44px;padding:0 14px;font-size:13px;border-radius:10px;
+  background:rgba(245,179,53,.18);border-color:rgba(245,179,53,.45);color:#ffe7a8;white-space:nowrap;
 }
-#sunHome #sunPlay[aria-pressed=true]{background:#ffd166;color:#142236;border-color:#ffd166}
+#sunHome #sunPlay[aria-pressed=true]{background:#f5b335;color:#0e1d30;border-color:#f5b335}
 #sunHome .sunTime b{font-size:17px;min-width:52px;text-align:center}
-.sunTime span{white-space:nowrap;font-size:12px;color:#b2c4da}
-#sunHome input[type=range]{min-width:0;flex:1;accent-color:#ffd06c;padding:0;cursor:pointer;background:transparent;height:28px}
+.sunTime span{white-space:nowrap;font-size:12.5px;color:#c9daee}
+#sunHome input[type=range]{min-width:0;flex:1;accent-color:#f5b335;padding:0;cursor:pointer;background:transparent;height:32px}
 
 /* Navigation links */
 .sunLinks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
-#sunHome .sunLinks button{padding:9px 6px;font-size:13.5px;border-radius:14px}
-#sunHome p{color:#a8bbd2;font-size:12.5px;margin:6px 2px;line-height:1.5}
-#sunHome #sunInfo{color:#d8e6f5}
+#sunHome .sunLinks button{padding:10px 6px;font-size:13.5px;border-radius:12px;min-height:44px}
+#sunHome p{color:#c0d2e6;font-size:13px;margin:6px 2px;line-height:1.5}
+#sunHome #sunInfo{color:#edf4ff}
 
 /* Flow legend */
-.sunLegend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;font-size:11.5px;color:#b5c7dc;margin-top:8px;padding:0 12px;position:relative;z-index:2}
+.sunLegend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;font-size:12px;color:#c9daee;margin-top:8px;padding:0 12px;position:relative;z-index:2}
 .sunLegend span{display:inline-flex;align-items:center;gap:5px}
 .sunLegend i{display:inline-block;width:10px;height:3px;border-radius:99px}
 
@@ -178,24 +158,23 @@ body.sunOpen>header,body.sunOpen>main,body.sunOpen>#mobile11{display:none!import
   .sunInner{width:94%;padding-top:10px;padding-bottom:24px}
   .sunBar strong{font-size:14px}
   .sunBar small{display:none}
-  #sunHome #sunGo{padding:7px 11px;font-size:13px}
-  #sunHome #sunMode{padding:6px 10px;font-size:12px}
+  #sunHome #sunGo{padding:8px 12px;font-size:13px}
+  #sunHome #sunMode{padding:8px 10px;font-size:12.5px}
   .sunTitle{margin:10px 0}
-  .sunStats{font-size:11px;padding:12px 3px;border-radius:16px}
-  #sunHome .sunStats b{font-size:clamp(15px,4.5vw,21px)}
-  #sunScene{border-radius:20px;padding:10px 0 10px}
-  #sunScene section{padding:0 10px;gap:6px}
-  .sunNode{min-width:0;flex:1;padding:7px 9px;border-radius:12px}
+  .sunStats{font-size:12px;padding:12px 4px;border-radius:14px}
+  #sunHome .sunStats b{font-size:clamp(16px,4.5vw,21px)}
+  #sunScene{border-radius:16px;padding:10px 0 10px}
+  #sunScene section{padding:0 10px;gap:8px}
+  .sunNode{min-width:0;flex:1;padding:8px 10px;border-radius:12px}
   .sunNode b{font-size:clamp(15px,4.4vw,20px)}
-  #sunModel{height:clamp(250px,62vw,330px);margin:-8px 0 -8px}
+  #sunModel{height:clamp(250px,62vw,330px);margin:4px 0}
   .sunTime{padding:8px 10px;gap:7px;flex-wrap:wrap}
   #sunHome .sunTime b{font-size:15px;min-width:44px}
   .sunTime span{display:none}
-  .sunLinks{grid-template-columns:repeat(2,1fr);gap:6px}
-  #sunHome .sunLinks button{font-size:13px;padding:9px 4px}
-  .sunLegend{font-size:10.5px;gap:5px 10px}
+  .sunLinks{grid-template-columns:repeat(2,1fr);gap:8px}
+  #sunHome .sunLinks button{font-size:13px;padding:10px 6px}
+  .sunLegend{font-size:12px;gap:6px 10px}
 }
 @media(prefers-reduced-motion:reduce){
-  .sunBar i,.sunDot{animation:none!important}
   #sunHome{transition:none}
 }

@@ -8,9 +8,9 @@
   <meta name="tai-api-base" content="">
   <link rel="canonical" href="https://nvht2707.github.io/solar/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="apple-touch-icon" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="theme-color" content="#0e243e">
+  <meta name="theme-color" content="#f1f5fa">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Tài Solar">
 
@@ -34,13 +34,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
   <link rel="stylesheet" href="./app.css">
   <link rel="stylesheet" href="./solax-ui.css">
-  <link rel="stylesheet" href="./lights.css">
   <link rel="stylesheet" href="./home.css">
   <script>
     try {
-      var t = localStorage.getItem('tai-solar-theme');
+      var t = localStorage.getItem('tai-theme-v4') || localStorage.getItem('tai-solar-theme');
       if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.dataset.theme = 'dark';
+      } else {
+        document.documentElement.dataset.theme = 'light';
       }
     } catch (e) {}
   </script>
@@ -48,35 +49,38 @@
 <body class="loading11">
   <a class="skip-link" href="#mainContent">Bỏ qua đến nội dung chính</a>
 
-  <div id="boot11">
+  <div id="boot11" role="status" aria-live="polite">
     <strong>Tài Solar Engineering Pro</strong>
-    <p>Ứng dụng cần chạy JavaScript. Nếu bạn vẫn thấy thông báo này, hãy mở liên kết bằng Safari hoặc Chrome và tải lại trang.</p>
-    <a href="./">Mở lại ứng dụng</a>
+    <p>Đang tải công cụ mô phỏng Solar PV…</p>
+    <noscript>
+      <p>Ứng dụng cần bật JavaScript để chạy tính toán. Hãy mở liên kết bằng Safari hoặc Chrome và tải lại trang.</p>
+      <a href="./">Mở lại ứng dụng</a>
+    </noscript>
   </div>
 
   <header>
     <nav aria-label="Điều hướng chính">
-      <div class="brand">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#ffbf42" stroke-width="3.5" aria-hidden="true">
-          <path d="M2 30h44M8 37h32M15 44h18M10 25a14 14 0 0128 0M24 1v6M8 7l5 5M40 7l-5 5M1 19l6 2M47 19l-6 2"/>
-        </svg>
-        <div>TÀI SOLAR<small>Engineering Pro</small></div>
+      <div class="brand-group">
+        <a class="home-back" href="../" aria-label="Về trang chủ TAI.WORLD" title="Về trang chủ TAI.WORLD">← <span>TAI.WORLD</span></a>
+        <div class="brand">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#ffbf42" stroke-width="3.5" aria-hidden="true">
+            <path d="M2 30h44M8 37h32M15 44h18M10 25a14 14 0 0128 0M24 1v6M8 7l5 5M40 7l-5 5M1 19l6 2M47 19l-6 2"/>
+          </svg>
+          <div>TÀI SOLAR<small>Engineering Pro</small></div>
+        </div>
       </div>
       <div class="actions">
-        <button type="button" id="glintSwitch" aria-label="Hiệu ứng ánh sáng" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M10 4.5C11.3 11 12 11.7 18.5 13 12 14.3 11.3 15 10 21.5 8.7 15 8 14.3 1.5 13 8 11.7 8.7 11 10 4.5Z"/>
-            <path d="M19 2v6m-3-3h6M19 17v4m-2-2h4"/>
-          </svg>
-        </button>
         <button type="button" id="themeToggle" class="icon-btn" aria-label="Chuyển giao diện sáng tối" aria-pressed="false" title="Chuyển giao diện sáng tối">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
           </svg>
         </button>
         <button type="button" id="cloudShare" title="Lưu và chia sẻ liên kết cấu hình"><span>Chia sẻ</span> ↗</button>
         <button type="button" id="pSave">Lưu dự án</button>
-        <button type="button" id="save">Lưu mẫu</button>
+        <button type="button" id="save" hidden aria-hidden="true">Lưu mẫu</button>
         <button type="button" class="primary" id="pdf">In / PDF</button>
       </div>
     </nav>
@@ -113,7 +117,7 @@
       <div id="notice" role="status" aria-live="polite"></div>
     </div>
 
-    <div class="switch" role="tablist" aria-label="Phân hệ công cụ">
+    <nav class="switch" aria-label="Phân hệ công cụ">
       <button type="button" id="projectTab" aria-pressed="false">Dự án</button>
       <button type="button" id="designTab" aria-pressed="true">Chuỗi pin &amp; MPPT</button>
       <button type="button" id="energyTab" aria-pressed="false">Sản lượng &amp; chi phí</button>
@@ -121,7 +125,7 @@
       <button type="button" id="batTab" aria-pressed="false">Battery Lab</button>
       <button type="button" id="eqTab" aria-pressed="false">Thiết bị</button>
       <button type="button" id="roofTab" aria-pressed="false">Mái 3D &amp; bóng che</button>
-    </div>
+    </nav>
 
     <div id="pState" role="status" aria-live="polite" hidden></div>
 
@@ -400,17 +404,22 @@
               <div id="rCanvas" class="rPlan" hidden></div>
               <div id="dControls">
                 <div class="tools9">
-                  <button type="button" id="dSpin" aria-pressed="false">↻ Xoay 360°</button>
-                  <button type="button" id="dIds" aria-pressed="false">Số tấm</button>
                   <button type="button" id="dMinus" aria-label="Thu nhỏ" title="Thu nhỏ">−</button>
-                  <button type="button" id="dPlus" aria-label="Phóng to" title="Phóng to">+</button>
+                  <button type="button" id="dPlus" aria-label="Phóng to">+</button>
                   <button type="button" id="dHome" title="Đưa về góc nhìn mặc định">Đặt lại góc</button>
+                  <button type="button" id="dIds" aria-pressed="false">Số tấm</button>
                   <button type="button" id="dExport" title="Tải hình SVG ở góc nhìn hiện tại">Tải ảnh 3D</button>
                 </div>
-                <div class="cam9">
-                  <label for="dYaw">Xoay <output id="dYawVal">30°</output><input type="range" min="0" max="359" value="30" id="dYaw"></label>
-                  <label for="dPitch">Góc nhìn <output id="dPitchVal">38°</output><input type="range" min="10" max="89" value="38" id="dPitch"></label>
-                </div>
+                <details class="cam-pop">
+                  <summary>Chỉnh góc camera &amp; xoay 360°</summary>
+                  <div class="cam-pop-body">
+                    <button type="button" id="dSpin" aria-pressed="false">↻ Xoay 360°</button>
+                    <div class="cam9">
+                      <label for="dYaw">Xoay <output id="dYawVal">30°</output><input type="range" min="0" max="359" value="30" id="dYaw"></label>
+                      <label for="dPitch">Góc nhìn <output id="dPitchVal">38°</output><input type="range" min="10" max="89" value="38" id="dPitch"></label>
+                    </div>
+                  </div>
+                </details>
               </div>
               <div class="sunDock">
                 <div class="row">
@@ -926,7 +935,6 @@
   </main>
 
   <script src="./solar.js"></script>
-  <script src="./lights.js"></script>
   <script src="./home.js"></script>
   <script src="./evn-roi.js"></script>
   <script src="./solax-ui.js"></script>
