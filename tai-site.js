@@ -13,7 +13,7 @@
   const titleVI = document.title;
   const titleEN = 'Nguyễn Văn Hữu Tài · Renewable Energy Student, Solar PV · TAI.WORLD';
   const descVI = metaDesc ? metaDesc.content : '';
-  const descEN = 'Portfolio of Nguyễn Văn Hữu Tài, Renewable Energy student at HCMUTE: Tài Solar Engineering Pro 3D rooftop design app and Telegram automation bots. Open to renewable energy internships.';
+  const descEN = 'Engineering portfolio of Nguyễn Văn Hữu Tài, Renewable Energy student at HCMUTE: Tài Solar Engineering Pro 3D rooftop design app and Telegram automation bots. Open to renewable energy internships.';
 
   const translations = all('[data-en]').map(el => [el, el.textContent, el.dataset.en]);
   const labels = all('[data-label]').map(el => [el, el.ariaLabel || el.getAttribute('aria-label'), el.dataset.label]);
@@ -29,21 +29,78 @@
   let speechTimer;
   let toastTimer;
 
+  // Interactive pixel-art character stage state
+  const world = $('world');
+  const avatarStage = $('avatar-stage');
+  const hudText = $('hud-text');
+  const modeButtons = all('.mode-bar button[data-mode]');
+  const modes = {
+    solar: {
+      hud: ['PV · 4.96 kWp · PR 80%', 'PV · 4.96 kWp · PR 80%'],
+      lines: [
+        ['Bố trí mái 3D & đo bóng che từng 30 phút!', '3D rooftop layout & 30-min shading!'],
+        ['Nắng TP.HCM ~4,33 h/ngày, lắp pin quá hợp!', 'HCMC gets ~4.33 PSH/day — ideal for PV!']
+      ]
+    },
+    code: {
+      hud: ['JS · 0 BACKEND · OFFLINE', 'JS · 0 BACKEND · OFFLINE'],
+      lines: [
+        ['Học công thức nào, code tool chạy luôn!', 'Learn an equation, ship a working tool!'],
+        ['Xuất thẳng bản vẽ DXF & báo giá PDF!', 'Exports AutoCAD DXF & PDF quotes!']
+      ]
+    },
+    intern: {
+      hud: ['HCMUTE · SOLAR PV INTERN', 'HCMUTE · SOLAR PV INTERN'],
+      lines: [
+        ['Sẵn sàng thực tập & ra công trình thực tế!', 'Ready for solar PV internships & field work!'],
+        ['Nhắn Zalo hoặc gửi email HCMUTE cho mình nha!', 'Reach me via Zalo or HCMUTE email!']
+      ]
+    }
+  };
+  let activeMode = 'solar';
+  let lineTick = 0;
+
   function syncTools() {
-    const light = root.dataset.theme === 'light';
+    const dark = root.dataset.theme === 'dark';
     const motion = root.dataset.fx !== 'off' && !reduced.matches;
-    const themeLabel = light ? tr('Bật giao diện tối', 'Switch to dark mode') : tr('Bật giao diện sáng', 'Switch to light mode');
+    const themeLabel = dark
+      ? tr('Bật giao diện sáng', 'Switch to light mode')
+      : tr('Bật giao diện tối', 'Switch to dark mode');
     const fxLabel = motion ? tr('Tắt hiệu ứng', 'Pause effects') : tr('Bật hiệu ứng', 'Enable effects');
     $('theme').setAttribute('aria-label', themeLabel);
     $('theme').title = themeLabel;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.content = light ? '#f4f7fc' : '#090e1b';
-    fx.setAttribute('aria-pressed', String(motion));
-    fx.setAttribute('aria-label', fxLabel);
-    fx.title = fxLabel;
+    if (themeMeta) themeMeta.content = dark ? '#0b101b' : '#f7f7f4';
+    if (fx) {
+      fx.setAttribute('aria-pressed', String(motion));
+      fx.setAttribute('aria-label', fxLabel);
+      fx.title = fxLabel;
+    }
     $('lang').querySelector('span').textContent = root.lang.toUpperCase();
     $('lang').setAttribute('aria-label', tr('Switch to English', 'Đổi sang tiếng Việt'));
     $('lang').title = $('lang').getAttribute('aria-label');
+  }
+
+  function showSpeech(text) {
+    $('speech').textContent = text;
+    $('speech').hidden = false;
+    clearTimeout(speechTimer);
+    speechTimer = setTimeout(() => { $('speech').hidden = true; }, 2400);
+  }
+
+  function syncCharacterMode(mode, announce = true) {
+    if (!modes[mode] || !world) return;
+    activeMode = mode;
+    world.dataset.mode = mode;
+    for (const btn of modeButtons) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
+    }
+    if (hudText) hudText.textContent = tr(...modes[mode].hud);
+    if (announce) {
+      const pool = modes[mode].lines;
+      showSpeech(tr(...pool[lineTick % pool.length]));
+      lineTick++;
+    }
   }
 
   function language(value) {
@@ -66,15 +123,22 @@
     save('lang', root.lang);
   };
   $('theme').onclick = () => {
-    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    save('theme', root.dataset.theme);
+    if (root.dataset.theme === 'dark') {
+      delete root.dataset.theme;
+      save('theme-v3', 'light');
+    } else {
+      root.dataset.theme = 'dark';
+      save('theme-v3', 'dark');
+    }
     syncTools();
   };
-  fx.onclick = () => {
-    root.dataset.fx = root.dataset.fx === 'off' ? 'on' : 'off';
-    save('fx', root.dataset.fx);
-    syncTools();
-  };
+  if (fx) {
+    fx.onclick = () => {
+      root.dataset.fx = root.dataset.fx === 'off' ? 'on' : 'off';
+      save('fx', root.dataset.fx);
+      syncTools();
+    };
+  }
 
   function toggleMenu(open) {
     nav.classList.toggle('open', open);
@@ -106,10 +170,10 @@
     scheduled = false;
     const max = Math.max(1, root.scrollHeight - innerHeight);
     const progress = Math.min(1, Math.max(0, scrollY / max));
-    const threshold = document.querySelector('header').offsetHeight + 65;
+    const threshold = document.querySelector('header').offsetHeight + 70;
     let active = pages[0];
     for (const page of pages) {
-      if (page.section.getBoundingClientRect().top <= threshold) active = page;
+      if (page.section && page.section.getBoundingClientRect().top <= threshold) active = page;
     }
     if (max - scrollY < 3) {
       active = location.hash === '#quests' ? pages[3] : pages[4];
@@ -129,74 +193,6 @@
     addEventListener(event, schedule, { passive: true });
   }
 
-  // Hero ambient sparks
-  const stars = [[21,10],[34,15],[50,22],[46,42],[56,12],[62,7],[84,11],[90,23]];
-  const flies = [[49,92],[53,77],[65,79],[69,70],[80,79],[85,88],[91,75],[96,64]];
-  [...stars, ...flies].forEach(([x, y], i) => {
-    const point = document.createElement('i');
-    point.className = 'spark ' + (i < stars.length ? 'star' : 'fly');
-    Object.assign(point.style, { left: x + '%', top: y + '%', animationDelay: (-i * 1.37) + 's' });
-    $('lights').append(point);
-  });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      $('home').classList.toggle('paused', !entry.isIntersecting);
-    }).observe($('home'));
-  }
-
-  // Interactive pixel-art character stage: 3 modes + click-to-talk + subtle 3D parallax
-  const world = $('world');
-  const avatarStage = $('avatar-stage');
-  const hudText = $('hud-text');
-  const modeButtons = all('.mode-bar button[data-mode]');
-  const modes = {
-    solar: {
-      hud: ['PV · 4.96 kWp · PR 80%', 'PV · 4.96 kWp · PR 80%'],
-      lines: [
-        ['Bố trí mái 3D & đo bóng che từng 30 phút!', '3D rooftop layout & 30-min shading!'],
-        ['Nắng TP.HCM ~4,33 h/ngày, lắp pin quá hợp!', 'HCMC gets ~4.33 PSH/day — ideal for PV!']
-      ]
-    },
-    code: {
-      hud: ['JS · 0 BACKEND · OFFLINE', 'JS · 0 BACKEND · OFFLINE'],
-      lines: [
-        ['Học công thức nào, code tool chạy luôn!', 'Learn an equation, ship a working tool!'],
-        ['Xuất thẳng bản vẽ DXF & báo giá PDF!', 'Exports AutoCAD DXF & PDF quotes!']
-      ]
-    },
-    intern: {
-      hud: ['HCMUTE · SOLAR PV INTERN', 'HCMUTE · SOLAR PV INTERN'],
-      lines: [
-        ['Sẵn sàng thực tập & ra công trình thực tế!', 'Ready for solar PV internships & field work!'],
-        ['Nhắn Zalo hoặc gửi email HCMUTE cho mình nha!', 'Reach me via Zalo or HCMUTE email!']
-      ]
-    }
-  };
-  let activeMode = 'solar';
-  let lineTick = 0;
-
-  function showSpeech(text) {
-    $('speech').textContent = text;
-    $('speech').hidden = false;
-    clearTimeout(speechTimer);
-    speechTimer = setTimeout(() => { $('speech').hidden = true; }, 2400);
-  }
-
-  function syncCharacterMode(mode, announce = true) {
-    if (!modes[mode]) return;
-    activeMode = mode;
-    world.dataset.mode = mode;
-    for (const btn of modeButtons) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
-    }
-    if (hudText) hudText.textContent = tr(...modes[mode].hud);
-    if (announce) {
-      const pool = modes[mode].lines;
-      showSpeech(tr(...pool[lineTick % pool.length]));
-      lineTick++;
-    }
-  }
-
   for (const btn of modeButtons) {
     btn.onclick = () => {
       syncCharacterMode(btn.dataset.mode, true);
@@ -205,7 +201,6 @@
       avatarStage.classList.add('pop');
     };
   }
-
   if (avatarStage) {
     avatarStage.onclick = () => {
       avatarStage.classList.remove('pop');
@@ -229,7 +224,7 @@
     });
   }
 
-  // Upgraded Solar Estimator with Vietnam city presets, EVN savings, CO2 & deep-link to /solar/
+  // Solar Estimator with Vietnam city presets, EVN savings, CO2 & deep-link
   const cityButtons = all('.city-bar button[data-psh]');
   function syncCityChips(sunVal) {
     for (const btn of cityButtons) {
@@ -258,11 +253,7 @@
 
     const deepLink = $('solar-deep-link');
     if (deepLink) {
-      const params = new URLSearchParams({
-        kwp: String(capacity),
-        psh: String(sun),
-        pr: String(pr)
-      });
+      const params = new URLSearchParams({ kwp: String(capacity), psh: String(sun), pr: String(pr) });
       deepLink.href = 'solar/?' + params.toString();
     }
   }
@@ -309,7 +300,7 @@
     balance();
   });
 
-  // Native modal dialogs + switch between case study & estimator
+  // Native modal dialogs + switching
   function openDialog(id) {
     const dialog = $(id);
     if (!dialog) return;
@@ -335,7 +326,7 @@
     });
   }
 
-  // Copy Email, Copy Zalo & Web Share
+  // Copy Email, Copy Zalo & Share
   async function copyText(text, confirmation) {
     try {
       await navigator.clipboard.writeText(text);
@@ -369,14 +360,13 @@
   }
   for (const btn of all('button.share')) btn.onclick = share;
 
-  // Snappy scroll reveal (does not obscure content near viewport)
-  const revealTargets = all('.card, .profile, .steps li, .contact > *');
+  // Snappy scroll reveal
+  const revealTargets = all('.card, .profile, .steps li, .contact-card');
   if ('IntersectionObserver' in window && !reduced.matches && root.dataset.fx !== 'off') {
     const io = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add('in');
-        setTimeout(() => entry.target.style.transitionDelay = '', 650);
         io.unobserve(entry.target);
       }
     }, { rootMargin: '0px 0px -2% 0px', threshold: 0.01 });
@@ -387,7 +377,7 @@
     });
   }
 
-  // Register lightweight offline Service Worker on HTTP(S)
+  // Register lightweight offline Service Worker
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});

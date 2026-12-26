@@ -1,16 +1,15 @@
 /* TAI.WORLD Service Worker · Lightweight offline support */
-const CACHE_NAME = 'tai-world-v2.3';
+const CACHE_NAME = 'tai-world-v3.0';
 const PRECACHE = [
   './',
   './index.html',
-  './tai-site.css?v=2.3',
-  './tai-site.js?v=2.3',
+  './tai-site.css?v=3.0',
+  './tai-site.js?v=3.0',
   './cv/',
   './favicon.svg',
   './icon-192.png',
   './site.webmanifest',
   './tai-sunset.webp',
-  './tai-hillside.webp',
   './tai-avatar.webp',
   './tai-solar.webp',
   './tai-radar.webp',

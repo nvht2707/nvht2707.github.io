@@ -6,34 +6,33 @@
   <title>CV · Nguyễn Văn Hữu Tài · Sinh viên Năng lượng tái tạo (HCMUTE)</title>
   <meta name="description" content="Hồ sơ năng lực (CV) của Nguyễn Văn Hữu Tài, sinh viên ngành Năng lượng tái tạo tại HCMUTE, ứng tuyển thực tập Solar PV & Kỹ thuật năng lượng.">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#090e1b">
+  <meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="https://nvht2707.github.io/cv/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script>
     try {
-      if (localStorage.getItem('tai-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      if (localStorage.getItem('tai-theme-v3') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #090e1b;
-      --bar: rgba(8, 13, 27, .95);
+      color-scheme: light;
+      --bg: #f7f7f4;
+      --bar: rgba(247, 247, 244, .95);
       --sheet: #ffffff;
-      --ink: #111b2b;
-      --muted: #46556e;
-      --line: #d8e1ee;
-      --accent: #1d5e2a;
-      --accent-soft: #eef7f0;
-      --lime: #b4fa68;
+      --ink: #0f172a;
+      --muted: #4b5565;
+      --line: #ddddcf;
+      --accent: #146c43;
+      --accent-soft: #e6f4ec;
       --mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', monospace;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
-    :root[data-theme=light] {
-      color-scheme: light;
-      --bg: #eef2f8;
-      --bar: rgba(255, 255, 255, .96);
+    :root[data-theme=dark] {
+      color-scheme: dark;
+      --bg: #0b101b;
+      --bar: rgba(11, 16, 27, .94);
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14.5px; line-height: 1.5; }
@@ -56,12 +55,13 @@
     .tbtn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       min-height: 44px; padding: 0 15px; border-radius: 10px;
-      font-size: 14px; font-weight: 650; cursor: pointer; border: 1px solid #354463;
-      background: #141f36; color: #f5f7ff; font-family: inherit;
+      font-size: 14px; font-weight: 650; cursor: pointer; border: 1px solid #c5c5b4;
+      background: #ffffff; color: #0f172a; font-family: inherit;
     }
-    :root[data-theme=light] .tbtn { background: #ffffff; color: #111b2b; border-color: #cbd5e6; }
-    .tbtn:hover { border-color: var(--lime); }
-    .tbtn.primary { background: var(--lime); color: #111d0e; border-color: var(--lime); }
+    :root[data-theme=dark] .tbtn { background: #141f36; color: #f3f6fc; border-color: #344766; }
+    .tbtn:hover { border-color: var(--accent); }
+    .tbtn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    :root[data-theme=dark] .tbtn.primary { background: #7ce85b; color: #0c170b; border-color: #7ce85b; }
     .tbtn.primary:hover { filter: brightness(1.06); }
 
     /* A4 Resume Sheet */
@@ -70,9 +70,10 @@
       max-width: 820px; margin: 0 auto;
       background: var(--sheet); color: var(--ink);
       border-radius: 14px; padding: 38px 44px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, .35);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 34px rgba(15, 23, 42, .07);
     }
-    :root[data-theme=light] .sheet { box-shadow: 0 10px 35px rgba(17, 27, 43, .1); border: 1px solid var(--line); }
+    :root[data-theme=dark] .sheet { box-shadow: 0 22px 60px rgba(0, 0, 0, .4); border-color: transparent; }
 
     .cv-head {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;
