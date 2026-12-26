@@ -26,39 +26,79 @@
   const pages = all('nav a').map(link => ({ link, section: $(link.hash.slice(1)) }));
   const fx = $('fx-toggle');
   const expenses = [];
-  let speechTimer;
   let toastTimer;
 
-  // Interactive pixel-art character stage state
-  const world = $('world');
-  const avatarStage = $('avatar-stage');
-  const hudText = $('hud-text');
-  const modeButtons = all('.mode-bar button[data-mode]');
-  const modes = {
-    solar: {
-      hud: ['PV · 4.96 kWp · PR 80%', 'PV · 4.96 kWp · PR 80%'],
-      lines: [
-        ['Bố trí mái 3D & đo bóng che từng 30 phút!', '3D rooftop layout & 30-min shading!'],
-        ['Nắng TP.HCM ~4,33 h/ngày, lắp pin quá hợp!', 'HCMC gets ~4.33 PSH/day — ideal for PV!']
-      ]
-    },
-    code: {
-      hud: ['JS · 0 BACKEND · OFFLINE', 'JS · 0 BACKEND · OFFLINE'],
-      lines: [
-        ['Học công thức nào, code tool chạy luôn!', 'Learn an equation, ship a working tool!'],
-        ['Xuất thẳng bản vẽ DXF & báo giá PDF!', 'Exports AutoCAD DXF & PDF quotes!']
-      ]
-    },
-    intern: {
-      hud: ['HCMUTE · SOLAR PV INTERN', 'HCMUTE · SOLAR PV INTERN'],
-      lines: [
-        ['Sẵn sàng thực tập & ra công trình thực tế!', 'Ready for solar PV internships & field work!'],
-        ['Nhắn Zalo hoặc gửi email HCMUTE cho mình nha!', 'Reach me via Zalo or HCMUTE email!']
-      ]
+  // Live 24h Solar PV Mini-Simulator inside #about
+  const pvHour = $('pv-hour');
+  const pvPlay = $('pv-play');
+  const pvPresetBtns = all('.pv-presets button[data-kwp]');
+  let pvKwp = 4.96;
+  let pvTimer = 0;
+
+  function pvCurveY(hour) {
+    const t = Math.max(0, Math.min(1, (hour - 6) / 12));
+    return Math.pow(Math.sin(Math.PI * t), 1.25);
+  }
+
+  function renderPvWidget() {
+    if (!pvHour) return;
+    const h = pvHour.valueAsNumber;
+    const pr = 0.8;
+    const psh = 4.333;
+    const factor = pvCurveY(h);
+    const nowKw = pvKwp * pr * factor;
+    const dailyKwh = pvKwp * psh * pr;
+    const monthlySavings = (dailyKwh * 30 * 0.7 * 3100) / 1e6;
+    const co2Tons = (dailyKwh * 365 * 0.6766) / 1000;
+
+    const hh = Math.floor(h);
+    const mm = Math.round((h - hh) * 60);
+    if ($('pv-now')) $('pv-now').value = number(nowKw, 2);
+    if ($('pv-clock')) $('pv-clock').textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+    if ($('pv-day')) $('pv-day').textContent = number(dailyKwh, 1) + ' kWh';
+    if ($('pv-save')) $('pv-save').textContent = '~' + number(monthlySavings, 2) + tr(' tr ₫', 'M ₫');
+    if ($('pv-co2')) $('pv-co2').textContent = number(co2Tons, 2) + tr(' tấn', ' t');
+
+    // Update SVG power curve & active sun marker
+    const pts = [];
+    for (let i = 0; i <= 48; i++) {
+      const hr = 6 + (12 * i) / 48;
+      const x = (320 * i) / 48;
+      const y = 94 - pvCurveY(hr) * 76;
+      pts.push(x.toFixed(1) + ',' + y.toFixed(1));
     }
-  };
-  let activeMode = 'solar';
-  let lineTick = 0;
+    const lineD = 'M' + pts.join(' L');
+    if ($('pv-line')) $('pv-line').setAttribute('d', lineD);
+    if ($('pv-area')) $('pv-area').setAttribute('d', lineD + ' L320,96 L0,96 Z');
+
+    const cx = (((h - 6) / 12) * 320).toFixed(1);
+    const cy = (94 - factor * 76).toFixed(1);
+    if ($('pv-guide')) {
+      $('pv-guide').setAttribute('x1', cx);
+      $('pv-guide').setAttribute('x2', cx);
+    }
+    if ($('pv-dot')) {
+      $('pv-dot').setAttribute('cx', cx);
+      $('pv-dot').setAttribute('cy', cy);
+    }
+    if ($('pv-glow')) {
+      $('pv-glow').setAttribute('cx', cx);
+      $('pv-glow').setAttribute('cy', cy);
+    }
+    if ($('pv-open')) {
+      $('pv-open').href = 'solar/?kwp=' + encodeURIComponent(String(pvKwp)) + '&psh=4.3&pr=80';
+    }
+  }
+
+  function stopPvPlay() {
+    if (!pvTimer) return;
+    clearInterval(pvTimer);
+    pvTimer = 0;
+    if (pvPlay) {
+      pvPlay.setAttribute('aria-pressed', 'false');
+      pvPlay.textContent = tr('▶ Chạy', '▶ Play');
+    }
+  }
 
   function syncTools() {
     const light = root.dataset.theme === 'light';
@@ -81,28 +121,6 @@
     $('lang').title = $('lang').getAttribute('aria-label');
   }
 
-  function showSpeech(text) {
-    $('speech').textContent = text;
-    $('speech').hidden = false;
-    clearTimeout(speechTimer);
-    speechTimer = setTimeout(() => { $('speech').hidden = true; }, 2400);
-  }
-
-  function syncCharacterMode(mode, announce = true) {
-    if (!modes[mode] || !world) return;
-    activeMode = mode;
-    world.dataset.mode = mode;
-    for (const btn of modeButtons) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
-    }
-    if (hudText) hudText.textContent = tr(...modes[mode].hud);
-    if (announce) {
-      const pool = modes[mode].lines;
-      showSpeech(tr(...pool[lineTick % pool.length]));
-      lineTick++;
-    }
-  }
-
   function language(value) {
     root.lang = value;
     document.title = tr(titleVI, titleEN);
@@ -110,9 +128,10 @@
     for (const [el, vi, en] of translations) el.textContent = tr(vi, en);
     for (const [el, vi, en] of labels) el.setAttribute('aria-label', tr(vi, en));
     for (const [el, vi, en] of alts) el.setAttribute('alt', tr(vi, en));
-    $('toast').hidden = $('speech').hidden = true;
+    $('toast').hidden = true;
     syncTools();
-    syncCharacterMode(activeMode, false);
+    if (pvPlay) pvPlay.textContent = pvTimer ? tr('❚❚ Dừng', '❚❚ Pause') : tr('▶ Chạy', '▶ Play');
+    renderPvWidget();
     calculate();
     balance();
     schedule();
@@ -218,36 +237,35 @@
     });
   }
 
-  // Character mode switcher + click-to-talk + 3D parallax
-  for (const btn of modeButtons) {
+  // Live 24h Solar PV Mini-Simulator controls
+  if (pvHour) {
+    pvHour.addEventListener('input', () => {
+      stopPvPlay();
+      renderPvWidget();
+    });
+  }
+  for (const btn of pvPresetBtns) {
     btn.onclick = () => {
-      syncCharacterMode(btn.dataset.mode, true);
-      avatarStage.classList.remove('pop');
-      void avatarStage.offsetWidth;
-      avatarStage.classList.add('pop');
+      pvKwp = Number(btn.dataset.kwp) || 4.96;
+      for (const b of pvPresetBtns) b.setAttribute('aria-pressed', String(b === btn));
+      renderPvWidget();
     };
   }
-  if (avatarStage) {
-    avatarStage.onclick = () => {
-      avatarStage.classList.remove('pop');
-      void avatarStage.offsetWidth;
-      avatarStage.classList.add('pop');
-      const pool = modes[activeMode].lines;
-      showSpeech(tr(...pool[lineTick % pool.length]));
-      lineTick++;
+  if (pvPlay && pvHour) {
+    pvPlay.onclick = () => {
+      if (pvTimer) {
+        stopPvPlay();
+        return;
+      }
+      pvPlay.setAttribute('aria-pressed', 'true');
+      pvPlay.textContent = tr('❚❚ Dừng', '❚❚ Pause');
+      pvTimer = setInterval(() => {
+        const next = pvHour.valueAsNumber >= 18 ? 6 : pvHour.valueAsNumber + 0.25;
+        pvHour.value = String(next);
+        renderPvWidget();
+      }, 140);
     };
-    avatarStage.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse' || root.dataset.fx === 'off' || reduced.matches) return;
-      const rect = avatarStage.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      avatarStage.style.setProperty('--rx', (nx * 12).toFixed(2) + 'deg');
-      avatarStage.style.setProperty('--ry', (-ny * 12).toFixed(2) + 'deg');
-    });
-    avatarStage.addEventListener('pointerleave', () => {
-      avatarStage.style.setProperty('--rx', '0deg');
-      avatarStage.style.setProperty('--ry', '0deg');
-    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopPvPlay(); });
   }
 
   // Solar Estimator with Vietnam city presets, EVN savings, CO2 & deep-link

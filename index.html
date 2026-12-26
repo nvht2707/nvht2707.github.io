@@ -55,8 +55,8 @@
       if (localStorage.getItem('tai-fx') === 'off') document.documentElement.dataset.fx = 'off';
     } catch {}
   </script>
-  <link rel="stylesheet" href="tai-site.css?v=3.2">
-  <script defer src="tai-site.js?v=3.2"></script>
+  <link rel="stylesheet" href="tai-site.css?v=3.3">
+  <script defer src="tai-site.js?v=3.3"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -236,7 +236,7 @@
     </div>
   </section>
 
-  <!-- ABOUT: Multi-Card Bento Grid (Balanced at 1440px, 1024px & 390px) -->
+  <!-- ABOUT: Pure Technical Bento Grid (Bio + Live Solar Mini-Sim + Pillars + Skills) -->
   <section id="about" class="wrap block">
     <div class="section-head">
       <h2><svg class="icon solid person" aria-hidden="true"><use href="#i-person"/></svg><span data-en="About me">Về mình</span></h2>
@@ -245,24 +245,6 @@
 
     <div class="about-bento">
       <div class="about-top">
-        <div id="world" class="glass" data-mode="solar">
-          <div class="stage-grid" aria-hidden="true"></div>
-          <div class="stage-glow" aria-hidden="true"></div>
-          <div class="stage-ring" aria-hidden="true"></div>
-          <button type="button" id="avatar-stage" class="avatar-stage" aria-label="Tương tác với nhân vật của Tài" data-label="Interact with Tài's character">
-            <img src="tai-avatar.webp" width="800" height="800" loading="lazy" decoding="async" alt="Minh họa nhân vật pixel-art Nguyễn Văn Hữu Tài cầm máy tính bảng mô phỏng điện mặt trời bên tấm pin và tua-bin gió" data-alt-en="Pixel-art isometric diorama of Nguyễn Văn Hữu Tài holding a holographic solar tablet next to a PV panel and wind turbine">
-          </button>
-          <span id="speech" role="status" hidden></span>
-          <div class="stage-controls">
-            <div class="stage-hud mono" aria-live="polite"><i aria-hidden="true"></i><span id="hud-text">PV · 4.96 kWp · PR 80%</span></div>
-            <div class="mode-bar js-only" role="group" aria-label="Chọn chế độ hiển thị nhân vật" data-label="Select character mode">
-              <button type="button" data-mode="solar" aria-pressed="true"><span data-en="Solar PV">Solar PV</span></button>
-              <button type="button" data-mode="code" aria-pressed="false"><span data-en="Builder">Lập trình</span></button>
-              <button type="button" data-mode="intern" aria-pressed="false"><span data-en="Internship">Thực tập</span></button>
-            </div>
-          </div>
-        </div>
-
         <div class="bio-card glass">
           <div class="bio-head">
             <span class="bio-tag mono"><i aria-hidden="true"></i>@nvht2707 · HCMUTE · TP.HCM</span>
@@ -280,6 +262,72 @@
             <a class="btn ghost" href="#contact"><span data-en="Send a message">Gửi lời nhắn nhanh</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
+
+        <aside id="pv-widget" class="pv-widget glass" aria-label="Widget mô phỏng sản lượng điện mặt trời" data-label="Live Solar PV mini simulator">
+          <div class="pv-head">
+            <span class="pv-badge mono"><i aria-hidden="true"></i><span data-en="LIVE PV SIM · HCMC">MÔ PHỎNG PV · TP.HCM</span></span>
+            <button type="button" id="pv-play" class="pv-play mono js-only" aria-pressed="false" aria-label="Chạy mô phỏng 24 giờ" data-label="Play 24h simulation">▶ Chạy</button>
+          </div>
+
+          <div class="pv-live-row">
+            <div>
+              <span class="pv-label" data-en="Instantaneous AC output">Công suất phát tức thời</span>
+              <div class="pv-power"><output id="pv-now">3,97</output><span class="mono">kW</span></div>
+            </div>
+            <div class="pv-clock-box">
+              <span class="pv-label" data-en="Local solar time">Giờ nắng</span>
+              <strong id="pv-clock" class="mono">12:00</strong>
+            </div>
+          </div>
+
+          <div class="pv-chart" aria-hidden="true">
+            <svg viewBox="0 0 320 112" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="pvFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#b4fa68" stop-opacity=".42"/>
+                  <stop offset="65%" stop-color="#7dd3fc" stop-opacity=".12"/>
+                  <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="pvStroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#7dd3fc"/>
+                  <stop offset="50%" stop-color="#b4fa68"/>
+                  <stop offset="100%" stop-color="#fbbf24"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="24" x2="320" y2="24" class="pv-grid"/>
+              <line x1="0" y1="58" x2="320" y2="58" class="pv-grid"/>
+              <line x1="0" y1="92" x2="320" y2="92" class="pv-grid"/>
+              <path id="pv-area" fill="url(#pvFill)" d=""/>
+              <path id="pv-line" fill="none" stroke="url(#pvStroke)" stroke-width="2.6" stroke-linecap="round" d=""/>
+              <line id="pv-guide" x1="160" y1="12" x2="160" y2="96" class="pv-guide"/>
+              <circle id="pv-glow" cx="160" cy="22" r="10" class="pv-dot-glow"/>
+              <circle id="pv-dot" cx="160" cy="22" r="4.5" class="pv-dot"/>
+            </svg>
+            <div class="pv-axis mono"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
+          </div>
+
+          <div class="pv-slider-wrap">
+            <label for="pv-hour" class="sr-only" data-en="Adjust solar hour from 6:00 to 18:00">Chỉnh giờ nắng từ 6:00 đến 18:00</label>
+            <input id="pv-hour" type="range" min="6" max="18" step="0.25" value="12" aria-label="Giờ nắng mô phỏng" data-label="Simulated solar hour">
+          </div>
+
+          <div class="pv-presets js-only" role="group" aria-label="Chọn công suất hệ pin mẫu" data-label="Select sample PV capacity">
+            <button type="button" data-kwp="4.96" aria-pressed="true">4.96 kWp</button>
+            <button type="button" data-kwp="8" aria-pressed="false">8.0 kWp</button>
+            <button type="button" data-kwp="12" aria-pressed="false">12 kWp</button>
+          </div>
+
+          <dl class="pv-stats">
+            <div><dt data-en="Daily yield">Sản lượng / ngày</dt><dd id="pv-day" class="mono">17,2 kWh</dd></div>
+            <div><dt data-en="Est. savings / mo">Tiết kiệm / tháng</dt><dd id="pv-save" class="mono">~1,12 tr ₫</dd></div>
+            <div><dt data-en="CO₂ / year">CO₂ giảm / năm</dt><dd id="pv-co2" class="mono">4,25 tấn</dd></div>
+          </dl>
+
+          <a id="pv-open" class="pv-foot" href="solar/?kwp=4.96&amp;psh=4.3&amp;pr=80" target="_blank" rel="noopener noreferrer">
+            <span data-en="Open this setup in Tài Solar Pro">Mở cấu hình này trong Tài Solar Pro</span>
+            <svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg>
+          </a>
+        </aside>
       </div>
 
       <ul class="pillars" aria-label="Nguyên tắc làm việc" data-label="Working principles">

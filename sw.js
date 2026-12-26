@@ -1,17 +1,16 @@
-/* TAI.WORLD Service Worker · Lightweight offline support */
-const CACHE_NAME = 'tai-world-v3.2';
+/* TAI.WORLD Service Worker · Network-First for HTML/CSS/JS so updates appear immediately */
+const CACHE_NAME = 'tai-world-v3.3';
 const PRECACHE = [
   './',
   './index.html',
-  './tai-site.css?v=3.2',
-  './tai-site.js?v=3.2',
+  './tai-site.css?v=3.3',
+  './tai-site.js?v=3.3',
   './cv/',
   './favicon.svg',
   './icon-192.png',
   './site.webmanifest',
   './tai-sunset.webp',
   './tai-hillside.webp',
-  './tai-avatar.webp',
   './tai-solar.webp',
   './tai-radar.webp',
   './tai-finance.webp'
@@ -40,8 +39,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
-  // Network-first for HTML navigations so deployments reflect immediately.
-  if (request.mode === 'navigate') {
+  // Network-first for HTML, CSS & JS so deployments appear immediately online.
+  if (request.mode === 'navigate' || /\.(css|js)$/i.test(url.pathname)) {
     event.respondWith(
       fetch(request)
         .then(res => {
@@ -51,12 +50,12 @@ self.addEventListener('fetch', event => {
           }
           return res;
         })
-        .catch(() => caches.match(request).then(r => r || caches.match('./index.html')))
+        .catch(() => caches.match(request).then(r => r || (request.mode === 'navigate' ? caches.match('./index.html') : undefined)))
     );
     return;
   }
 
-  // Stale-while-revalidate for local static assets.
+  // Stale-while-revalidate for local static images & icons.
   event.respondWith(
     caches.match(request).then(cached => {
       const fresh = fetch(request).then(res => {
