@@ -1,10 +1,10 @@
 /* TAI.WORLD Service Worker · Lightweight offline support */
-const CACHE_NAME = 'tai-world-v3.1';
+const CACHE_NAME = 'tai-world-v3.2';
 const PRECACHE = [
   './',
   './index.html',
-  './tai-site.css?v=3.1',
-  './tai-site.js?v=3.1',
+  './tai-site.css?v=3.2',
+  './tai-site.js?v=3.2',
   './cv/',
   './favicon.svg',
   './icon-192.png',
@@ -38,7 +38,7 @@ self.addEventListener('fetch', event => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
   // Network-first for HTML navigations so deployments reflect immediately.
   if (request.mode === 'navigate') {

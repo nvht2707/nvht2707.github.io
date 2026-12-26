@@ -386,8 +386,8 @@
   }
   for (const btn of all('button.share')) btn.onclick = share;
 
-  // Snappy scroll reveal
-  const revealTargets = all('.card, .profile, .steps li, .contact');
+  // Snappy scroll reveal (never hides elements above or inside direct hash viewport)
+  const revealTargets = all('.card, .about-top > *, .pillars li, .skills-card, .steps li, .contact');
   if ('IntersectionObserver' in window && !reduced.matches && root.dataset.fx !== 'off') {
     const io = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -397,9 +397,85 @@
       }
     }, { rootMargin: '0px 0px -2% 0px', threshold: 0.01 });
     revealTargets.forEach(el => {
-      if (el.getBoundingClientRect().top < innerHeight * 1.05) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < innerHeight * 1.1) return;
       el.classList.add('reveal');
       io.observe(el);
+    });
+    addEventListener('hashchange', () => {
+      requestAnimationFrame(() => {
+        revealTargets.forEach(el => {
+          if (el.getBoundingClientRect().top < innerHeight * 1.1) el.classList.add('in');
+        });
+      });
+    }, { passive: true });
+  }
+
+  // Contact Inquiry Form -> Backend API (/api/contact) with graceful mailto fallback
+  const inquiryForm = $('inquiry-form');
+  const formStatus = $('form-status');
+  const inquirySubmit = $('inquiry-submit');
+  const apiMeta = document.querySelector('meta[name="tai-api-base"]');
+  const configuredApi = (apiMeta?.content || '').trim().replace(/\/+$/, '');
+  const isLocalServer = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  const apiBase = configuredApi || (isLocalServer ? '' : null);
+
+  if (inquiryForm && formStatus) {
+    inquiryForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(inquiryForm);
+      const payload = {
+        name: String(fd.get('name') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        message: String(fd.get('message') || '').trim(),
+        website: String(fd.get('website') || '')
+      };
+      formStatus.classList.remove('err');
+
+      if (payload.name.length < 2) {
+        formStatus.classList.add('err');
+        formStatus.textContent = tr('Vui lòng nhập tên (ít nhất 2 ký tự).', 'Please enter your name (min 2 chars).');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) {
+        formStatus.classList.add('err');
+        formStatus.textContent = tr('Email chưa đúng định dạng.', 'Please enter a valid email.');
+        return;
+      }
+      if (payload.message.length < 10) {
+        formStatus.classList.add('err');
+        formStatus.textContent = tr('Lời nhắn cần tối thiểu 10 ký tự.', 'Message needs at least 10 characters.');
+        return;
+      }
+
+      if (apiBase === null) {
+        const subject = encodeURIComponent(`[TAI.WORLD] Liên hệ từ ${payload.name}`);
+        const body = encodeURIComponent(`Người gửi: ${payload.name} (${payload.email})\n\n${payload.message}`);
+        location.href = `mailto:25154104@student.hcmute.edu.vn?subject=${subject}&body=${body}`;
+        formStatus.textContent = tr('Đang mở ứng dụng Email để gửi trực tiếp.', 'Opening your email app to send directly.');
+        return;
+      }
+
+      inquirySubmit.disabled = true;
+      formStatus.textContent = tr('Đang gửi...', 'Sending...');
+      try {
+        const res = await fetch(`${apiBase}/api/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data?.error?.message || tr('Không gửi được lúc này.', 'Unable to send right now.'));
+        }
+        inquiryForm.reset();
+        formStatus.textContent = tr('Đã gửi thành công! Mình sẽ phản hồi sớm.', 'Sent! I will get back to you soon.');
+      } catch (err) {
+        formStatus.classList.add('err');
+        formStatus.textContent = err.message || tr('Lỗi kết nối, vui lòng gửi qua Email/Zalo.', 'Network error — please use Email or Zalo.');
+      } finally {
+        inquirySubmit.disabled = false;
+      }
     });
   }
 

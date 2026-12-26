@@ -1,0 +1,18 @@
+name = "tai-world-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+RATE_SALT = "tai-world-edge-v1"
+
+# Tạo D1 database: npx wrangler d1 create tai-world-db
+# Sau đó dán database_id vào khối dưới và chạy:
+# npx wrangler d1 execute tai-world-db --remote --file=./schema.sql
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "tai-world-db"
+# database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Bật thông báo Telegram tức thì (không hardcode token trong repo):
+# npx wrangler secret put TELEGRAM_BOT_TOKEN
+# npx wrangler secret put TELEGRAM_CHAT_ID
