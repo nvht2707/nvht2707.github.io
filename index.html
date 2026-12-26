@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nguyễn Văn Hữu Tài · Sinh viên Năng lượng tái tạo, Solar PV · TAI.WORLD</title>
-  <meta name="description" content="Portfolio kỹ thuật của Nguyễn Văn Hữu Tài, sinh viên Năng lượng tái tạo HCMUTE: công cụ thiết kế điện mặt trời mái nhà 3D Tài Solar Engineering Pro và các bot Telegram tự động hóa. Đang tìm cơ hội thực tập ngành NLTT.">
+  <meta name="description" content="Portfolio của Nguyễn Văn Hữu Tài, sinh viên Năng lượng tái tạo HCMUTE: công cụ thiết kế điện mặt trời mái nhà 3D Tài Solar Engineering Pro và các bot Telegram tự động hóa. Đang tìm cơ hội thực tập ngành NLTT.">
   <meta name="author" content="Nguyễn Văn Hữu Tài">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#070b14">
   <link rel="canonical" href="https://nvht2707.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="TAI.WORLD">
@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://nvht2707.github.io/tai-sunset.webp">
   <meta property="og:image:width" content="1921">
   <meta property="og:image:height" content="819">
-  <meta property="og:image:alt" content="Minh họa điện gió và điện mặt trời của TAI.WORLD">
+  <meta property="og:image:alt" content="Pixel art hoàng hôn với điện gió và điện mặt trời, TAI.WORLD">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nguyễn Văn Hữu Tài · Renewable Energy · Solar PV">
   <meta name="twitter:description" content="Công cụ thiết kế điện mặt trời mái nhà 3D và bot Telegram tự động hóa. Sinh viên NLTT HCMUTE.">
@@ -28,7 +28,11 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" as="image" href="tai-sunset.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="preload" as="image" href="tai-sunset.webp" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" as="image" href="tai-hillside.webp" media="(max-width: 700px)" fetchpriority="high">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,12 +50,12 @@
   </script>
   <script>
     try {
-      if (localStorage.getItem('tai-theme-v3') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('tai-theme-v31') === 'light') document.documentElement.dataset.theme = 'light';
       if (localStorage.getItem('tai-fx') === 'off') document.documentElement.dataset.fx = 'off';
     } catch {}
   </script>
-  <link rel="stylesheet" href="tai-site.css?v=3.0">
-  <script defer src="tai-site.js?v=3.0"></script>
+  <link rel="stylesheet" href="tai-site.css?v=3.1">
+  <script defer src="tai-site.js?v=3.1"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -63,14 +67,20 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
   <symbol id="i-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-  <symbol id="i-fx" viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-3.2-6.8-2.1 2.1M8.3 15.7l-2.1 2.1m0-11.6 2.1 2.1m7.4 7.4 2.1 2.1"/></symbol>
+  <symbol id="i-fx" viewBox="0 0 24 24"><path d="M9 4v4H7v2H3v3h4v2h2v4h3v-4h2v-2h4v-3h-4V8h-2V4zm9-3v2h-2v2h2v2h2V5h2V3h-2V1zm0 15v2h-2v2h2v2h2v-2h2v-2h-2v-2z"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-  <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.2" y="4.5" width="19.6" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.4-5.2A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 3H20V5H22V17H20V19H10V21H8V23H5V19H3V17H1V5H4ZM4 6V16H8V18H9V16H19V6ZM6 10H8V12H6ZM10 10H13V12H10ZM15 10H17V12H15Z" fill-rule="evenodd"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M2 1h3v2h3v2h3v2h3v2h-3v2H8v2H5v2H2z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 13 12"><path fill="#fc4c6d" d="M1 1h4v1h1v1h1V2h1V1h4v1h1v5h-2v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1z"/><path fill="#ffb1ae" d="M2 2h2v1H3v2H1V3h1z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 32 36"><path fill="#ef9613" d="M14 4h13v4h-3v4h-3v3h9v4h-3v3h-4v3h-4v3h-4v3h-4v3H7v-5h3v-7H2v-5h3v-4h3V9h3V6h3z"/><path fill="#ffe05f" d="M14 2h13v3h-3v4h-3v3h-3v2h12v3h-4v3h-4v3h-4v3h-4v3h-3v3H7v-3h2v-4h2v-4h2v-2H2v-3h3v-4h3V8h3V5h3z"/><path fill="#fff9ae" d="M14 2h9v2h-7v3h-3v3h-3v4H7v3H4v-1h1v-4h3V8h3V5h3z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 22"><path fill="#72af38" d="M1 3h1V1h8v2h3v2h9v14H2v-1H1z"/><path fill="#efffcb" d="M4 6h16v8H4z"/><path fill="currentColor" d="M1 9h8V7h14v11h-2v2H2v-2H1z"/><path fill="#64992f" d="M2 18h19v2H2z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M8 2h8v2h2v8h-2v2H8v-2H6V4h2zM4 16h16v2h2v4H2v-4h2z"/><path fill="#15202f" d="M8 7h2v3H8zm6 0h2v3h-2z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M3 2h2v20H3zm3 1h8v2h8v11h-8v-2H6z"/><path fill="#699e33" d="M14 5h2v11h-2z"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.12c-3.16.69-3.82-1.35-3.82-1.35-.51-1.3-1.26-1.65-1.26-1.65-1.04-.7.08-.69.08-.69 1.15.08 1.75 1.17 1.75 1.17 1.01 1.74 2.65 1.23 3.3.94.1-.74.4-1.23.72-1.52-2.52-.29-5.18-1.27-5.18-5.61 0-1.24.44-2.26 1.17-3.05-.12-.29-.51-1.44.11-3.01 0 0 .95-.31 3.12 1.16a10.86 10.86 0 0 1 5.69 0C17.05 5.16 18 5.47 18 5.47c.62 1.57.23 2.72.11 3.01.73.79 1.17 1.81 1.17 3.05 0 4.36-2.66 5.32-5.2 5.61.41.36.78 1.05.78 2.11v3.11c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M23.3 12A11.3 11.3 0 1 0 10 23.1v-7.9H7.3V12H10V9.6c0-2.8 1.7-4.4 4.3-4.4 1.2 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-1.8.8-1.8 1.7v2h3.1l-.5 3.2h-2.6v7.95A11.3 11.3 0 0 0 23.3 12z"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.7" cy="6.5" r=".7"/></symbol>
@@ -80,7 +90,6 @@
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 11v6m-3-3 3 3 3-3"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
 </svg>
 
 <a class="skip" href="#main" data-en="Skip to content">Đến nội dung</a>
@@ -89,19 +98,19 @@
   <div class="wrap bar">
     <a class="brand" aria-label="TAI.WORLD" href="#home">
       <svg class="icon solid cube" aria-hidden="true"><use href="#i-cube"/></svg>
-      <span class="wordmark-text">TAI<span>.WORLD</span></span>
+      <svg class="wordmark" viewBox="0 0 49 7" aria-hidden="true"><path fill="currentColor" d="M0 0h5v1h-5ZM0 1h5v1h-5ZM2 2h1v1h-1ZM2 3h1v1h-1ZM2 4h1v1h-1ZM2 5h1v1h-1ZM2 6h1v1h-1ZM7 0h3v1h-3ZM6 1h2v1h-2ZM9 1h2v1h-2ZM6 2h2v1h-2ZM9 2h2v1h-2ZM6 3h5v1h-5ZM6 4h2v1h-2ZM9 4h2v1h-2ZM6 5h2v1h-2ZM9 5h2v1h-2ZM6 6h2v1h-2ZM9 6h2v1h-2ZM12 0h3v1h-3ZM12 1h3v1h-3ZM13 2h1v1h-1ZM13 3h1v1h-1ZM13 4h1v1h-1ZM12 5h3v1h-3ZM12 6h3v1h-3Z"/><path fill="var(--accent)" d="M16 5h2v1h-2ZM16 6h2v1h-2ZM19 0h2v1h-2ZM24 0h2v1h-2ZM19 1h2v1h-2ZM24 1h2v1h-2ZM19 2h2v1h-2ZM24 2h2v1h-2ZM19 3h2v1h-2ZM22 3h1v1h-1ZM24 3h2v1h-2ZM19 4h2v1h-2ZM22 4h1v1h-1ZM24 4h2v1h-2ZM19 5h7v1h-7ZM20 6h2v1h-2ZM23 6h2v1h-2ZM28 0h3v1h-3ZM27 1h2v1h-2ZM30 1h2v1h-2ZM27 2h2v1h-2ZM30 2h2v1h-2ZM27 3h2v1h-2ZM30 3h2v1h-2ZM27 4h2v1h-2ZM30 4h2v1h-2ZM27 5h2v1h-2ZM30 5h2v1h-2ZM28 6h3v1h-3ZM33 0h4v1h-4ZM33 1h2v1h-2ZM36 1h2v1h-2ZM33 2h2v1h-2ZM36 2h2v1h-2ZM33 3h4v1h-4ZM33 4h4v1h-4ZM33 5h2v1h-2ZM36 5h2v1h-2ZM33 6h2v1h-2ZM36 6h2v1h-2ZM39 0h2v1h-2ZM39 1h2v1h-2ZM39 2h2v1h-2ZM39 3h2v1h-2ZM39 4h2v1h-2ZM39 5h4v1h-4ZM39 6h4v1h-4ZM44 0h4v1h-4ZM44 1h2v1h-2ZM47 1h2v1h-2ZM44 2h2v1h-2ZM47 2h2v1h-2ZM44 3h2v1h-2ZM47 3h2v1h-2ZM44 4h2v1h-2ZM47 4h2v1h-2ZM44 5h2v1h-2ZM47 5h2v1h-2ZM44 6h4v1h-4Z"/></svg>
     </a>
     <nav id="nav" aria-label="Điều hướng" data-label="Navigation">
-      <a href="#home" data-en="Overview" aria-current="location">Tổng quan</a>
+      <a href="#home" data-en="Home" aria-current="location">Trang chủ</a>
       <a href="#projects" data-en="Projects">Dự án</a>
       <a href="#about" data-en="About">Về mình</a>
-      <a href="#quests" data-en="Roadmap">Hành trình</a>
+      <a href="#quests" data-en="Journey">Hành trình</a>
       <a href="#contact" data-en="Contact">Liên hệ</a>
     </nav>
     <div class="tools">
-      <a class="nav-cv" href="cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="CV / PDF">CV / PDF</span></a>
+      <a class="nav-cv" href="cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="CV">CV</span></a>
       <button class="js-only" id="lang" aria-label="Switch to English"><svg class="icon world" aria-hidden="true"><use href="#i-world"/></svg><span>VI</span></button>
-      <button class="square js-only" id="theme" aria-label="Bật giao diện tối"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button class="square js-only" id="theme" aria-label="Bật giao diện sáng"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <button class="square js-only" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
   </div>
@@ -109,91 +118,74 @@
 </header>
 
 <main id="main">
-  <!-- HERO: Editorial Engineering 2-Column Split -->
+  <!-- HERO: Full-Bleed Sunset Pixel-Art + Dark Premium Glass Depth -->
   <section id="home" aria-labelledby="name">
-    <div class="draft-bg" aria-hidden="true"></div>
+    <div class="scene">
+      <picture>
+        <source media="(max-width: 700px)" srcset="tai-hillside.webp">
+        <img src="tai-sunset.webp" width="1921" height="819" fetchpriority="high" alt="">
+      </picture>
+      <div id="lights" aria-hidden="true"></div>
+      <a href="#about" class="nameplate" aria-label="Hồ sơ nvht2707" data-label="Profile of nvht2707"><svg class="icon solid heart" aria-hidden="true"><use href="#i-heart"/></svg>nvht2707</a>
+    </div>
     <div class="wrap hero">
-      <div class="hero-copy">
-        <div class="status-pill">
-          <i aria-hidden="true"></i>
-          <span data-en="Open to Renewable Energy Internships · HCMC">Sẵn sàng thực tập Năng lượng tái tạo · TP.HCM</span>
-        </div>
-        <p class="eyebrow mono" data-en="HCMUTE · RENEWABLE ENERGY ENGINEERING · SOLAR PV">HCMUTE · KỸ THUẬT NĂNG LƯỢNG TÁI TẠO · SOLAR PV</p>
-        <h1 id="name">Nguyễn Văn<br><span>Hữu Tài</span></h1>
-        <p class="lead" data-en="I turn solar PV theory into working engineering software — 3D rooftop layouts, NOAA shading, MPPT string checks, DC/AC cable drop and 5-tier EVN payback — so design decisions rely on numbers, not guesses.">Mình biến lý thuyết điện mặt trời thành phần mềm thiết kế chạy thật — từ bố trí mái 3D, mô phỏng bóng che NOAA, kiểm tra chuỗi MPPT, tính cáp DC/AC đến hoàn vốn 5 bậc EVN — để mọi phương án đều được trả lời bằng số liệu.</p>
+      <div class="intro">
+        <div class="hello status"><i aria-hidden="true"></i><span data-en="Open to Renewable Energy Internships · HCMC">Sẵn sàng thực tập NLTT · TP.HCM</span></div>
+        <h1 id="name">Nguyễn Văn<br><span>Hữu Tài</span><svg class="icon solid bolt" aria-hidden="true"><use href="#i-bolt"/></svg></h1>
+        <p class="role" data-en="Renewable Energy Student · Solar PV · Engineering Tools">Sinh viên Năng lượng tái tạo · Solar PV · Công cụ kỹ thuật</p>
+        <p class="lead" data-en="I turn solar PV theory into software that actually runs: 3D rooftop layouts, NOAA shading, MPPT string checks, DC/AC cable drop and 5-tier EVN payback — answering design questions with numbers instead of guesses.">Mình biến kiến thức điện mặt trời thành phần mềm chạy thật: bố trí mái 3D, mô phỏng bóng che NOAA, phân bổ MPPT, tính cáp DC/AC và hoàn vốn 5 bậc EVN — để mọi câu hỏi thiết kế được trả lời bằng số liệu thay vì phỏng đoán.</p>
         <div class="buttons">
-          <a class="btn primary" href="#projects"><span data-en="Explore projects">Xem dự án</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn primary" href="#projects"><svg class="icon solid play" aria-hidden="true"><use href="#i-play"/></svg><span data-en="See projects">Xem dự án</span></a>
           <a class="btn secondary" href="cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="View / Print CV">Xem / In CV</span></a>
-          <a class="btn ghost" href="#contact"><span data-en="Get in touch">Liên hệ ngay</span></a>
+          <a class="btn ghost" href="#contact"><svg class="icon solid chat" aria-hidden="true"><use href="#i-chat"/></svg><span data-en="Contact">Liên hệ</span></a>
         </div>
         <div class="social">
           <a href="https://github.com/nvht2707" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon solid" aria-hidden="true"><use href="#i-github"/></svg></a>
           <a href="mailto:25154104@student.hcmute.edu.vn" aria-label="Gửi Email" data-label="Send Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
-          <a href="https://zalo.me/0788629507" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo" data-label="Message on Zalo"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a>
           <a href="https://www.facebook.com/qwertyuiopasdfghjklzxcvbnm12345678900987654321bdjw" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon solid" aria-hidden="true"><use href="#i-facebook"/></svg></a>
           <a href="https://www.instagram.com/nvht27.07/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
           <span class="sep" aria-hidden="true"></span>
           <button type="button" class="js-only share" aria-label="Chia sẻ hồ sơ" data-label="Share profile"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
         </div>
-      </div>
-
-      <aside class="hero-dossier" aria-label="Hồ sơ kỹ thuật nhanh" data-label="Quick engineering dossier">
-        <div class="dossier-bar mono">
-          <span>FIG 01 · SOLAR &amp; WIND</span>
-          <span class="coords">10.82°N · 106.63°E</span>
-        </div>
-        <div class="dossier-media">
-          <img src="tai-sunset.webp" width="1921" height="819" fetchpriority="high" alt="Minh họa kỹ thuật điện mặt trời và điện gió TAI.WORLD" data-alt-en="TAI.WORLD solar panels and wind turbines illustration">
-          <button type="button" id="fx-toggle" class="js-only" aria-pressed="true" aria-label="Tắt hiệu ứng"><svg class="icon" aria-hidden="true"><use href="#i-fx"/></svg><span>FX</span></button>
-        </div>
-        <ul class="dossier-metrics" aria-label="Chỉ số dự án" data-label="Project metrics">
-          <li><strong>03</strong><span data-en="Live products">Sản phẩm chạy thật</span></li>
-          <li><strong>07</strong><span data-en="PV modules">Phân hệ Solar PV</span></li>
-          <li><strong>29</strong><span data-en="Real datasheets">Model datasheet</span></li>
+        <ul class="proof" aria-label="Tóm tắt" data-label="Summary">
+          <li><strong>03</strong><span data-en="live products">sản phẩm chạy thật</span></li>
+          <li><strong>07</strong><span data-en="PV modules">phân hệ kỹ thuật PV</span></li>
+          <li><strong>29</strong><span data-en="datasheets">thiết bị datasheet</span></li>
         </ul>
-        <button type="button" class="dossier-cta js-only" data-dialog="solar" aria-haspopup="dialog">
-          <span><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><strong data-en="Quick Solar Output Estimator">Tính nhanh sản lượng mái nhà</strong></span>
-          <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </button>
-      </aside>
+      </div>
     </div>
+    <button type="button" id="fx-toggle" class="js-only" aria-pressed="true" aria-label="Tắt hiệu ứng"><svg class="icon solid fx" aria-hidden="true"><use href="#i-fx"/></svg>FX</button>
   </section>
 
-  <!-- 01 / PROJECTS -->
+  <!-- PROJECTS: Bento Glass Flagship + Balanced 2-Column Row -->
   <section id="projects" class="wrap block">
     <div class="section-head">
-      <div class="section-title">
-        <span class="sec-num mono">01</span>
-        <h2 data-en="Selected engineering projects">Dự án kỹ thuật nổi bật</h2>
-      </div>
+      <h2><svg class="icon solid folder" aria-hidden="true"><use href="#i-folder"/></svg><span data-en="Featured projects">Dự án nổi bật</span></h2>
       <div class="rule"></div>
       <a href="https://github.com/nvht2707" target="_blank" rel="noopener noreferrer" class="github-link"><svg class="icon solid" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
     </div>
 
     <div class="projects">
-      <article class="card solar featured">
+      <article class="card glass solar featured">
         <div class="featured-visual">
-          <div class="card-bar mono">
-            <span><i class="dot"></i><span data-en="FLAGSHIP · SOLAR PV WEB APP">CHỦ LỰC · ỨNG DỤNG SOLAR PV</span></span>
-            <span>V1.2</span>
-          </div>
           <div class="art">
             <img src="tai-solar.webp" width="846" height="373" loading="lazy" decoding="async" alt="Minh họa ứng dụng bố trí tấm pin mặt trời trên mái nhà 3D" data-alt-en="Preview of 3D rooftop solar PV layout and shading web app">
+            <span class="art-badge mono">FLAGSHIP · V1.2</span>
           </div>
           <ul class="spec-strip" aria-label="Thông số kỹ thuật" data-label="Technical specs">
-            <li><strong data-en="32 vertices">32 đỉnh</strong><span data-en="3D/2D roof">Mái đa giác</span></li>
-            <li><strong data-en="30-min">30 phút</strong><span data-en="NOAA shading">Bóng che NOAA</span></li>
-            <li><strong>29</strong><span data-en="Datasheets">Thiết bị hãng</span></li>
-            <li><strong data-en="20-year">20 năm</strong><span data-en="EVN 5-tier ROI">Dòng tiền EVN</span></li>
+            <li><strong data-en="32 pts">32 đỉnh</strong><span data-en="3D/2D roof">Mái đa giác</span></li>
+            <li><strong data-en="30-min">30 phút</strong><span data-en="NOAA shade">Bóng che NOAA</span></li>
+            <li><strong>29</strong><span data-en="Models">Thiết bị hãng</span></li>
+            <li><strong data-en="20-yr">20 năm</strong><span data-en="EVN 5-tier">Hoàn vốn EVN</span></li>
           </ul>
         </div>
         <div class="info">
-          <div class="type"><span class="dot"></span><span data-en="Rooftop Solar Engineering Suite">Bộ công cụ thiết kế điện mặt trời mái nhà</span></div>
+          <div class="type"><span class="dot"></span><span data-en="Solar PV · Flagship Web App">Solar PV · Ứng dụng chủ lực</span></div>
           <h3>Tài Solar Engineering Pro</h3>
           <dl class="case">
-            <div><dt data-en="Problem">Vấn đề</dt><dd data-en="Sizing rooftop panels, MPPT strings, cables and payback manually is slow and error-prone.">Tính số tấm pin, chuỗi MPPT, dây dẫn và hoàn vốn cho một mái nhà bằng tay tốn thời gian và dễ sai sót.</dd></div>
-            <div><dt data-en="Solution">Giải pháp</dt><dd data-en="Zero-backend browser app combining 3D/2D polygon roof layout, 30-min NOAA shading, temperature-corrected MPPT checks, DC/AC cable drop, Battery Lab, SVG/DXF &amp; PDF quotes, Open-Meteo ERA5 irradiance and 5-tier EVN payback.">Web app không cần backend tích hợp thiết kế mái đa giác 3D/2D, mô phỏng bóng che NOAA mỗi 30 phút, kiểm tra MPPT theo nhiệt độ, tính cáp DC/AC, Battery Lab, xuất bản vẽ SVG/DXF &amp; báo giá PDF, dữ liệu Open-Meteo ERA5 và hoàn vốn 5 bậc EVN.</dd></div>
-            <div><dt data-en="Scope">Quy mô</dt><dd data-en="7 engineering modules · 29 LONGi/Trina/Huawei/SolaX models · works offline on mobile and desktop without sign-in.">7 phân hệ kỹ thuật · 29 thiết bị thực tế (LONGi, Trina, Huawei, SolaX) · chạy offline trên điện thoại và máy tính không cần đăng nhập.</dd></div>
+            <div><dt data-en="Problem">Vấn đề</dt><dd data-en="Sizing rooftop panels, MPPT strings, cables and payback manually is slow and error-prone.">Tính số tấm pin, chuỗi MPPT, dây dẫn và hoàn vốn cho một mái nhà bằng tay chậm và dễ sai sót.</dd></div>
+            <div><dt data-en="Solution">Giải pháp</dt><dd data-en="All-in-one browser tool: 3D/2D polygon roof layout, 30-min NOAA shading, MPPT string check, DC/AC cable drop, Battery Lab, SVG/DXF &amp; PDF quotes, Open-Meteo ERA5 irradiance and 5-tier EVN payback.">Web app tích hợp: bố trí pin mái đa giác 3D/2D, mô phỏng bóng che 30 phút (NOAA), kiểm tra MPPT, tính cáp DC/AC, Battery Lab, xuất SVG/DXF &amp; báo giá PDF, bức xạ Open-Meteo ERA5 và hoàn vốn 5 bậc EVN.</dd></div>
+            <div><dt data-en="Specs">Quy mô</dt><dd data-en="7 engineering modules · 29 real datasheets (LONGi, Trina, Huawei, SolaX) · works offline on mobile &amp; desktop with zero login.">7 phân hệ kỹ thuật · 29 thiết bị thực tế (LONGi, Trina, Huawei, SolaX) · chạy offline trên điện thoại và máy tính không cần đăng nhập.</dd></div>
           </dl>
           <ul class="stack" aria-label="Tech stack"><li>Vanilla JS</li><li>3D &amp; NOAA</li><li>SVG/DXF &amp; PDF</li><li>Open-Meteo ERA5</li><li>EVN 5-tier</li></ul>
           <div class="actions">
@@ -205,17 +197,14 @@
         </div>
       </article>
 
-      <article class="card radar">
-        <div class="card-bar mono">
-          <span><i class="dot"></i><span data-en="TELEGRAM AUTOMATION">TỰ ĐỘNG HÓA TELEGRAM</span></span>
-          <span>@taidzbot</span>
-        </div>
+      <article class="card glass radar">
         <div class="art"><img src="tai-radar.webp" width="846" height="373" loading="lazy" decoding="async" alt="Minh họa bot Telegram Tài Radar gửi bản tin tóm tắt" data-alt-en="Illustration of Tài Radar Telegram bot sending curated news digests"></div>
         <div class="info">
+          <div class="type"><span class="dot"></span><span data-en="Telegram Bot">Bot Telegram</span><span class="handle">@taidzbot</span></div>
           <h3>Tài Radar</h3>
           <dl class="case">
-            <div><dt data-en="Problem">Vấn đề</dt><dd data-en="AI and renewable energy news is scattered across many sources and hard to track between classes.">Tin AI và năng lượng tái tạo rải rác nhiều nguồn, khó theo dõi nhanh giữa các buổi học.</dd></div>
-            <div><dt data-en="Solution">Giải pháp</dt><dd data-en="Telegram bot that lets users choose topics and delivery times to get concise digests linked to original articles.">Bot Telegram cho chọn chủ đề và khung giờ nhận, tự động gửi bản tin tóm tắt kèm liên kết bài gốc.</dd></div>
+            <div><dt data-en="Problem">Vấn đề</dt><dd data-en="News on AI and renewable energy is scattered across many sources and hard to follow between classes.">Tin AI và năng lượng tái tạo rải rác nhiều nguồn, khó theo dõi giữa giờ học.</dd></div>
+            <div><dt data-en="Solution">Giải pháp</dt><dd data-en="Telegram bot: pick topics and a delivery schedule to receive concise digests linked to original articles.">Bot Telegram cho chọn chủ đề và khung giờ nhận, tự động gửi bản tin tóm tắt kèm liên kết bài gốc.</dd></div>
             <div><dt data-en="Scope">Tính năng</dt><dd data-en="Topic filters (Solar PV, AI, Tech), scheduled daily pushes and direct source verification inside Telegram.">Lọc theo chủ đề (Solar PV, AI, Công nghệ), hẹn giờ gửi mỗi ngày và đối chiếu nhanh nguồn gốc.</dd></div>
           </dl>
           <ul class="stack" aria-label="Tech stack"><li>Telegram Bot API</li><li>Automation</li><li>Scheduled Digest</li></ul>
@@ -226,13 +215,10 @@
         </div>
       </article>
 
-      <article class="card finance">
-        <div class="card-bar mono">
-          <span><i class="dot"></i><span data-en="TELEGRAM · AI VISION">TELEGRAM · AI VISION</span></span>
-          <span>@Taifinancebot</span>
-        </div>
+      <article class="card glass finance">
         <div class="art"><img src="tai-finance.webp" width="846" height="373" loading="lazy" decoding="async" alt="Minh họa bot Telegram Tài Finance quản lý thu chi" data-alt-en="Illustration of Tài Finance Telegram bot tracking income and expenses"></div>
         <div class="info">
+          <div class="type"><span class="dot"></span><span data-en="Telegram Bot">Bot Telegram</span><span class="handle">@Taifinancebot</span></div>
           <h3>Tài Finance</h3>
           <dl class="case">
             <div><dt data-en="Problem">Vấn đề</dt><dd data-en="Logging daily expenses by hand is easy to forget, especially split bills, debts and bank transfers.">Ghi chi tiêu thủ công dễ bỏ sót, nhất là các khoản nợ và giao dịch chuyển khoản.</dd></div>
@@ -249,17 +235,14 @@
     </div>
   </section>
 
-  <!-- 02 / ABOUT -->
+  <!-- ABOUT: Interactive Pixel-Art Diorama + Bento Glass Bio -->
   <section id="about" class="wrap block">
     <div class="section-head">
-      <div class="section-title">
-        <span class="sec-num mono">02</span>
-        <h2 data-en="About me">Về mình</h2>
-      </div>
+      <h2><svg class="icon solid person" aria-hidden="true"><use href="#i-person"/></svg><span data-en="About me">Về mình</span></h2>
       <div class="rule"></div>
     </div>
 
-    <div class="profile">
+    <div class="profile glass">
       <div id="world" data-mode="solar">
         <div class="stage-grid" aria-hidden="true"></div>
         <div class="stage-glow" aria-hidden="true"></div>
@@ -312,62 +295,58 @@
     </div>
   </section>
 
-  <!-- 03 / ROADMAP -->
+  <!-- JOURNEY: Bento Glass Step Cards -->
   <section id="quests" class="wrap block">
     <div class="section-head">
-      <div class="section-title">
-        <span class="sec-num mono">03</span>
-        <h2 data-en="Engineering roadmap">Hành trình phát triển</h2>
-      </div>
+      <h2><svg class="icon solid flag" aria-hidden="true"><use href="#i-flag"/></svg><span data-en="My journey">Hành trình của mình</span></h2>
       <div class="rule"></div>
     </div>
     <ol class="steps">
-      <li class="active-step">
-        <div class="step-head"><span class="stage mono">01 / <span data-en="Current">Đang học</span></span><span class="step-pill mono" data-en="Active">Hiện tại</span></div>
+      <li class="glass active-step">
+        <div class="step-head"><span class="stage mono">01 / <span data-en="Now">Đang học</span></span><span class="step-pill mono" data-en="Active">Hiện tại</span></div>
         <h3 data-en="Engineering foundations">Nền tảng kỹ thuật</h3>
-        <p data-en="From physics to basic electronics, mastering circuit analysis and measurement while turning solar PV equations into working web tools.">Từ Vật lý 2 đến Điện tử cơ bản, mình rèn phân tích mạch, đo đạc và biến từng công thức PV thành công cụ thực hành trực quan.</p>
+        <p data-en="From physics to electronics, I’m learning circuit analysis and measurement while turning PV formulas into interactive tools.">Từ Vật lý 2 đến Điện tử cơ bản, mình học phân tích mạch, đo đạc và biến từng công thức PV thành công cụ thực hành.</p>
       </li>
-      <li>
+      <li class="glass">
         <div class="step-head"><span class="stage mono">02 / <span data-en="Next">Tiếp theo</span></span></div>
-        <h3 data-en="Simulation &amp; CAD practice">Mô phỏng &amp; Bản vẽ</h3>
-        <p data-en="Cross-check Tài Solar outputs against PVsyst/PVGIS, draft rooftop layouts and SLDs in AutoCAD, and analyse solar data with Python &amp; IoT.">Đối chiếu Tài Solar với PVsyst/PVGIS, triển khai bản vẽ bố trí và sơ đồ điện AutoCAD, dùng Python và IoT phân tích dữ liệu nắng.</p>
+        <h3 data-en="Simulation and practice">Mô phỏng và thực hành</h3>
+        <p data-en="Cross-check Tài Solar against PVsyst/PVGIS, draw layouts in AutoCAD and use Python + IoT to analyse real solar data.">Đối chiếu Tài Solar với PVsyst/PVGIS, vẽ mặt bằng AutoCAD và dùng Python, IoT thu thập, phân tích dữ liệu điện mặt trời.</p>
       </li>
-      <li>
+      <li class="glass">
         <div class="step-head"><span class="stage mono">03 / <span data-en="Goal">Mục tiêu</span></span></div>
-        <h3 data-en="Solar PV design engineer">Kỹ sư thiết kế Solar PV</h3>
-        <p data-en="Design residential and commercial rooftop systems at an EPC team and validate simulated energy yields against real plant telemetry.">Thiết kế hệ thống điện mặt trời dân dụng – thương mại tại doanh nghiệp EPC và đối chiếu mô phỏng với sản lượng vận hành thực tế.</p>
+        <h3 data-en="Renewable energy engineer">Kỹ sư năng lượng tái tạo</h3>
+        <p data-en="Design rooftop and commercial solar systems and compare simulated yields with live operating plants.">Thiết kế hệ thống điện mặt trời dân dụng – thương mại và đối chiếu sản lượng mô phỏng với dữ liệu vận hành thực tế.</p>
       </li>
     </ol>
   </section>
 
-  <!-- 04 / CONTACT -->
-  <section id="contact" class="wrap block">
-    <div class="contact-card">
-      <div class="contact-copy">
-        <div class="section-title">
-          <span class="sec-num mono">04</span>
-          <span class="mono contact-tag" data-en="CONTACT &amp; INTERNSHIPS">LIÊN HỆ &amp; THỰC TẬP</span>
+  <!-- CONTACT: Sunset Backdrop + Frosted Glass Panel -->
+  <section id="contact" class="block">
+    <div class="wrap">
+      <div class="contact glass">
+        <div>
+          <div class="hello"><svg class="icon solid chat" aria-hidden="true"><use href="#i-chat"/></svg><span data-en="Contact">Kết nối</span></div>
+          <h2 data-en="Looking for a hands-on renewable energy intern?">Cần một thực tập sinh NLTT chịu làm?</h2>
+          <p data-en="I’m open to internships, student projects and solar PV feedback. Reach out by email, Zalo or open my printable CV — I’ll respond quickly.">Mình sẵn sàng cho thực tập, dự án sinh viên và góp ý về điện mặt trời. Gửi email, nhắn Zalo hoặc xem CV in PDF ngay bên cạnh, mình sẽ phản hồi sớm.</p>
+          <div class="direct-line mono">
+            <a href="mailto:25154104@student.hcmute.edu.vn">25154104@student.hcmute.edu.vn</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://zalo.me/0788629507" target="_blank" rel="noopener noreferrer">0788 629 507 (Zalo)</a>
+          </div>
         </div>
-        <h2 data-en="Looking for a hands-on renewable energy intern?">Cần một thực tập sinh NLTT chịu làm?</h2>
-        <p data-en="I’m open to internships, student research projects and technical feedback on rooftop solar design. Email me, message on Zalo or open my printable A4 CV.">Mình sẵn sàng cho vị trí thực tập, dự án nghiên cứu sinh viên và trao đổi kỹ thuật điện mặt trời. Gửi email, nhắn Zalo hoặc mở trang CV in PDF chuẩn A4 ngay bên cạnh.</p>
-        <div class="direct-line mono">
-          <a href="mailto:25154104@student.hcmute.edu.vn">25154104@student.hcmute.edu.vn</a>
-          <span aria-hidden="true">·</span>
-          <a href="https://zalo.me/0788629507" target="_blank" rel="noopener noreferrer">0788 629 507 (Zalo)</a>
-        </div>
-      </div>
-      <div class="contact-tools">
-        <div class="buttons">
-          <a href="https://zalo.me/0788629507" target="_blank" rel="noopener noreferrer" id="zalo" class="btn primary"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Zalo</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
-          <a href="mailto:25154104@student.hcmute.edu.vn" id="email" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Email</span></a>
-          <a href="cv/" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="View / Print CV">Xem / In CV</span></a>
-          <a href="https://www.facebook.com/qwertyuiopasdfghjklzxcvbnm12345678900987654321bdjw" target="_blank" rel="noopener noreferrer" class="btn secondary"><svg class="icon solid" aria-hidden="true"><use href="#i-facebook"/></svg><span>Facebook</span></a>
-          <a href="https://www.instagram.com/nvht27.07/" target="_blank" rel="noopener noreferrer" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram</span></a>
-        </div>
-        <div class="utility js-only">
-          <button type="button" id="copy-email"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy Email">Sao chép Email</span></button>
-          <button type="button" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy Zalo">Sao chép Zalo</span></button>
-          <button type="button" class="share"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span data-en="Share profile">Chia sẻ hồ sơ</span></button>
+        <div class="contact-tools">
+          <div class="buttons">
+            <a href="https://zalo.me/0788629507" target="_blank" rel="noopener noreferrer" id="zalo" class="btn primary"><svg class="icon solid chat" aria-hidden="true"><use href="#i-chat"/></svg>Zalo<svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+            <a href="mailto:25154104@student.hcmute.edu.vn" id="email" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+            <a href="cv/" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="View / Print CV">Xem / In CV</span></a>
+            <a href="https://www.facebook.com/qwertyuiopasdfghjklzxcvbnm12345678900987654321bdjw" target="_blank" rel="noopener noreferrer" class="btn secondary"><svg class="icon solid" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a>
+            <a href="https://www.instagram.com/nvht27.07/" target="_blank" rel="noopener noreferrer" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+          </div>
+          <div class="utility js-only">
+            <button type="button" id="copy-email"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy Email">Sao chép Email</span></button>
+            <button type="button" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy Zalo">Sao chép Zalo</span></button>
+            <button type="button" class="share"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span data-en="Share profile">Chia sẻ hồ sơ</span></button>
+          </div>
         </div>
       </div>
     </div>
@@ -376,7 +355,7 @@
 
 <footer class="wrap">
   <span>© <span id="year">2026</span> Nguyễn Văn Hữu Tài · <a href="mailto:25154104@student.hcmute.edu.vn" class="foot-mail">25154104@student.hcmute.edu.vn</a></span>
-  <a href="#home" class="back-top"><span data-en="Back to top">Về đầu trang</span><svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
+  <a href="#home"><span data-en="Back to top">Về đầu trang</span><svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
 </footer>
 
 <div id="toast" role="status" hidden></div>

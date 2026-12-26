@@ -13,7 +13,7 @@
   const titleVI = document.title;
   const titleEN = 'Nguyễn Văn Hữu Tài · Renewable Energy Student, Solar PV · TAI.WORLD';
   const descVI = metaDesc ? metaDesc.content : '';
-  const descEN = 'Engineering portfolio of Nguyễn Văn Hữu Tài, Renewable Energy student at HCMUTE: Tài Solar Engineering Pro 3D rooftop design app and Telegram automation bots. Open to renewable energy internships.';
+  const descEN = 'Portfolio of Nguyễn Văn Hữu Tài, Renewable Energy student at HCMUTE: Tài Solar Engineering Pro 3D rooftop design app and Telegram automation bots. Open to renewable energy internships.';
 
   const translations = all('[data-en]').map(el => [el, el.textContent, el.dataset.en]);
   const labels = all('[data-label]').map(el => [el, el.ariaLabel || el.getAttribute('aria-label'), el.dataset.label]);
@@ -61,16 +61,16 @@
   let lineTick = 0;
 
   function syncTools() {
-    const dark = root.dataset.theme === 'dark';
+    const light = root.dataset.theme === 'light';
     const motion = root.dataset.fx !== 'off' && !reduced.matches;
-    const themeLabel = dark
-      ? tr('Bật giao diện sáng', 'Switch to light mode')
-      : tr('Bật giao diện tối', 'Switch to dark mode');
+    const themeLabel = light
+      ? tr('Bật giao diện tối', 'Switch to dark mode')
+      : tr('Bật giao diện sáng', 'Switch to light mode');
     const fxLabel = motion ? tr('Tắt hiệu ứng', 'Pause effects') : tr('Bật hiệu ứng', 'Enable effects');
     $('theme').setAttribute('aria-label', themeLabel);
     $('theme').title = themeLabel;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.content = dark ? '#0b101b' : '#f7f7f4';
+    if (themeMeta) themeMeta.content = light ? '#f3f6fb' : '#070b14';
     if (fx) {
       fx.setAttribute('aria-pressed', String(motion));
       fx.setAttribute('aria-label', fxLabel);
@@ -123,12 +123,12 @@
     save('lang', root.lang);
   };
   $('theme').onclick = () => {
-    if (root.dataset.theme === 'dark') {
+    if (root.dataset.theme === 'light') {
       delete root.dataset.theme;
-      save('theme-v3', 'light');
+      save('theme-v31', 'dark');
     } else {
-      root.dataset.theme = 'dark';
-      save('theme-v3', 'dark');
+      root.dataset.theme = 'light';
+      save('theme-v31', 'light');
     }
     syncTools();
   };
@@ -170,7 +170,7 @@
     scheduled = false;
     const max = Math.max(1, root.scrollHeight - innerHeight);
     const progress = Math.min(1, Math.max(0, scrollY / max));
-    const threshold = document.querySelector('header').offsetHeight + 70;
+    const threshold = document.querySelector('header').offsetHeight + 65;
     let active = pages[0];
     for (const page of pages) {
       if (page.section && page.section.getBoundingClientRect().top <= threshold) active = page;
@@ -193,6 +193,32 @@
     addEventListener(event, schedule, { passive: true });
   }
 
+  // Hero ambient sparks & fireflies
+  const stars = [[21,10],[34,15],[50,22],[46,42],[56,12],[62,7],[84,11],[90,23]];
+  const flies = [[49,92],[53,77],[65,79],[69,70],[80,79],[85,88],[91,75],[96,64]];
+  [...stars, ...flies].forEach(([x, y], i) => {
+    const point = document.createElement('i');
+    point.className = 'spark ' + (i < stars.length ? 'star' : 'fly');
+    Object.assign(point.style, { left: x + '%', top: y + '%', animationDelay: (-i * 1.37) + 's' });
+    $('lights').append(point);
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      $('home').classList.toggle('paused', !entry.isIntersecting);
+    }).observe($('home'));
+  }
+
+  // Subtle pointer spotlight glow on Bento Glass cards
+  for (const card of all('.glass')) {
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || root.dataset.fx === 'off' || reduced.matches) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left).toFixed(0) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top).toFixed(0) + 'px');
+    });
+  }
+
+  // Character mode switcher + click-to-talk + 3D parallax
   for (const btn of modeButtons) {
     btn.onclick = () => {
       syncCharacterMode(btn.dataset.mode, true);
@@ -361,7 +387,7 @@
   for (const btn of all('button.share')) btn.onclick = share;
 
   // Snappy scroll reveal
-  const revealTargets = all('.card, .profile, .steps li, .contact-card');
+  const revealTargets = all('.card, .profile, .steps li, .contact');
   if ('IntersectionObserver' in window && !reduced.matches && root.dataset.fx !== 'off') {
     const io = new IntersectionObserver(entries => {
       for (const entry of entries) {
