@@ -18,10 +18,11 @@
   const translations = all('[data-en]').map(el => [el, el.textContent, el.dataset.en]);
   const labels = all('[data-label]').map(el => [el, el.ariaLabel || el.getAttribute('aria-label'), el.dataset.label]);
   const alts = all('[data-alt-en]').map(el => [el, el.getAttribute('alt') || '', el.dataset.altEn]);
+  const placeholders = all('[data-ph-en]').map(el => [el, el.getAttribute('placeholder') || '', el.dataset.phEn]);
 
   const menu = $('menu');
   const nav = $('nav');
-  const mobile = matchMedia('(max-width: 840px)');
+  const mobile = matchMedia('(max-width: 860px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pages = all('nav a').map(link => ({ link, section: $(link.hash.slice(1)) }));
   const fx = $('fx-toggle');
@@ -110,11 +111,13 @@
     $('theme').setAttribute('aria-label', themeLabel);
     $('theme').title = themeLabel;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.content = light ? '#f3f6fb' : '#070b14';
+    if (themeMeta) themeMeta.content = light ? '#f1f5fa' : '#05080f';
     if (fx) {
       fx.setAttribute('aria-pressed', String(motion));
       fx.setAttribute('aria-label', fxLabel);
       fx.title = fxLabel;
+      const fxSpan = fx.querySelector('span');
+      if (fxSpan) fxSpan.textContent = motion ? 'FX: ON' : 'FX: OFF';
     }
     $('lang').querySelector('span').textContent = root.lang.toUpperCase();
     $('lang').setAttribute('aria-label', tr('Switch to English', 'Đổi sang tiếng Việt'));
@@ -128,6 +131,7 @@
     for (const [el, vi, en] of translations) el.textContent = tr(vi, en);
     for (const [el, vi, en] of labels) el.setAttribute('aria-label', tr(vi, en));
     for (const [el, vi, en] of alts) el.setAttribute('alt', tr(vi, en));
+    for (const [el, vi, en] of placeholders) el.setAttribute('placeholder', tr(vi, en));
     $('toast').hidden = true;
     syncTools();
     if (pvPlay) pvPlay.textContent = pvTimer ? tr('❚❚ Dừng', '❚❚ Pause') : tr('▶ Chạy', '▶ Play');
@@ -144,10 +148,10 @@
   $('theme').onclick = () => {
     if (root.dataset.theme === 'light') {
       delete root.dataset.theme;
-      save('theme-v31', 'dark');
+      save('theme-v4', 'dark');
     } else {
       root.dataset.theme = 'light';
-      save('theme-v31', 'light');
+      save('theme-v4', 'light');
     }
     syncTools();
   };

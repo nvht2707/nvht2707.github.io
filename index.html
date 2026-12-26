@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nguyễn Văn Hữu Tài · Sinh viên Năng lượng tái tạo, Solar PV · TAI.WORLD</title>
-  <meta name="description" content="Portfolio của Nguyễn Văn Hữu Tài, sinh viên Năng lượng tái tạo HCMUTE: công cụ thiết kế điện mặt trời mái nhà 3D Tài Solar Engineering Pro và các bot Telegram tự động hóa. Đang tìm cơ hội thực tập ngành NLTT.">
+  <meta name="description" content="Portfolio kỹ thuật của Nguyễn Văn Hữu Tài, sinh viên Năng lượng tái tạo HCMUTE: công cụ thiết kế điện mặt trời mái nhà 3D Tài Solar Engineering Pro và các bot Telegram tự động hóa. Đang tìm cơ hội thực tập ngành NLTT.">
   <meta name="author" content="Nguyễn Văn Hữu Tài">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#05080f">
   <meta name="tai-api-base" content="">
   <link rel="canonical" href="https://nvht2707.github.io/">
   <meta property="og:type" content="profile">
@@ -31,7 +31,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="preload" as="image" href="tai-sunset.webp" media="(min-width: 701px)" fetchpriority="high">
   <link rel="preload" as="image" href="tai-hillside.webp" media="(max-width: 700px)" fetchpriority="high">
   <script type="application/ld+json">
@@ -51,12 +51,12 @@
   </script>
   <script>
     try {
-      if (localStorage.getItem('tai-theme-v31') === 'light') document.documentElement.dataset.theme = 'light';
+      if (localStorage.getItem('tai-theme-v4') === 'light') document.documentElement.dataset.theme = 'light';
       if (localStorage.getItem('tai-fx') === 'off') document.documentElement.dataset.fx = 'off';
     } catch {}
   </script>
-  <link rel="stylesheet" href="tai-site.css?v=3.3">
-  <script defer src="tai-site.js?v=3.3"></script>
+  <link rel="stylesheet" href="tai-site.css?v=4.0">
+  <script defer src="tai-site.js?v=4.0"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -68,49 +68,47 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
   <symbol id="i-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-  <symbol id="i-fx" viewBox="0 0 24 24"><path d="M9 4v4H7v2H3v3h4v2h2v4h3v-4h2v-2h4v-3h-4V8h-2V4zm9-3v2h-2v2h2v2h2V5h2V3h-2V1zm0 15v2h-2v2h2v2h2v-2h2v-2h-2v-2z"/></symbol>
+  <symbol id="i-fx" viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-3.2-6.8-2.1 2.1M8.3 15.7l-2.1 2.1m0-11.6 2.1 2.1m7.4 7.4 2.1 2.1"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-  <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.2" y="4.5" width="19.6" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 3H20V5H22V17H20V19H10V21H8V23H5V19H3V17H1V5H4ZM4 6V16H8V18H9V16H19V6ZM6 10H8V12H6ZM10 10H13V12H10ZM15 10H17V12H15Z" fill-rule="evenodd"/></symbol>
-  <symbol id="i-play" viewBox="0 0 16 16"><path d="M2 1h3v2h3v2h3v2h3v2h-3v2H8v2H5v2H2z"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 13 12"><path fill="#fc4c6d" d="M1 1h4v1h1v1h1V2h1V1h4v1h1v5h-2v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1z"/><path fill="#ffb1ae" d="M2 2h2v1H3v2H1V3h1z"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 32 36"><path fill="#ef9613" d="M14 4h13v4h-3v4h-3v3h9v4h-3v3h-4v3h-4v3h-4v3h-4v3H7v-5h3v-7H2v-5h3v-4h3V9h3V6h3z"/><path fill="#ffe05f" d="M14 2h13v3h-3v4h-3v3h-3v2h12v3h-4v3h-4v3h-4v3h-4v3h-3v3H7v-3h2v-4h2v-4h2v-2H2v-3h3v-4h3V8h3V5h3z"/><path fill="#fff9ae" d="M14 2h9v2h-7v3h-3v3h-3v4H7v3H4v-1h1v-4h3V8h3V5h3z"/></symbol>
-  <symbol id="i-folder" viewBox="0 0 24 22"><path fill="#72af38" d="M1 3h1V1h8v2h3v2h9v14H2v-1H1z"/><path fill="#efffcb" d="M4 6h16v8H4z"/><path fill="currentColor" d="M1 9h8V7h14v11h-2v2H2v-2H1z"/><path fill="#64992f" d="M2 18h19v2H2z"/></symbol>
-  <symbol id="i-person" viewBox="0 0 24 24"><path d="M8 2h8v2h2v8h-2v2H8v-2H6V4h2zM4 16h16v2h2v4H2v-4h2z"/><path fill="#15202f" d="M8 7h2v3H8zm6 0h2v3h-2z"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M3 2h2v20H3zm3 1h8v2h8v11h-8v-2H6z"/><path fill="#699e33" d="M14 5h2v11h-2z"/></symbol>
+  <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.2" y="4.5" width="19.6" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.4-5.2A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M3 2 14 8 3 14Z"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.12c-3.16.69-3.82-1.35-3.82-1.35-.51-1.3-1.26-1.65-1.26-1.65-1.04-.7.08-.69.08-.69 1.15.08 1.75 1.17 1.75 1.17 1.01 1.74 2.65 1.23 3.3.94.1-.74.4-1.23.72-1.52-2.52-.29-5.18-1.27-5.18-5.61 0-1.24.44-2.26 1.17-3.05-.12-.29-.51-1.44.11-3.01 0 0 .95-.31 3.12 1.16a10.86 10.86 0 0 1 5.69 0C17.05 5.16 18 5.47 18 5.47c.62 1.57.23 2.72.11 3.01.73.79 1.17 1.81 1.17 3.05 0 4.36-2.66 5.32-5.2 5.61.41.36.78 1.05.78 2.11v3.11c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M23.3 12A11.3 11.3 0 1 0 10 23.1v-7.9H7.3V12H10V9.6c0-2.8 1.7-4.4 4.3-4.4 1.2 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-1.8.8-1.8 1.7v2h3.1l-.5 3.2h-2.6v7.95A11.3 11.3 0 0 0 23.3 12z"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.7" cy="6.5" r=".7"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3.1"/><circle cx="5" cy="12" r="3.1"/><circle cx="18" cy="19" r="3.1"/><path d="m8 10.5 7-4m-7 7 7 4"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="1.5"/><path d="M15 5V3H3v12h2"/></symbol>
   <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 16-5l2 2m0-5v5h-5m5 5a9 9 0 0 1-16 5l-2-2m0 5v-5h5"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 11v6m-3-3 3 3 3-3"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
 </svg>
 
 <a class="skip" href="#main" data-en="Skip to content">Đến nội dung</a>
 
+<!-- SCADA Console Top Bar -->
 <header>
   <div class="wrap bar">
     <a class="brand" aria-label="TAI.WORLD" href="#home">
       <svg class="icon solid cube" aria-hidden="true"><use href="#i-cube"/></svg>
-      <svg class="wordmark" viewBox="0 0 49 7" aria-hidden="true"><path fill="currentColor" d="M0 0h5v1h-5ZM0 1h5v1h-5ZM2 2h1v1h-1ZM2 3h1v1h-1ZM2 4h1v1h-1ZM2 5h1v1h-1ZM2 6h1v1h-1ZM7 0h3v1h-3ZM6 1h2v1h-2ZM9 1h2v1h-2ZM6 2h2v1h-2ZM9 2h2v1h-2ZM6 3h5v1h-5ZM6 4h2v1h-2ZM9 4h2v1h-2ZM6 5h2v1h-2ZM9 5h2v1h-2ZM6 6h2v1h-2ZM9 6h2v1h-2ZM12 0h3v1h-3ZM12 1h3v1h-3ZM13 2h1v1h-1ZM13 3h1v1h-1ZM13 4h1v1h-1ZM12 5h3v1h-3ZM12 6h3v1h-3Z"/><path fill="var(--accent)" d="M16 5h2v1h-2ZM16 6h2v1h-2ZM19 0h2v1h-2ZM24 0h2v1h-2ZM19 1h2v1h-2ZM24 1h2v1h-2ZM19 2h2v1h-2ZM24 2h2v1h-2ZM19 3h2v1h-2ZM22 3h1v1h-1ZM24 3h2v1h-2ZM19 4h2v1h-2ZM22 4h1v1h-1ZM24 4h2v1h-2ZM19 5h7v1h-7ZM20 6h2v1h-2ZM23 6h2v1h-2ZM28 0h3v1h-3ZM27 1h2v1h-2ZM30 1h2v1h-2ZM27 2h2v1h-2ZM30 2h2v1h-2ZM27 3h2v1h-2ZM30 3h2v1h-2ZM27 4h2v1h-2ZM30 4h2v1h-2ZM27 5h2v1h-2ZM30 5h2v1h-2ZM28 6h3v1h-3ZM33 0h4v1h-4ZM33 1h2v1h-2ZM36 1h2v1h-2ZM33 2h2v1h-2ZM36 2h2v1h-2ZM33 3h4v1h-4ZM33 4h4v1h-4ZM33 5h2v1h-2ZM36 5h2v1h-2ZM33 6h2v1h-2ZM36 6h2v1h-2ZM39 0h2v1h-2ZM39 1h2v1h-2ZM39 2h2v1h-2ZM39 3h2v1h-2ZM39 4h2v1h-2ZM39 5h4v1h-4ZM39 6h4v1h-4ZM44 0h4v1h-4ZM44 1h2v1h-2ZM47 1h2v1h-2ZM44 2h2v1h-2ZM47 2h2v1h-2ZM44 3h2v1h-2ZM47 3h2v1h-2ZM44 4h2v1h-2ZM47 4h2v1h-2ZM44 5h2v1h-2ZM47 5h2v1h-2ZM44 6h4v1h-4Z"/></svg>
+      <span class="brand-word mono">TAI<span>.WORLD</span></span>
+      <span class="rev-tag mono">REV 4.0</span>
     </a>
     <nav id="nav" aria-label="Điều hướng" data-label="Navigation">
-      <a href="#home" data-en="Home" aria-current="location">Trang chủ</a>
-      <a href="#projects" data-en="Projects">Dự án</a>
-      <a href="#about" data-en="About">Về mình</a>
-      <a href="#quests" data-en="Journey">Hành trình</a>
-      <a href="#contact" data-en="Contact">Liên hệ</a>
+      <a href="#home" aria-current="location"><i class="mono">01</i><span data-en="Overview">Tổng quan</span></a>
+      <a href="#projects"><i class="mono">02</i><span data-en="Systems">Dự án</span></a>
+      <a href="#about"><i class="mono">03</i><span data-en="Profile">Về mình</span></a>
+      <a href="#quests"><i class="mono">04</i><span data-en="Roadmap">Hành trình</span></a>
+      <a href="#contact"><i class="mono">05</i><span data-en="Contact">Liên hệ</span></a>
     </nav>
     <div class="tools">
-      <a class="nav-cv" href="cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="CV">CV</span></a>
-      <button class="js-only" id="lang" aria-label="Switch to English"><svg class="icon world" aria-hidden="true"><use href="#i-world"/></svg><span>VI</span></button>
+      <a class="nav-cv mono" href="cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="CV.PDF">CV.PDF</span></a>
+      <button class="js-only mono" id="lang" aria-label="Switch to English"><svg class="icon world" aria-hidden="true"><use href="#i-world"/></svg><span>VI</span></button>
       <button class="square js-only" id="theme" aria-label="Bật giao diện sáng"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <button class="square js-only" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
@@ -119,73 +117,92 @@
 </header>
 
 <main id="main">
-  <!-- HERO: Full-Bleed Sunset Pixel-Art + Dark Premium Glass Depth -->
+  <!-- HERO: Pro CAD / SCADA Solar Control Viewport -->
   <section id="home" aria-labelledby="name">
     <div class="scene">
       <picture>
         <source media="(max-width: 700px)" srcset="tai-hillside.webp">
         <img src="tai-sunset.webp" width="1921" height="819" fetchpriority="high" alt="">
       </picture>
+      <div class="cad-overlay" aria-hidden="true"></div>
       <div id="lights" aria-hidden="true"></div>
-      <a href="#about" class="nameplate" aria-label="Hồ sơ nvht2707" data-label="Profile of nvht2707"><svg class="icon solid heart" aria-hidden="true"><use href="#i-heart"/></svg>nvht2707</a>
+      <a href="#about" class="nameplate mono" aria-label="Hồ sơ nvht2707" data-label="Profile of nvht2707"><i aria-hidden="true"></i>ID: NVHT2707</a>
     </div>
-    <div class="wrap hero">
-      <div class="intro">
-        <div class="hello status"><i aria-hidden="true"></i><span data-en="Open to Renewable Energy Internships · HCMC">Sẵn sàng thực tập NLTT · TP.HCM</span></div>
-        <h1 id="name">Nguyễn Văn<br><span>Hữu Tài</span><svg class="icon solid bolt" aria-hidden="true"><use href="#i-bolt"/></svg></h1>
-        <p class="role" data-en="Renewable Energy Student · Solar PV · Engineering Tools">Sinh viên Năng lượng tái tạo · Solar PV · Công cụ kỹ thuật</p>
-        <p class="lead" data-en="I turn solar PV theory into software that actually runs: 3D rooftop layouts, NOAA shading, MPPT string checks, DC/AC cable drop and 5-tier EVN payback — answering design questions with numbers instead of guesses.">Mình biến kiến thức điện mặt trời thành phần mềm chạy thật: bố trí mái 3D, mô phỏng bóng che NOAA, phân bổ MPPT, tính cáp DC/AC và hoàn vốn 5 bậc EVN — để mọi câu hỏi thiết kế được trả lời bằng số liệu thay vì phỏng đoán.</p>
-        <div class="buttons">
-          <a class="btn primary" href="#projects"><svg class="icon solid play" aria-hidden="true"><use href="#i-play"/></svg><span data-en="See projects">Xem dự án</span></a>
-          <a class="btn secondary" href="cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="View / Print CV">Xem / In CV</span></a>
-          <a class="btn ghost" href="#contact"><svg class="icon solid chat" aria-hidden="true"><use href="#i-chat"/></svg><span data-en="Contact">Liên hệ</span></a>
-        </div>
-        <div class="social">
-          <a href="https://github.com/nvht2707" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon solid" aria-hidden="true"><use href="#i-github"/></svg></a>
-          <a href="mailto:25154104@student.hcmute.edu.vn" aria-label="Gửi Email" data-label="Send Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
-          <a href="https://www.facebook.com/qwertyuiopasdfghjklzxcvbnm12345678900987654321bdjw" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon solid" aria-hidden="true"><use href="#i-facebook"/></svg></a>
-          <a href="https://www.instagram.com/nvht27.07/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-          <span class="sep" aria-hidden="true"></span>
-          <button type="button" class="js-only share" aria-label="Chia sẻ hồ sơ" data-label="Share profile"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
-        </div>
-        <ul class="proof" aria-label="Tóm tắt" data-label="Summary">
-          <li><strong>03</strong><span data-en="live products">sản phẩm chạy thật</span></li>
-          <li><strong>07</strong><span data-en="PV modules">phân hệ kỹ thuật PV</span></li>
-          <li><strong>29</strong><span data-en="datasheets">thiết bị datasheet</span></li>
-        </ul>
+
+    <div class="wrap hero-shell">
+      <div class="hero-top-bar mono">
+        <span class="coord-chip">LOC // 10.8231°N · 106.6297°E · HCMC</span>
+        <span class="coord-chip hide-sm">GRID // HCMUTE · RENEWABLE ENERGY</span>
+        <button type="button" id="fx-toggle" class="js-only mono" aria-pressed="true" aria-label="Tắt hiệu ứng"><svg class="icon" aria-hidden="true"><use href="#i-fx"/></svg><span>FX: ON</span></button>
       </div>
+
+      <div class="hero">
+        <div class="intro">
+          <div class="status-bar mono"><i aria-hidden="true"></i><span data-en="STATUS: OPEN TO SOLAR PV INTERNSHIPS">TRẠNG THÁI: SẴN SÀNG THỰC TẬP SOLAR PV</span></div>
+          <h1 id="name">Nguyễn Văn<br><span>Hữu Tài</span></h1>
+          <p class="role mono" data-en="RENEWABLE ENERGY STUDENT · SOLAR PV · ENGINEERING SOFTWARE">SINH VIÊN NĂNG LƯỢNG TÁI TẠO · SOLAR PV · PHẦN MỀM KỸ THUẬT</p>
+          <p class="lead" data-en="I turn solar PV theory into working engineering software — 3D rooftop layouts, 30-min NOAA shading, MPPT string sizing, DC/AC cable drop and 5-tier EVN payback — answering design questions with numbers instead of guesses.">Mình biến kiến thức điện mặt trời thành phần mềm kỹ thuật chạy thật — bố trí mái 3D, mô phỏng bóng che NOAA 30 phút, phân bổ MPPT, tính cáp DC/AC và hoàn vốn 5 bậc EVN — để mọi bài toán thiết kế đều có số liệu kiểm chứng.</p>
+          <div class="buttons">
+            <a class="btn primary" href="#projects"><svg class="icon solid play" aria-hidden="true"><use href="#i-play"/></svg><span data-en="Inspect systems">Xem dự án</span></a>
+            <a class="btn secondary" href="cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="Open A4 CV">Xem / In CV</span></a>
+            <a class="btn ghost" href="#contact"><span data-en="Direct contact">Liên hệ</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="social">
+            <a href="https://github.com/nvht2707" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon solid" aria-hidden="true"><use href="#i-github"/></svg></a>
+            <a href="mailto:25154104@student.hcmute.edu.vn" aria-label="Gửi Email" data-label="Send Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+            <a href="https://zalo.me/0788629507" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo" data-label="Message on Zalo"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a>
+            <a href="https://www.facebook.com/qwertyuiopasdfghjklzxcvbnm12345678900987654321bdjw" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon solid" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+            <a href="https://www.instagram.com/nvht27.07/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+            <span class="sep" aria-hidden="true"></span>
+            <button type="button" class="js-only share" aria-label="Chia sẻ hồ sơ" data-label="Share profile"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Docked 4-Cell SCADA Telemetry Strip -->
+      <ul class="telemetry-bar cad-panel" aria-label="Thông số tổng quan" data-label="System telemetry summary">
+        <li><span class="mono">SYS // LIVE</span><strong>03</strong><small data-en="Deployed products">Sản phẩm đang chạy</small></li>
+        <li><span class="mono">MOD // SOLAR</span><strong>07</strong><small data-en="PV engineering engines">Phân hệ kỹ thuật PV</small></li>
+        <li><span class="mono">LIB // SPECS</span><strong>29</strong><small data-en="Manufacturer datasheets">Thiết bị datasheet hãng</small></li>
+        <li><span class="mono">ROI // TARIFF</span><strong>EVN 5-T</strong><small data-en="20-year cash flow model">Dòng tiền 20 năm · QĐ 2892</small></li>
+      </ul>
     </div>
-    <button type="button" id="fx-toggle" class="js-only" aria-pressed="true" aria-label="Tắt hiệu ứng"><svg class="icon solid fx" aria-hidden="true"><use href="#i-fx"/></svg>FX</button>
   </section>
 
-  <!-- PROJECTS: Bento Glass Flagship + Balanced 2-Column Row -->
+  <!-- SEC-01 / SYSTEMS & PROJECTS -->
   <section id="projects" class="wrap block">
     <div class="section-head">
-      <h2><svg class="icon solid folder" aria-hidden="true"><use href="#i-folder"/></svg><span data-en="Featured projects">Dự án nổi bật</span></h2>
+      <div class="sec-meta">
+        <span class="sec-id mono">SEC-01</span>
+        <h2 data-en="Deployed engineering systems">Dự án &amp; hệ thống kỹ thuật</h2>
+      </div>
       <div class="rule"></div>
-      <a href="https://github.com/nvht2707" target="_blank" rel="noopener noreferrer" class="github-link"><svg class="icon solid" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+      <a href="https://github.com/nvht2707" target="_blank" rel="noopener noreferrer" class="github-link mono"><svg class="icon solid" aria-hidden="true"><use href="#i-github"/></svg><span>GITHUB/NVHT2707</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
     </div>
 
     <div class="projects">
-      <article class="card glass solar featured">
+      <article class="card cad-panel solar featured">
         <div class="featured-visual">
+          <div class="panel-bar mono">
+            <span><i class="led"></i>SYS-01 :: TAI_SOLAR_PRO.WEB</span>
+            <span>V1.2 · LIVE</span>
+          </div>
           <div class="art">
             <img src="tai-solar.webp" width="846" height="373" loading="lazy" decoding="async" alt="Minh họa ứng dụng bố trí tấm pin mặt trời trên mái nhà 3D" data-alt-en="Preview of 3D rooftop solar PV layout and shading web app">
-            <span class="art-badge mono">FLAGSHIP · V1.2</span>
           </div>
           <ul class="spec-strip" aria-label="Thông số kỹ thuật" data-label="Technical specs">
-            <li><strong data-en="32 pts">32 đỉnh</strong><span data-en="3D/2D roof">Mái đa giác</span></li>
-            <li><strong data-en="30-min">30 phút</strong><span data-en="NOAA shade">Bóng che NOAA</span></li>
+            <li><strong data-en="32 PTS">32 ĐỈNH</strong><span data-en="3D/2D roof">Mái đa giác</span></li>
+            <li><strong data-en="30-MIN">30 PHÚT</strong><span data-en="NOAA shade">Bóng che NOAA</span></li>
             <li><strong>29</strong><span data-en="Models">Thiết bị hãng</span></li>
-            <li><strong data-en="20-yr">20 năm</strong><span data-en="EVN 5-tier">Hoàn vốn EVN</span></li>
+            <li><strong data-en="20-YR">20 NĂM</strong><span data-en="EVN 5-tier">Hoàn vốn EVN</span></li>
           </ul>
         </div>
         <div class="info">
-          <div class="type"><span class="dot"></span><span data-en="Solar PV · Flagship Web App">Solar PV · Ứng dụng chủ lực</span></div>
+          <div class="type mono"><span class="dot"></span><span data-en="FLAGSHIP · ROOFTOP SOLAR PV SUITE">CHỦ LỰC · BỘ CÔNG CỤ THIẾT KẾ SOLAR PV</span></div>
           <h3>Tài Solar Engineering Pro</h3>
           <dl class="case">
             <div><dt data-en="Problem">Vấn đề</dt><dd data-en="Sizing rooftop panels, MPPT strings, cables and payback manually is slow and error-prone.">Tính số tấm pin, chuỗi MPPT, dây dẫn và hoàn vốn cho một mái nhà bằng tay chậm và dễ sai sót.</dd></div>
-            <div><dt data-en="Solution">Giải pháp</dt><dd data-en="All-in-one browser tool: 3D/2D polygon roof layout, 30-min NOAA shading, MPPT string check, DC/AC cable drop, Battery Lab, SVG/DXF &amp; PDF quotes, Open-Meteo ERA5 irradiance and 5-tier EVN payback.">Web app tích hợp: bố trí pin mái đa giác 3D/2D, mô phỏng bóng che 30 phút (NOAA), kiểm tra MPPT, tính cáp DC/AC, Battery Lab, xuất SVG/DXF &amp; báo giá PDF, bức xạ Open-Meteo ERA5 và hoàn vốn 5 bậc EVN.</dd></div>
+            <div><dt data-en="Solution">Giải pháp</dt><dd data-en="Zero-backend browser app: 3D/2D polygon roof layout, 30-min NOAA shading, MPPT string check, DC/AC cable drop, Battery Lab, SVG/DXF &amp; PDF quotes, Open-Meteo ERA5 irradiance and 5-tier EVN payback.">Web app không cần backend: bố trí pin mái đa giác 3D/2D, mô phỏng bóng che 30 phút (NOAA), kiểm tra MPPT, tính cáp DC/AC, Battery Lab, xuất SVG/DXF &amp; báo giá PDF, bức xạ Open-Meteo ERA5 và hoàn vốn 5 bậc EVN.</dd></div>
             <div><dt data-en="Specs">Quy mô</dt><dd data-en="7 engineering modules · 29 real datasheets (LONGi, Trina, Huawei, SolaX) · works offline on mobile &amp; desktop with zero login.">7 phân hệ kỹ thuật · 29 thiết bị thực tế (LONGi, Trina, Huawei, SolaX) · chạy offline trên điện thoại và máy tính không cần đăng nhập.</dd></div>
           </dl>
           <ul class="stack" aria-label="Tech stack"><li>Vanilla JS</li><li>3D &amp; NOAA</li><li>SVG/DXF &amp; PDF</li><li>Open-Meteo ERA5</li><li>EVN 5-tier</li></ul>
@@ -198,10 +215,13 @@
         </div>
       </article>
 
-      <article class="card glass radar">
+      <article class="card cad-panel radar">
+        <div class="panel-bar mono">
+          <span><i class="led"></i>SYS-02 :: TELEGRAM_DIGEST</span>
+          <span>@taidzbot</span>
+        </div>
         <div class="art"><img src="tai-radar.webp" width="846" height="373" loading="lazy" decoding="async" alt="Minh họa bot Telegram Tài Radar gửi bản tin tóm tắt" data-alt-en="Illustration of Tài Radar Telegram bot sending curated news digests"></div>
         <div class="info">
-          <div class="type"><span class="dot"></span><span data-en="Telegram Bot">Bot Telegram</span><span class="handle">@taidzbot</span></div>
           <h3>Tài Radar</h3>
           <dl class="case">
             <div><dt data-en="Problem">Vấn đề</dt><dd data-en="News on AI and renewable energy is scattered across many sources and hard to follow between classes.">Tin AI và năng lượng tái tạo rải rác nhiều nguồn, khó theo dõi giữa giờ học.</dd></div>
@@ -216,10 +236,13 @@
         </div>
       </article>
 
-      <article class="card glass finance">
+      <article class="card cad-panel finance">
+        <div class="panel-bar mono">
+          <span><i class="led"></i>SYS-03 :: FINANCE_VISION</span>
+          <span>@Taifinancebot</span>
+        </div>
         <div class="art"><img src="tai-finance.webp" width="846" height="373" loading="lazy" decoding="async" alt="Minh họa bot Telegram Tài Finance quản lý thu chi" data-alt-en="Illustration of Tài Finance Telegram bot tracking income and expenses"></div>
         <div class="info">
-          <div class="type"><span class="dot"></span><span data-en="Telegram Bot">Bot Telegram</span><span class="handle">@Taifinancebot</span></div>
           <h3>Tài Finance</h3>
           <dl class="case">
             <div><dt data-en="Problem">Vấn đề</dt><dd data-en="Logging daily expenses by hand is easy to forget, especially split bills, debts and bank transfers.">Ghi chi tiêu thủ công dễ bỏ sót, nhất là các khoản nợ và giao dịch chuyển khoản.</dd></div>
@@ -236,207 +259,228 @@
     </div>
   </section>
 
-  <!-- ABOUT: Pure Technical Bento Grid (Bio + Live Solar Mini-Sim + Pillars + Skills) -->
+  <!-- SEC-02 / PROFILE & LIVE SCADA PV OSCILLOSCOPE -->
   <section id="about" class="wrap block">
     <div class="section-head">
-      <h2><svg class="icon solid person" aria-hidden="true"><use href="#i-person"/></svg><span data-en="About me">Về mình</span></h2>
+      <div class="sec-meta">
+        <span class="sec-id mono">SEC-02</span>
+        <h2 data-en="Engineer profile &amp; live PV telemetry">Về mình &amp; mô phỏng PV trực tiếp</h2>
+      </div>
       <div class="rule"></div>
     </div>
 
     <div class="about-bento">
       <div class="about-top">
-        <div class="bio-card glass">
-          <div class="bio-head">
-            <span class="bio-tag mono"><i aria-hidden="true"></i>@nvht2707 · HCMUTE · TP.HCM</span>
-            <h3>Nguyễn Văn Hữu Tài</h3>
-            <p class="bio-sub" data-en="Renewable Energy Student · Solar PV &amp; Engineering Web Builder">Sinh viên Năng lượng tái tạo · Thiết kế Solar PV &amp; Công cụ Web</p>
-            <p class="bio-lead" data-en="I have a simple habit: whenever I learn a solar PV formula, I code a browser tool to test it on real rooftops. Tài Solar helps turn theory into verified layouts, 30-min shading maps and 20-year payback numbers.">Mình có thói quen học tới đâu, code công cụ kiểm chứng tới đó. Thay vì chỉ giữ công thức trên giấy, mình xây Tài Solar để biến lý thuyết điện mặt trời thành bản vẽ mái 3D, mô phỏng bóng che và bài toán hoàn vốn chạy thật.</p>
+        <div class="bio-card cad-panel">
+          <div class="panel-bar mono">
+            <span><i class="led live"></i>DOSSIER :: NVHT2707 · HCMUTE</span>
+            <span data-en="TP.HCM · VN">TP.HCM · VN</span>
           </div>
-          <dl class="facts-grid">
-            <div><dt data-en="University">Trường</dt><dd>HCMUTE</dd><small data-en="Renewable Energy">Năng lượng tái tạo</small></div>
-            <div><dt data-en="Timeline">Lộ trình</dt><dd>2025 – 2029</dd><small data-en="Open to internships">Sẵn sàng thực tập</small></div>
-            <div><dt data-en="Focus">Thế mạnh</dt><dd>Solar PV + Web</dd><small data-en="Design automation">Tự động hóa thiết kế</small></div>
-          </dl>
-          <div class="bio-links">
-            <a class="btn secondary" href="cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="View printable CV">Xem CV chuẩn in A4</span></a>
-            <a class="btn ghost" href="#contact"><span data-en="Send a message">Gửi lời nhắn nhanh</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="bio-inner">
+            <div class="bio-head">
+              <h3>Nguyễn Văn Hữu Tài</h3>
+              <p class="bio-sub mono" data-en="RENEWABLE ENERGY STUDENT · SOLAR PV &amp; WEB TOOLS">SINH VIÊN NĂNG LƯỢNG TÁI TẠO · SOLAR PV &amp; CÔNG CỤ WEB</p>
+              <p class="bio-lead" data-en="I have a simple habit: whenever I learn a solar PV formula, I code a browser tool to test it on real rooftops. Tài Solar helps turn theory into verified layouts, 30-min shading maps and 20-year payback numbers.">Mình có thói quen học tới đâu, code công cụ kiểm chứng tới đó. Thay vì chỉ giữ công thức trên giấy, mình xây Tài Solar để biến lý thuyết điện mặt trời thành bản vẽ mái 3D, mô phỏng bóng che và bài toán hoàn vốn chạy thật.</p>
+            </div>
+            <dl class="facts-grid">
+              <div><dt data-en="University">Trường</dt><dd>HCMUTE</dd><small data-en="Renewable Energy">Năng lượng tái tạo</small></div>
+              <div><dt data-en="Timeline">Lộ trình</dt><dd>2025 – 2029</dd><small data-en="Open to internships">Sẵn sàng thực tập</small></div>
+              <div><dt data-en="Focus">Thế mạnh</dt><dd>Solar PV + Web</dd><small data-en="Design automation">Tự động hóa thiết kế</small></div>
+            </dl>
+            <div class="bio-links">
+              <a class="btn secondary" href="cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="View printable CV">Xem CV chuẩn in A4</span></a>
+              <a class="btn ghost" href="#contact"><span data-en="Send a message">Gửi lời nhắn nhanh</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
           </div>
         </div>
 
-        <aside id="pv-widget" class="pv-widget glass" aria-label="Widget mô phỏng sản lượng điện mặt trời" data-label="Live Solar PV mini simulator">
-          <div class="pv-head">
-            <span class="pv-badge mono"><i aria-hidden="true"></i><span data-en="LIVE PV SIM · HCMC">MÔ PHỎNG PV · TP.HCM</span></span>
+        <aside id="pv-widget" class="pv-widget cad-panel" aria-label="Widget mô phỏng sản lượng điện mặt trời" data-label="Live Solar PV mini simulator">
+          <div class="panel-bar mono">
+            <span><i class="led live"></i><span data-en="OSC-PV :: HCMC (10.82°N)">OSC-PV :: TP.HCM (10.82°N)</span></span>
             <button type="button" id="pv-play" class="pv-play mono js-only" aria-pressed="false" aria-label="Chạy mô phỏng 24 giờ" data-label="Play 24h simulation">▶ Chạy</button>
           </div>
-
-          <div class="pv-live-row">
-            <div>
-              <span class="pv-label" data-en="Instantaneous AC output">Công suất phát tức thời</span>
-              <div class="pv-power"><output id="pv-now">3,97</output><span class="mono">kW</span></div>
+          <div class="pv-body">
+            <div class="pv-live-row">
+              <div>
+                <span class="pv-label mono" data-en="AC OUTPUT (PR 80%)">CÔNG SUẤT PHÁT (PR 80%)</span>
+                <div class="pv-power"><output id="pv-now">3,97</output><span class="mono">kW</span></div>
+              </div>
+              <div class="pv-clock-box">
+                <span class="pv-label mono" data-en="SOLAR CLOCK">GIỜ NẮNG</span>
+                <strong id="pv-clock" class="mono">12:00</strong>
+              </div>
             </div>
-            <div class="pv-clock-box">
-              <span class="pv-label" data-en="Local solar time">Giờ nắng</span>
-              <strong id="pv-clock" class="mono">12:00</strong>
+
+            <div class="pv-chart" aria-hidden="true">
+              <svg viewBox="0 0 320 112" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="pvFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#34f59a" stop-opacity=".35"/>
+                    <stop offset="65%" stop-color="#38bdf8" stop-opacity=".1"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="pvStroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="50%" stop-color="#34f59a"/>
+                    <stop offset="100%" stop-color="#fbbf24"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="24" x2="320" y2="24" class="pv-grid"/>
+                <line x1="0" y1="58" x2="320" y2="58" class="pv-grid"/>
+                <line x1="0" y1="92" x2="320" y2="92" class="pv-grid"/>
+                <line x1="80" y1="10" x2="80" y2="96" class="pv-grid-v"/>
+                <line x1="160" y1="10" x2="160" y2="96" class="pv-grid-v"/>
+                <line x1="240" y1="10" x2="240" y2="96" class="pv-grid-v"/>
+                <path id="pv-area" fill="url(#pvFill)" d=""/>
+                <path id="pv-line" fill="none" stroke="url(#pvStroke)" stroke-width="2.4" stroke-linecap="round" d=""/>
+                <line id="pv-guide" x1="160" y1="10" x2="160" y2="96" class="pv-guide"/>
+                <circle id="pv-glow" cx="160" cy="22" r="9.5" class="pv-dot-glow"/>
+                <circle id="pv-dot" cx="160" cy="22" r="4" class="pv-dot"/>
+              </svg>
+              <div class="pv-axis mono"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
             </div>
+
+            <div class="pv-slider-wrap">
+              <label for="pv-hour" class="sr-only" data-en="Adjust solar hour from 6:00 to 18:00">Chỉnh giờ nắng từ 6:00 đến 18:00</label>
+              <input id="pv-hour" type="range" min="6" max="18" step="0.25" value="12" aria-label="Giờ nắng mô phỏng" data-label="Simulated solar hour">
+            </div>
+
+            <div class="pv-presets js-only" role="group" aria-label="Chọn công suất hệ pin mẫu" data-label="Select sample PV capacity">
+              <button type="button" data-kwp="4.96" aria-pressed="true">4.96 kWp</button>
+              <button type="button" data-kwp="8" aria-pressed="false">8.0 kWp</button>
+              <button type="button" data-kwp="12" aria-pressed="false">12 kWp</button>
+            </div>
+
+            <dl class="pv-stats">
+              <div><dt data-en="Daily yield">Sản lượng / ngày</dt><dd id="pv-day" class="mono">17,2 kWh</dd></div>
+              <div><dt data-en="Est. savings / mo">Tiết kiệm / tháng</dt><dd id="pv-save" class="mono">~1,12 tr ₫</dd></div>
+              <div><dt data-en="CO₂ / year">CO₂ giảm / năm</dt><dd id="pv-co2" class="mono">4,25 tấn</dd></div>
+            </dl>
+
+            <a id="pv-open" class="pv-foot mono" href="solar/?kwp=4.96&amp;psh=4.3&amp;pr=80" target="_blank" rel="noopener noreferrer">
+              <span data-en="LAUNCH IN TÀI SOLAR PRO">MỞ TRONG TÀI SOLAR PRO</span>
+              <svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg>
+            </a>
           </div>
-
-          <div class="pv-chart" aria-hidden="true">
-            <svg viewBox="0 0 320 112" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="pvFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#b4fa68" stop-opacity=".42"/>
-                  <stop offset="65%" stop-color="#7dd3fc" stop-opacity=".12"/>
-                  <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="pvStroke" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#7dd3fc"/>
-                  <stop offset="50%" stop-color="#b4fa68"/>
-                  <stop offset="100%" stop-color="#fbbf24"/>
-                </linearGradient>
-              </defs>
-              <line x1="0" y1="24" x2="320" y2="24" class="pv-grid"/>
-              <line x1="0" y1="58" x2="320" y2="58" class="pv-grid"/>
-              <line x1="0" y1="92" x2="320" y2="92" class="pv-grid"/>
-              <path id="pv-area" fill="url(#pvFill)" d=""/>
-              <path id="pv-line" fill="none" stroke="url(#pvStroke)" stroke-width="2.6" stroke-linecap="round" d=""/>
-              <line id="pv-guide" x1="160" y1="12" x2="160" y2="96" class="pv-guide"/>
-              <circle id="pv-glow" cx="160" cy="22" r="10" class="pv-dot-glow"/>
-              <circle id="pv-dot" cx="160" cy="22" r="4.5" class="pv-dot"/>
-            </svg>
-            <div class="pv-axis mono"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
-          </div>
-
-          <div class="pv-slider-wrap">
-            <label for="pv-hour" class="sr-only" data-en="Adjust solar hour from 6:00 to 18:00">Chỉnh giờ nắng từ 6:00 đến 18:00</label>
-            <input id="pv-hour" type="range" min="6" max="18" step="0.25" value="12" aria-label="Giờ nắng mô phỏng" data-label="Simulated solar hour">
-          </div>
-
-          <div class="pv-presets js-only" role="group" aria-label="Chọn công suất hệ pin mẫu" data-label="Select sample PV capacity">
-            <button type="button" data-kwp="4.96" aria-pressed="true">4.96 kWp</button>
-            <button type="button" data-kwp="8" aria-pressed="false">8.0 kWp</button>
-            <button type="button" data-kwp="12" aria-pressed="false">12 kWp</button>
-          </div>
-
-          <dl class="pv-stats">
-            <div><dt data-en="Daily yield">Sản lượng / ngày</dt><dd id="pv-day" class="mono">17,2 kWh</dd></div>
-            <div><dt data-en="Est. savings / mo">Tiết kiệm / tháng</dt><dd id="pv-save" class="mono">~1,12 tr ₫</dd></div>
-            <div><dt data-en="CO₂ / year">CO₂ giảm / năm</dt><dd id="pv-co2" class="mono">4,25 tấn</dd></div>
-          </dl>
-
-          <a id="pv-open" class="pv-foot" href="solar/?kwp=4.96&amp;psh=4.3&amp;pr=80" target="_blank" rel="noopener noreferrer">
-            <span data-en="Open this setup in Tài Solar Pro">Mở cấu hình này trong Tài Solar Pro</span>
-            <svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg>
-          </a>
         </aside>
       </div>
 
       <ul class="pillars" aria-label="Nguyên tắc làm việc" data-label="Working principles">
-        <li class="glass">
-          <span class="pillar-num mono">01</span>
+        <li class="cad-panel">
+          <span class="pillar-num mono">PRIN-01 // BUILD</span>
           <strong data-en="Build-to-Learn">Học bằng cách xây</strong>
           <span data-en="Turn every PV calculation into an interactive browser tool anyone can inspect and verify.">Biến từng công thức PV đã học thành ứng dụng chạy thật ngay trên trình duyệt để tự kiểm chứng.</span>
         </li>
-        <li class="glass">
-          <span class="pillar-num mono">02</span>
+        <li class="cad-panel">
+          <span class="pillar-num mono">PRIN-02 // DATA</span>
           <strong data-en="Real Engineering Data">Ưu tiên số liệu thực</strong>
           <span data-en="Uses manufacturer datasheets, Open-Meteo ERA5 irradiance, NOAA sun equations &amp; 5-tier EVN tariffs.">Dùng datasheet chính hãng, bức xạ Open-Meteo ERA5, phương trình Mặt Trời NOAA &amp; biểu giá EVN 5 bậc.</span>
         </li>
-        <li class="glass">
-          <span class="pillar-num mono">03</span>
+        <li class="cad-panel">
+          <span class="pillar-num mono">PRIN-03 // FIELD</span>
           <strong data-en="Field-Ready Mindset">Hướng tới công trình</strong>
           <span data-en="Eager to pair AutoCAD/PVsyst workflows with real rooftop operating data during internships.">Sẵn sàng triển khai AutoCAD/PVsyst và đối chiếu mô phỏng với dữ liệu vận hành tại công trình thực tế.</span>
         </li>
       </ul>
 
-      <div class="skills-card glass">
+      <div class="skills-card cad-panel">
         <div class="skill-col energy">
-          <h4 data-en="Solar PV Engineering">Kỹ thuật Solar PV</h4>
+          <h4 class="mono" data-en="SOLAR PV ENGINEERING">KỸ THUẬT SOLAR PV</h4>
           <ul class="chips"><li>Solar PV</li><li data-en="MPPT &amp; Strings">Chuỗi MPPT</li><li data-en="DC/AC Cable Drop">Cáp DC/AC &amp; Sụt áp</li><li data-en="NOAA Shading">Bóng che NOAA</li><li data-en="EVN 5-tier ROI">EVN 5 bậc</li></ul>
         </div>
         <div class="skill-col build">
-          <h4 data-en="Web &amp; Backend">Công cụ &amp; Backend</h4>
+          <h4 class="mono" data-en="WEB &amp; BACKEND">CÔNG CỤ &amp; BACKEND</h4>
           <ul class="chips"><li>JavaScript</li><li>HTML / CSS</li><li>SVG / DXF</li><li>REST API &amp; Edge</li><li>Telegram Bot API</li></ul>
         </div>
         <div class="skill-col next">
-          <h4 data-en="Learning Next">Đang mở rộng</h4>
+          <h4 class="mono" data-en="LEARNING NEXT">ĐANG MỞ RỘNG</h4>
           <ul class="chips"><li>AutoCAD</li><li>PVsyst / PVGIS</li><li>Python</li><li data-en="IoT &amp; Electronics">IoT &amp; Điện tử</li></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- JOURNEY: Bento Glass Step Cards -->
+  <!-- SEC-03 / ROADMAP -->
   <section id="quests" class="wrap block">
     <div class="section-head">
-      <h2><svg class="icon solid flag" aria-hidden="true"><use href="#i-flag"/></svg><span data-en="My journey">Hành trình của mình</span></h2>
+      <div class="sec-meta">
+        <span class="sec-id mono">SEC-03</span>
+        <h2 data-en="Engineering execution roadmap">Lộ trình phát triển kỹ sư</h2>
+      </div>
       <div class="rule"></div>
     </div>
     <ol class="steps">
-      <li class="glass active-step">
-        <div class="step-head"><span class="stage mono">01 / <span data-en="Now">Đang học</span></span><span class="step-pill mono" data-en="Active">Hiện tại</span></div>
+      <li class="cad-panel active-step">
+        <div class="step-head"><span class="stage mono">PHASE-01 // <span data-en="NOW">ĐANG HỌC</span></span><span class="step-pill mono" data-en="ACTIVE">HIỆN TẠI</span></div>
         <h3 data-en="Engineering foundations">Nền tảng kỹ thuật</h3>
-        <p data-en="From physics to electronics, I’m learning circuit analysis and measurement while turning PV formulas into interactive tools.">Từ Vật lý 2 đến Điện tử cơ bản, mình học phân tích mạch, đo đạc và biến từng công thức PV thành công cụ thực hành.</p>
+        <p data-en="From physics to electronics, learning circuit analysis and measurement while turning PV formulas into working web tools.">Từ Vật lý 2 đến Điện tử cơ bản, mình học phân tích mạch, đo đạc và biến từng công thức PV thành công cụ thực hành.</p>
       </li>
-      <li class="glass">
-        <div class="step-head"><span class="stage mono">02 / <span data-en="Next">Tiếp theo</span></span></div>
-        <h3 data-en="Simulation and practice">Mô phỏng và thực hành</h3>
+      <li class="cad-panel">
+        <div class="step-head"><span class="stage mono">PHASE-02 // <span data-en="NEXT">TIẾP THEO</span></span></div>
+        <h3 data-en="Simulation &amp; CAD practice">Mô phỏng và thực hành</h3>
         <p data-en="Cross-check Tài Solar against PVsyst/PVGIS, draw layouts in AutoCAD and use Python + IoT to analyse real solar data.">Đối chiếu Tài Solar với PVsyst/PVGIS, vẽ mặt bằng AutoCAD và dùng Python, IoT thu thập, phân tích dữ liệu điện mặt trời.</p>
       </li>
-      <li class="glass">
-        <div class="step-head"><span class="stage mono">03 / <span data-en="Goal">Mục tiêu</span></span></div>
+      <li class="cad-panel">
+        <div class="step-head"><span class="stage mono">PHASE-03 // <span data-en="GOAL">MỤC TIÊU</span></span></div>
         <h3 data-en="Renewable energy engineer">Kỹ sư năng lượng tái tạo</h3>
         <p data-en="Design rooftop and commercial solar systems and compare simulated yields with live operating plants.">Thiết kế hệ thống điện mặt trời dân dụng – thương mại và đối chiếu sản lượng mô phỏng với dữ liệu vận hành thực tế.</p>
       </li>
     </ol>
   </section>
 
-  <!-- CONTACT: Sunset Backdrop + Frosted Glass Panel -->
+  <!-- SEC-04 / DIRECT DISPATCH & INQUIRY CONSOLE -->
   <section id="contact" class="block">
     <div class="wrap">
-      <div class="contact glass">
-        <div>
-          <div class="hello"><svg class="icon solid chat" aria-hidden="true"><use href="#i-chat"/></svg><span data-en="Contact">Kết nối</span></div>
-          <h2 data-en="Looking for a hands-on renewable energy intern?">Cần một thực tập sinh NLTT chịu làm?</h2>
-          <p data-en="I’m open to internships, student projects and solar PV feedback. Reach out by email, Zalo or open my printable CV — I’ll respond quickly.">Mình sẵn sàng cho thực tập, dự án sinh viên và góp ý về điện mặt trời. Gửi email, nhắn Zalo hoặc xem CV in PDF ngay bên cạnh, mình sẽ phản hồi sớm.</p>
-          <div class="direct-line mono">
-            <a href="mailto:25154104@student.hcmute.edu.vn">25154104@student.hcmute.edu.vn</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://zalo.me/0788629507" target="_blank" rel="noopener noreferrer">0788 629 507 (Zalo)</a>
-          </div>
+      <div class="contact cad-panel">
+        <div class="panel-bar mono contact-bar">
+          <span><i class="led live"></i>SEC-04 :: DIRECT_DISPATCH_CONSOLE</span>
+          <span data-en="RESPONSE: FAST · UTC+07">PHẢN HỒI SỚM · UTC+07</span>
         </div>
-        <div class="contact-tools">
-          <form id="inquiry-form" class="inquiry-form js-only" novalidate>
-            <div class="form-row">
-              <label>
-                <span data-en="Your name">Tên của bạn</span>
-                <input type="text" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Nguyễn Văn A">
-              </label>
-              <label>
-                <span data-en="Email">Email liên hệ</span>
-                <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="hr@company.vn">
-              </label>
+        <div class="contact-body">
+          <div class="contact-copy">
+            <h2 data-en="Looking for a hands-on renewable energy intern?">Cần một thực tập sinh NLTT chịu làm?</h2>
+            <p data-en="I’m open to internships, student projects and solar PV feedback. Send a message right here, email me, message on Zalo or open my printable A4 CV.">Mình sẵn sàng cho thực tập, dự án sinh viên và góp ý về điện mặt trời. Gửi tin nhắn trực tiếp ngay tại đây, nhắn Zalo hoặc mở trang CV in PDF chuẩn A4.</p>
+            <div class="direct-line mono">
+              <a href="mailto:25154104@student.hcmute.edu.vn">25154104@student.hcmute.edu.vn</a>
+              <span aria-hidden="true">//</span>
+              <a href="https://zalo.me/0788629507" target="_blank" rel="noopener noreferrer">0788 629 507 (Zalo)</a>
             </div>
-            <label>
-              <span data-en="Message">Lời nhắn (thực tập / góp ý dự án)</span>
-              <textarea name="message" rows="3" required minlength="10" maxlength="2000" placeholder="Chào Tài, mình muốn trao đổi về..."></textarea>
-            </label>
-            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
-            <div class="form-foot">
-              <button type="submit" class="btn primary" id="inquiry-submit"><span data-en="Send inquiry">Gửi tin nhắn trực tiếp</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              <span id="form-status" role="status" aria-live="polite"></span>
+            <div class="buttons contact-links">
+              <a href="https://zalo.me/0788629507" target="_blank" rel="noopener noreferrer" id="zalo" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Zalo<svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+              <a href="mailto:25154104@student.hcmute.edu.vn" id="email" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+              <a href="cv/" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="View / Print CV">Xem / In CV</span></a>
+              <a href="https://www.facebook.com/qwertyuiopasdfghjklzxcvbnm12345678900987654321bdjw" target="_blank" rel="noopener noreferrer" class="btn secondary"><svg class="icon solid" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a>
+              <a href="https://www.instagram.com/nvht27.07/" target="_blank" rel="noopener noreferrer" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
             </div>
-          </form>
-          <div class="buttons">
-            <a href="https://zalo.me/0788629507" target="_blank" rel="noopener noreferrer" id="zalo" class="btn secondary"><svg class="icon solid chat" aria-hidden="true"><use href="#i-chat"/></svg>Zalo<svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
-            <a href="mailto:25154104@student.hcmute.edu.vn" id="email" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
-            <a href="cv/" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-en="View / Print CV">Xem / In CV</span></a>
-            <a href="https://www.facebook.com/qwertyuiopasdfghjklzxcvbnm12345678900987654321bdjw" target="_blank" rel="noopener noreferrer" class="btn secondary"><svg class="icon solid" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a>
-            <a href="https://www.instagram.com/nvht27.07/" target="_blank" rel="noopener noreferrer" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+            <div class="utility js-only">
+              <button type="button" id="copy-email" class="mono"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy Email">Sao chép Email</span></button>
+              <button type="button" id="copy" class="mono"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy Zalo">Sao chép Zalo</span></button>
+              <button type="button" class="share mono"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span data-en="Share">Chia sẻ</span></button>
+            </div>
           </div>
-          <div class="utility js-only">
-            <button type="button" id="copy-email"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy Email">Sao chép Email</span></button>
-            <button type="button" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy Zalo">Sao chép Zalo</span></button>
-            <button type="button" class="share"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span data-en="Share profile">Chia sẻ hồ sơ</span></button>
+
+          <div class="contact-tools">
+            <form id="inquiry-form" class="inquiry-form js-only" novalidate>
+              <div class="form-row">
+                <label>
+                  <span class="mono" data-en="SENDER NAME">TÊN NGƯỜI GỬI</span>
+                  <input type="text" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Nguyễn Văn A" data-ph-en="Jane Doe">
+                </label>
+                <label>
+                  <span class="mono" data-en="EMAIL ADDRESS">EMAIL LIÊN HỆ</span>
+                  <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="hr@company.vn" data-ph-en="hr@company.com">
+                </label>
+              </div>
+              <label>
+                <span class="mono" data-en="MESSAGE / INQUIRY">NỘI DUNG (THỰC TẬP / GÓP Ý DỰ ÁN)</span>
+                <textarea name="message" rows="4" required minlength="10" maxlength="2000" placeholder="Chào Tài, mình muốn trao đổi về..." data-ph-en="Hi Tài, I'd like to discuss..."></textarea>
+              </label>
+              <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
+              <div class="form-foot">
+                <button type="submit" class="btn primary" id="inquiry-submit"><span data-en="Dispatch message">Gửi tin nhắn trực tiếp</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <span id="form-status" role="status" aria-live="polite"></span>
+              </div>
+            </form>
           </div>
         </div>
       </div>
@@ -444,119 +488,135 @@
   </section>
 </main>
 
-<footer class="wrap">
-  <span>© <span id="year">2026</span> Nguyễn Văn Hữu Tài · <a href="mailto:25154104@student.hcmute.edu.vn" class="foot-mail">25154104@student.hcmute.edu.vn</a></span>
-  <a href="#home"><span data-en="Back to top">Về đầu trang</span><svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
+<footer class="wrap mono">
+  <span>© <span id="year">2026</span> NGUYỄN VĂN HỮU TÀI // <a href="mailto:25154104@student.hcmute.edu.vn" class="foot-mail">25154104@student.hcmute.edu.vn</a></span>
+  <a href="#home"><span data-en="TOP">ĐẦU TRANG</span><svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
 </footer>
 
 <div id="toast" role="status" hidden></div>
 
 <!-- Dialog 1: Mini Solar Estimator -->
 <dialog class="solar" id="solar" aria-labelledby="solar-title">
-  <form method="dialog"><button class="square" aria-label="Đóng" data-label="Close" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
-  <div class="type"><span class="dot"></span>Tài Solar Engineering Pro</div>
-  <h2 id="solar-title" data-en="Estimate solar output">Tính nhanh sản lượng</h2>
-  <div class="city-bar" role="group" aria-label="Chọn nhanh khu vực Việt Nam" data-label="Quick Vietnam city presets">
-    <button type="button" data-psh="4.3" aria-pressed="true">TP.HCM</button>
-    <button type="button" data-psh="3.5" aria-pressed="false" data-en="Hanoi">Hà Nội</button>
-    <button type="button" data-psh="4.2" aria-pressed="false" data-en="Da Nang">Đà Nẵng</button>
-    <button type="button" data-psh="4.9" aria-pressed="false">Nha Trang</button>
-    <button type="button" data-psh="4.5" aria-pressed="false" data-en="Can Tho">Cần Thơ</button>
-    <button type="button" data-psh="5.3" aria-pressed="false">Phan Rang</button>
+  <div class="dlg-bar mono">
+    <span><i class="led"></i>MODAL :: SOLAR_OUTPUT_ESTIMATOR</span>
+    <form method="dialog"><button class="square" aria-label="Đóng" data-label="Close" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
   </div>
-  <div class="reading">
-    <span data-en="Estimated output for 30 days">Sản lượng ước tính trong 30 ngày</span>
-    <output id="result" for="size sun loss"></output>
-    <span id="daily"></span>
-    <div class="kpi-row">
-      <div><small data-en="Est. savings (70% self-use)">Tiết kiệm ước tính (tự dùng 70%)</small><strong id="savings"></strong></div>
-      <div><small data-en="CO₂ avoided / year">Giảm phát thải CO₂ / năm</small><strong id="co2"></strong></div>
+  <div class="dlg-body">
+    <h2 id="solar-title" data-en="Estimate solar output">Tính nhanh sản lượng</h2>
+    <div class="city-bar" role="group" aria-label="Chọn nhanh khu vực Việt Nam" data-label="Quick Vietnam city presets">
+      <button type="button" data-psh="4.3" aria-pressed="true">TP.HCM</button>
+      <button type="button" data-psh="3.5" aria-pressed="false" data-en="Hanoi">Hà Nội</button>
+      <button type="button" data-psh="4.2" aria-pressed="false" data-en="Da Nang">Đà Nẵng</button>
+      <button type="button" data-psh="4.9" aria-pressed="false">Nha Trang</button>
+      <button type="button" data-psh="4.5" aria-pressed="false" data-en="Can Tho">Cần Thơ</button>
+      <button type="button" data-psh="5.3" aria-pressed="false">Phan Rang</button>
     </div>
+    <div class="reading">
+      <span class="mono" data-en="ESTIMATED 30-DAY OUTPUT">SẢN LƯỢNG ƯỚC TÍNH 30 NGÀY</span>
+      <output id="result" for="size sun loss"></output>
+      <span id="daily"></span>
+      <div class="kpi-row">
+        <div><small data-en="Est. savings (70% self-use)">Tiết kiệm ước tính (tự dùng 70%)</small><strong id="savings"></strong></div>
+        <div><small data-en="CO₂ avoided / year">Giảm phát thải CO₂ / năm</small><strong id="co2"></strong></div>
+      </div>
+    </div>
+    <label for="size"><span data-en="Installed capacity">Công suất lắp đặt</span><output id="kw" for="size"></output></label>
+    <input id="size" type="range" min="0.5" max="15" step="0.5" value="5">
+    <label for="sun"><span data-en="Daily peak sun hours (PSH)">Giờ nắng đỉnh mỗi ngày (PSH)</span><output id="psh" for="sun"></output></label>
+    <input id="sun" type="range" min="1" max="7" step="0.1" value="4.3">
+    <label for="loss"><span data-en="System losses (1 − PR)">Tổn thất hệ thống (1 − PR)</span><output id="pct" for="loss"></output></label>
+    <input id="loss" type="range" min="0" max="40" step="1" value="20">
+    <p data-en="Formula: kWp × PSH × 30 × (1 − loss). Savings use ~3,100 ₫/kWh blended EVN tariff; CO₂ factor 0.6766 kg/kWh (Vietnam grid).">Công thức: kWp × PSH × 30 × (1 − tổn thất). Tiền điện tính tham khảo ~3.100 ₫/kWh EVN; hệ số phát thải lưới VN 0,6766 kg CO₂/kWh.</p>
+    <a id="solar-deep-link" href="solar/?kwp=5&amp;psh=4.3&amp;pr=80" target="_blank" rel="noopener noreferrer" class="btn primary"><span data-en="Open this setup in Tài Solar Pro">Mở cấu hình này trong Tài Solar Pro</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
   </div>
-  <label for="size"><span data-en="Installed capacity">Công suất lắp đặt</span><output id="kw" for="size"></output></label>
-  <input id="size" type="range" min="0.5" max="15" step="0.5" value="5">
-  <label for="sun"><span data-en="Daily peak sun hours (PSH)">Giờ nắng đỉnh mỗi ngày (PSH)</span><output id="psh" for="sun"></output></label>
-  <input id="sun" type="range" min="1" max="7" step="0.1" value="4.3">
-  <label for="loss"><span data-en="System losses (1 − PR)">Tổn thất hệ thống (1 − PR)</span><output id="pct" for="loss"></output></label>
-  <input id="loss" type="range" min="0" max="40" step="1" value="20">
-  <p data-en="Formula: kWp × PSH × 30 × (1 − loss). Savings use ~3,100 ₫/kWh blended EVN tariff; CO₂ factor 0.6766 kg/kWh (Vietnam grid).">Công thức: kWp × PSH × 30 × (1 − tổn thất). Tiền điện tính tham khảo ~3.100 ₫/kWh EVN; hệ số phát thải lưới VN 0,6766 kg CO₂/kWh.</p>
-  <a id="solar-deep-link" href="solar/?kwp=5&amp;psh=4.3&amp;pr=80" target="_blank" rel="noopener noreferrer" class="btn primary"><span data-en="Open this setup in Tài Solar Pro">Mở cấu hình này trong Tài Solar Pro</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
 </dialog>
 
 <!-- Dialog 2: Tài Solar Case Study -->
 <dialog class="solar wide" id="solar-case" aria-labelledby="case-title">
-  <form method="dialog"><button class="square" aria-label="Đóng" data-label="Close" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
-  <div class="type"><span class="dot"></span><span data-en="Engineering Case Study">Hồ sơ kỹ thuật</span></div>
-  <h2 id="case-title">Tài Solar Engineering Pro · V1.2</h2>
-  <p data-en="Built from scratch in vanilla JavaScript so students and junior PV designers can go from a blank rooftop to a 3D shading simulation, MPPT check, CAD DXF export and 20-year EVN cash flow — right in the browser.">Tự xây dựng hoàn toàn bằng JavaScript thuần giúp sinh viên và kỹ sư mới đi trọn quy trình từ mái nhà trống đến mô phỏng bóng che 3D, kiểm tra MPPT, xuất bản vẽ AutoCAD DXF và dòng tiền 20 năm EVN — ngay trên trình duyệt.</p>
-  <ol class="case-flow" aria-label="Quy trình tính toán" data-label="Calculation pipeline">
-    <li><span>01</span><strong data-en="Irradiance">Bức xạ</strong><small data-en="Open-Meteo ERA5 / Local">Open-Meteo ERA5 / Tọa độ</small></li>
-    <li><span>02</span><strong data-en="3D Roof &amp; Shade">Mái 3D &amp; Bóng che</strong><small data-en="32-vertex + NOAA 30m">Đa giác 32 đỉnh · NOAA</small></li>
-    <li><span>03</span><strong data-en="Electrical">Điện &amp; Lưu trữ</strong><small data-en="MPPT · Cable · Battery">MPPT · Cáp DC/AC · Pin</small></li>
-    <li><span>04</span><strong data-en="Deliverables">Hồ sơ &amp; Kinh tế</strong><small data-en="BOM · DXF · EVN 20-yr">BOM · DXF · EVN 20 năm</small></li>
-  </ol>
-  <div class="case-grid">
-    <div><h3 data-en="3D Roof &amp; Obstacles">Mái 3D &amp; Vật cản</h3><p data-en="Supports L/U/trapezoid/freeform roofs (up to 32 vertices), draggable water tanks/stairwells, interactive 24h lighting &amp; AutoCAD DXF export.">Hỗ trợ mái chữ L/U/thang/đa giác tự do (32 đỉnh), kéo thả bồn nước/tum mái, mô phỏng nhà 3D 24h và xuất bản vẽ DXF.</p></div>
-    <div><h3 data-en="29 Real Datasheets">29 thiết bị chính hãng</h3><p data-en="Preloaded parameters from LONGi Hi-MO 7, Trina Vertex S+, Huawei SUN2000 L1 and SolaX X1-BOOST G4 with temperature-adjusted Voc/Vmp checks.">Tích hợp sẵn LONGi Hi-MO 7, Trina Vertex S+, Huawei SUN2000 L1, SolaX X1-BOOST G4 kèm kiểm tra Voc/Vmp theo nhiệt độ.</p></div>
-    <div><h3 data-en="Electrical &amp; Battery Lab">Tính dây &amp; Battery Lab</h3><p data-en="Copper vs aluminum voltage-drop sizing (DC, 1-phase, 3-phase AC) and LiFePO₄ / NMC / Lead-acid backup &amp; SOC simulation.">So sánh sụt áp dây đồng – nhôm (DC, AC 1 pha/3 pha) và mô phỏng sạc xả, SOC, DoD cho LiFePO₄, NMC, ắc quy chì.</p></div>
-    <div><h3 data-en="EVN 5-Tier &amp; 20-Yr ROI">EVN 5 bậc &amp; Dòng tiền</h3><p data-en="Models Vietnam’s 5-tier tariff (Decision 2892/QĐ-BCT), panel degradation (0.5%/yr), tariff escalation and PDF technical/quote reports.">Tính tiền điện 5 bậc lũy tiến (QĐ 2892/QĐ-BCT), suy hao pin 0,5%/năm, trượt giá điện và xuất hồ sơ kỹ thuật + báo giá PDF.</p></div>
+  <div class="dlg-bar mono">
+    <span><i class="led"></i>MODAL :: ENGINEERING_CASE_STUDY</span>
+    <form method="dialog"><button class="square" aria-label="Đóng" data-label="Close" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
   </div>
-  <div class="bench">
-    <strong data-en="Reference check · Ho Chi Minh City (4.96 kWp)">Mô phỏng chuẩn đối chiếu · TP.HCM (4,96 kWp)</strong>
-    <span data-en="8 × 620 Wp LONGi · 1,581.7 kWh/m²/yr (PSH 4.333 h/day) · PR 80% → 6,276 kWh/year">8 × 620 Wp LONGi · 1.581,7 kWh/m²/năm (PSH 4,333 h/ngày) · PR 80% → 6.276 kWh/năm</span>
-  </div>
-  <div class="case-actions">
-    <a href="https://nvht2707.github.io/solar/" target="_blank" rel="noopener noreferrer" class="btn primary"><span data-en="Launch Tài Solar Pro">Mở Tài Solar Pro</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
-    <button type="button" class="btn secondary" data-switch-dialog="solar"><span data-en="Try quick estimator">Thử tính nhanh</span></button>
-    <a href="https://github.com/nvht2707/nvht2707.github.io/tree/main/solar" target="_blank" rel="noopener noreferrer" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Source code">Mã nguồn</span></a>
+  <div class="dlg-body">
+    <h2 id="case-title">Tài Solar Engineering Pro · V1.2</h2>
+    <p data-en="Built from scratch in vanilla JavaScript so students and junior PV designers can go from a blank rooftop to a 3D shading simulation, MPPT check, CAD DXF export and 20-year EVN cash flow — right in the browser.">Tự xây dựng hoàn toàn bằng JavaScript thuần giúp sinh viên và kỹ sư mới đi trọn quy trình từ mái nhà trống đến mô phỏng bóng che 3D, kiểm tra MPPT, xuất bản vẽ AutoCAD DXF và dòng tiền 20 năm EVN — ngay trên trình duyệt.</p>
+    <ol class="case-flow" aria-label="Quy trình tính toán" data-label="Calculation pipeline">
+      <li><span>01</span><strong data-en="Irradiance">Bức xạ</strong><small data-en="Open-Meteo ERA5 / Local">Open-Meteo ERA5 / Tọa độ</small></li>
+      <li><span>02</span><strong data-en="3D Roof &amp; Shade">Mái 3D &amp; Bóng che</strong><small data-en="32-vertex + NOAA 30m">Đa giác 32 đỉnh · NOAA</small></li>
+      <li><span>03</span><strong data-en="Electrical">Điện &amp; Lưu trữ</strong><small data-en="MPPT · Cable · Battery">MPPT · Cáp DC/AC · Pin</small></li>
+      <li><span>04</span><strong data-en="Deliverables">Hồ sơ &amp; Kinh tế</strong><small data-en="BOM · DXF · EVN 20-yr">BOM · DXF · EVN 20 năm</small></li>
+    </ol>
+    <div class="case-grid">
+      <div><h3 data-en="3D Roof &amp; Obstacles">Mái 3D &amp; Vật cản</h3><p data-en="Supports L/U/trapezoid/freeform roofs (up to 32 vertices), draggable water tanks/stairwells, interactive 24h lighting &amp; AutoCAD DXF export.">Hỗ trợ mái chữ L/U/thang/đa giác tự do (32 đỉnh), kéo thả bồn nước/tum mái, mô phỏng nhà 3D 24h và xuất bản vẽ DXF.</p></div>
+      <div><h3 data-en="29 Real Datasheets">29 thiết bị chính hãng</h3><p data-en="Preloaded parameters from LONGi Hi-MO 7, Trina Vertex S+, Huawei SUN2000 L1 and SolaX X1-BOOST G4 with temperature-adjusted Voc/Vmp checks.">Tích hợp sẵn LONGi Hi-MO 7, Trina Vertex S+, Huawei SUN2000 L1, SolaX X1-BOOST G4 kèm kiểm tra Voc/Vmp theo nhiệt độ.</p></div>
+      <div><h3 data-en="Electrical &amp; Battery Lab">Tính dây &amp; Battery Lab</h3><p data-en="Copper vs aluminum voltage-drop sizing (DC, 1-phase, 3-phase AC) and LiFePO₄ / NMC / Lead-acid backup &amp; SOC simulation.">So sánh sụt áp dây đồng – nhôm (DC, AC 1 pha/3 pha) và mô phỏng sạc xả, SOC, DoD cho LiFePO₄, NMC, ắc quy chì.</p></div>
+      <div><h3 data-en="EVN 5-Tier &amp; 20-Yr ROI">EVN 5 bậc &amp; Dòng tiền</h3><p data-en="Models Vietnam’s 5-tier tariff (Decision 2892/QĐ-BCT), panel degradation (0.5%/yr), tariff escalation and PDF technical/quote reports.">Tính tiền điện 5 bậc lũy tiến (QĐ 2892/QĐ-BCT), suy hao pin 0,5%/năm, trượt giá điện và xuất hồ sơ kỹ thuật + báo giá PDF.</p></div>
+    </div>
+    <div class="bench">
+      <strong data-en="Reference check · Ho Chi Minh City (4.96 kWp)">Mô phỏng chuẩn đối chiếu · TP.HCM (4,96 kWp)</strong>
+      <span data-en="8 × 620 Wp LONGi · 1,581.7 kWh/m²/yr (PSH 4.333 h/day) · PR 80% → 6,276 kWh/year">8 × 620 Wp LONGi · 1.581,7 kWh/m²/năm (PSH 4,333 h/ngày) · PR 80% → 6.276 kWh/năm</span>
+    </div>
+    <div class="case-actions">
+      <a href="https://nvht2707.github.io/solar/" target="_blank" rel="noopener noreferrer" class="btn primary"><span data-en="Launch Tài Solar Pro">Mở Tài Solar Pro</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+      <button type="button" class="btn secondary" data-switch-dialog="solar"><span data-en="Try quick estimator">Thử tính nhanh</span></button>
+      <a href="https://github.com/nvht2707/nvht2707.github.io/tree/main/solar" target="_blank" rel="noopener noreferrer" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Source code">Mã nguồn</span></a>
+    </div>
   </div>
 </dialog>
 
 <!-- Dialog 3: Tài Radar Sample Digest -->
 <dialog class="radar" id="radar" aria-labelledby="radar-title">
-  <form method="dialog"><button class="square" aria-label="Đóng" data-label="Close" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
-  <div class="type"><span class="dot"></span>Tài Radar</div>
-  <h2 id="radar-title" data-en="Sample digest">Xem bản tin mẫu</h2>
-  <p data-en="I built Tài Radar to catch up between classes. Pick a topic to see how a digest looks.">Mình viết Tài Radar để đọc tin giữa hai tiết học. Chọn một chủ đề để xem cách bot trình bày bản tin.</p>
-  <div class="options">
-    <button type="button" aria-pressed="true" data-preview="pv"><span data-en="Solar">Điện mặt trời</span></button>
-    <button type="button" aria-pressed="false" data-preview="ai">AI</button>
+  <div class="dlg-bar mono">
+    <span><i class="led"></i>MODAL :: TAI_RADAR_PREVIEW</span>
+    <form method="dialog"><button class="square" aria-label="Đóng" data-label="Close" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
   </div>
-  <div class="message" aria-live="polite">
-    <div class="micro mono">Tài Radar · 07:00</div>
-    <div id="pv">
-      <h3 data-en="How many solar panels fit on your roof?">Mái nhà của bạn lắp được bao nhiêu tấm pin?</h3>
-      <p data-en="Two roofs with the same area can fit different numbers of panels. Try rotating panels on a 3D roof to compare layouts.">Hai mái nhà cùng diện tích có thể lắp được số tấm khác nhau. Thử đổi hướng đặt tấm pin trên mái 3D để so sánh.</p>
-      <a href="https://nvht2707.github.io/solar/" target="_blank" rel="noopener noreferrer"><span data-en="Open Tài Solar">Mở Tài Solar</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+  <div class="dlg-body">
+    <h2 id="radar-title" data-en="Sample digest">Xem bản tin mẫu</h2>
+    <p data-en="I built Tài Radar to catch up between classes. Pick a topic to see how a digest looks.">Mình viết Tài Radar để đọc tin giữa hai tiết học. Chọn một chủ đề để xem cách bot trình bày bản tin.</p>
+    <div class="options">
+      <button type="button" aria-pressed="true" data-preview="pv"><span data-en="Solar">Điện mặt trời</span></button>
+      <button type="button" aria-pressed="false" data-preview="ai">AI</button>
     </div>
-    <div id="ai" hidden>
-      <h3 data-en="Using AI to read a transaction image">Dùng AI đọc ảnh giao dịch</h3>
-      <p data-en="Check the amount, date and transaction type before logging it. Hide personal details in the image.">Kiểm tra kỹ số tiền, ngày và loại giao dịch trước khi ghi sổ. Hãy che thông tin cá nhân trên ảnh.</p>
-      <a href="https://t.me/Taifinancebot" target="_blank" rel="noopener noreferrer"><span data-en="Open Tài Finance">Mở Tài Finance</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+    <div class="message" aria-live="polite">
+      <div class="micro mono">Tài Radar · 07:00</div>
+      <div id="pv">
+        <h3 data-en="How many solar panels fit on your roof?">Mái nhà của bạn lắp được bao nhiêu tấm pin?</h3>
+        <p data-en="Two roofs with the same area can fit different numbers of panels. Try rotating panels on a 3D roof to compare layouts.">Hai mái nhà cùng diện tích có thể lắp được số tấm khác nhau. Thử đổi hướng đặt tấm pin trên mái 3D để so sánh.</p>
+        <a href="https://nvht2707.github.io/solar/" target="_blank" rel="noopener noreferrer"><span data-en="Open Tài Solar">Mở Tài Solar</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+      </div>
+      <div id="ai" hidden>
+        <h3 data-en="Using AI to read a transaction image">Dùng AI đọc ảnh giao dịch</h3>
+        <p data-en="Check the amount, date and transaction type before logging it. Hide personal details in the image.">Kiểm tra kỹ số tiền, ngày và loại giao dịch trước khi ghi sổ. Hãy che thông tin cá nhân trên ảnh.</p>
+        <a href="https://t.me/Taifinancebot" target="_blank" rel="noopener noreferrer"><span data-en="Open Tài Finance">Mở Tài Finance</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+      </div>
     </div>
+    <p data-en="This is an example. Telegram digests include original sources and arrive on your chosen schedule.">Đây là nội dung minh họa. Bản tin trên Telegram có liên kết đến bài gốc và được gửi theo lịch bạn chọn.</p>
+    <a href="https://t.me/taidzbot" target="_blank" rel="noopener noreferrer" class="btn primary"><span data-en="Open Tài Radar on Telegram">Mở Tài Radar trên Telegram</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
   </div>
-  <p data-en="This is an example. Telegram digests include original sources and arrive on your chosen schedule.">Đây là nội dung minh họa. Bản tin trên Telegram có liên kết đến bài gốc và được gửi theo lịch bạn chọn.</p>
-  <a href="https://t.me/taidzbot" target="_blank" rel="noopener noreferrer" class="btn primary"><span data-en="Open Tài Radar on Telegram">Mở Tài Radar trên Telegram</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
 </dialog>
 
 <!-- Dialog 4: Tài Finance Sample Budget -->
 <dialog class="finance" id="finance" aria-labelledby="finance-title">
-  <form method="dialog"><button class="square" aria-label="Đóng" data-label="Close" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
-  <div class="type"><span class="dot"></span>Tài Finance</div>
-  <h2 id="finance-title" data-en="Try a budget">Ghi thử chi tiêu</h2>
-  <p data-en="Try logging expenses with a sample budget of ₫100,000. Closing this window clears the entries.">Thử ghi vài khoản chi với 100.000 ₫ tiền mẫu. Dữ liệu sẽ được xóa khi bạn đóng cửa sổ này.</p>
-  <div class="reading">
-    <span data-en="Remaining today">Còn lại trong ngày</span>
-    <output id="balance"></output>
-    <span id="spent"></span>
+  <div class="dlg-bar mono">
+    <span><i class="led"></i>MODAL :: TAI_FINANCE_SIM</span>
+    <form method="dialog"><button class="square" aria-label="Đóng" data-label="Close" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
   </div>
-  <div class="options">
-    <button type="button" data-cost="20000"><span data-en="Coffee · ₫20k">Cà phê · 20k</span></button>
-    <button type="button" data-cost="35000"><span data-en="Lunch · ₫35k">Ăn trưa · 35k</span></button>
-    <button type="button" data-cost="5000"><span data-en="Parking · ₫5k">Gửi xe · 5k</span></button>
+  <div class="dlg-body">
+    <h2 id="finance-title" data-en="Try a budget">Ghi thử chi tiêu</h2>
+    <p data-en="Try logging expenses with a sample budget of ₫100,000. Closing this window clears the entries.">Thử ghi vài khoản chi với 100.000 ₫ tiền mẫu. Dữ liệu sẽ được xóa khi bạn đóng cửa sổ này.</p>
+    <div class="reading">
+      <span class="mono" data-en="REMAINING TODAY">CÒN LẠI TRONG NGÀY</span>
+      <output id="balance"></output>
+      <span id="spent"></span>
+    </div>
+    <div class="options">
+      <button type="button" data-cost="20000"><span data-en="Coffee · ₫20k">Cà phê · 20k</span></button>
+      <button type="button" data-cost="35000"><span data-en="Lunch · ₫35k">Ăn trưa · 35k</span></button>
+      <button type="button" data-cost="5000"><span data-en="Parking · ₫5k">Gửi xe · 5k</span></button>
+    </div>
+    <button type="button" id="undo" class="demo" disabled><svg class="icon" aria-hidden="true"><use href="#i-cycle"/></svg><span data-en="Undo last entry">Hoàn tác khoản cuối</span></button>
+    <a href="https://t.me/Taifinancebot" target="_blank" rel="noopener noreferrer" class="btn primary"><span data-en="Open Tài Finance">Đến Tài Finance</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
   </div>
-  <button type="button" id="undo" class="demo" disabled><svg class="icon" aria-hidden="true"><use href="#i-cycle"/></svg><span data-en="Undo last entry">Hoàn tác khoản cuối</span></button>
-  <a href="https://t.me/Taifinancebot" target="_blank" rel="noopener noreferrer" class="btn primary"><span data-en="Open Tài Finance">Đến Tài Finance</span><svg class="icon up-right" aria-hidden="true"><use href="#i-up-right"/></svg></a>
 </dialog>
 </body>
 </html>

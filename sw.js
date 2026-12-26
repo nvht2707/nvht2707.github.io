@@ -1,10 +1,10 @@
 /* TAI.WORLD Service Worker · Network-First for HTML/CSS/JS so updates appear immediately */
-const CACHE_NAME = 'tai-world-v3.3';
+const CACHE_NAME = 'tai-world-v4.0';
 const PRECACHE = [
   './',
   './index.html',
-  './tai-site.css?v=3.3',
-  './tai-site.js?v=3.3',
+  './tai-site.css?v=4.0',
+  './tai-site.js?v=4.0',
   './cv/',
   './favicon.svg',
   './icon-192.png',
