@@ -1,632 +1,935 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tài Solar Engineering Pro V1.2 · Điện mặt trời mái nhà</title>
-<meta name="description" content="Công cụ thiết kế điện mặt trời mái nhà 3D, mô phỏng bóng che 30 phút, phân bổ MPPT, tính dây DC/AC, pin lưu trữ, xuất SVG/DXF, báo giá PDF và tính hoàn vốn theo bậc giá điện EVN.">
-<link rel="canonical" href="https://nvht2707.github.io/solar/">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="apple-touch-icon" href="../favicon.svg">
-<link rel="manifest" href="./manifest.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="TAI.WORLD">
-<meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://nvht2707.github.io/solar/">
-<meta property="og:title" content="Tài Solar Engineering Pro · Thiết kế điện mặt trời mái nhà">
-<meta property="og:description" content="Bố trí pin mái 3D/2D, mô phỏng bóng che, MPPT, dây DC/AC, pin lưu trữ, báo giá PDF, dữ liệu Open-Meteo & bậc giá điện EVN 5 bậc.">
-<meta property="og:image" content="https://nvht2707.github.io/tai-solar.webp">
-<meta property="og:image:width" content="846">
-<meta property="og:image:height" content="373">
-<meta property="og:image:alt" content="Tài Solar Engineering Pro - Thiết kế điện mặt trời mái nhà 3D">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tài Solar Engineering Pro · Thiết kế điện mặt trời mái nhà">
-<meta name="twitter:description" content="Thiết kế mái 3D/2D, bóng che, MPPT, dây DC/AC, báo giá PDF và hoàn vốn EVN.">
-<meta name="twitter:image" content="https://nvht2707.github.io/tai-solar.webp">
-<style>
-*{box-sizing:border-box}body{margin:0;color:#142943;background:#f3f6fa;font:16px/1.5 "Segoe UI",Arial,sans-serif}header{background:#102640;color:white}.wrap,nav{width:min(1190px,94%);margin:auto}nav,.row,.actions,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{padding:16px 0}.brand{display:flex;align-items:center;gap:11px;font-size:21px;letter-spacing:-.7px;font-weight:750}.brand small{display:block;font-size:11px;letter-spacing:2.2px;color:#a9bed6;text-transform:uppercase}.brand svg{width:43px}button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border-radius:9px;border:1px solid #d4dee9;background:white;font-weight:600;padding:10px 16px;font-size:14px}button:hover{filter:brightness(.95)}button:focus-visible,input:focus,select:focus,summary:focus-visible{outline:3px solid #3898ee;outline-offset:2px}nav button{background:#203954;border-color:#43566c}button.primary{background:#ffbc43;color:#162c43;border-color:#ffbc43}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,32px);letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}p,small,.sub{color:#516880;font-size:14px}.lead{margin:26px 0 20px}.layout{display:grid;grid-template-columns:345px 1fr;gap:20px;align-items:start}.panel{background:white;border:1px solid #dfe6ef;border-radius:16px;padding:22px;box-shadow:0 3px 8px #18365305}.stack{display:grid;gap:16px;min-width:0}.entry{display:flex;gap:8px;align-items:center;background:#f7f9fc;border:1px solid #d7e1eb;border-radius:8px;padding:9px 12px;margin-top:5px}.entry input{background:transparent;border:none;width:100%;min-width:0;font-weight:650;font-size:16px}.entry span{color:#506782;white-space:nowrap;font-weight:400}label{display:block;font-weight:550;font-size:14px;margin-top:15px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.link{border:none;color:#1364ad;padding:4px}input[type=range]{width:100%;accent-color:#146abf;margin:10px 0 0}output{color:#0c63ac;font-weight:700}hr{border:none;border-top:1px solid #e4eaf0;margin:22px 0 16px}.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#0e2b50 20%,#15519a);color:white;padding:26px;border-radius:16px;min-height:213px;isolation:isolate}.hero svg{position:absolute;right:0;bottom:0;width:52%;z-index:-1}.hero p{color:#d3e6fc;font-size:15px}.hero b{font-size:clamp(40px,4.7vw,62px);letter-spacing:-2px;display:inline-block;line-height:1.4}.hero span{color:#ffcd67;font-weight:650;font-size:19px}.hero .tag{color:#d6ebff;display:inline-block;border:1px solid #ffffff40;border-radius:6px;padding:4px 9px;font-size:14px;margin-top:16px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{padding:18px}.metric b{display:block;font-size:clamp(21px,2.2vw,29px);letter-spacing:-.8px;margin:6px 0}.metric:nth-child(2) b{color:#007b65}.metric small{font-size:13px}.tabs{display:flex;gap:3px;background:#edf2f7;border-radius:9px;padding:4px}.tabs button{border:0;color:#4a627b;background:none;padding:7px 12px}.tabs [aria-pressed=true]{color:#155da5;background:white;box-shadow:0 1px 4px #15283a20}.legend{display:flex;gap:17px;flex-wrap:wrap;font-size:14px;margin-top:16px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#2374c9;margin-right:6px}.legend i.gold{background:#ffc557}.plot{height:180px;margin:18px 0 32px;display:flex;gap:2.5%;align-items:end;background:repeating-linear-gradient(to top,#dfebf6 0 1px,transparent 1px 25%);border-bottom:1px solid #bccbdc}.bar{position:relative;flex:1;background:#ffc557;border-radius:4px 4px 0 0;padding:0;border:none;min-height:2px}.bar i{display:block;width:100%;background:#2374c9;position:absolute;bottom:0;border-radius:3px 3px 0 0}.bar span{position:absolute;left:50%;transform:translateX(-50%);bottom:-24px;font-size:13px}.bar:hover,.bar.active{outline:2px solid #173858;outline-offset:2px}.details{background:#f0f6fb;font-size:14px;border-radius:8px;padding:12px}.line{padding:10px 0;border-bottom:1px solid #e0e7ef;flex-wrap:wrap;font-size:15px}.line b{text-align:right}summary{font-weight:650}summary:after{content:'+'}details[open] summary:after{content:'−'}details p{margin-top:12px}footer{padding:20px 0 32px;font-size:14px;color:#50647d}.bad{color:#a21818;padding:12px;background:#fff1ee}#notice{color:#176649;font-size:14px} [hidden]{display:none!important}
-@media(max-width:950px){.layout{grid-template-columns:294px 1fr}.panel{padding:15px}.metrics{gap:7px}.metric{padding:11px}.hero svg{width:48%}.hero{padding:20px}.row{flex-wrap:wrap}.metric small{font-size:12px}.hero b{font-size:40px}}
-@media(max-width:780px){.layout{display:flex;flex-direction:column}.layout>*{width:100%}.lead{margin:16px 0}.wrap,nav{width:92%}.brand{font-size:17px;gap:6px}.brand small{font-size:9px}.brand svg{width:32px}.actions{gap:6px}nav button{font-size:13px;padding:9px}.hero{min-height:188px}.metric p{font-size:13px}.metric b{font-size:19px}.metric{padding:12px 8px}.hero svg{width:48%;max-height:200px}.hero b{font-size:36px}.hero span{font-size:15px}.hero .tag{font-size:12px}.stack{gap:12px}.lead p{margin-top:5px}.plot{height:146px}.hero p{font-size:14px}.metric b{overflow-wrap:anywhere}}
-@media(max-width:420px){.hero svg{width:44%}.hero{padding:16px}.metric b{font-size:17px}.brand small{letter-spacing:1px}.brand svg{width:26px}.metrics{gap:5px}}
-@media print{header button,.link,.tabs,.actions,footer,#notice{display:none}.wrap,nav{width:100%}.layout{display:grid;grid-template-columns:31% 1fr;gap:10px}.panel{padding:10px}.hero{min-height:160px;padding:12px}.hero b{font-size:36px}.metric b{font-size:19px}.hero svg{width:44%}*{print-color-adjust:exact}body{zoom:.79}.plot{height:140px}}
-</style>
-<meta name="theme-color" content="#102640"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tài Solar">
-<style>body.loading11>header,body.loading11>main,body.loading11>#mobile11{display:none!important}</style><style>#stage9 svg [data-moveob]{pointer-events:visiblePainted;cursor:grab}#stage9 svg [data-moveob]:active{cursor:grabbing}.obtools{display:flex;gap:8px;align-items:end;margin:10px 0}.obtools label{flex:1;min-width:0}.obtools button{min-height:44px}#rObstacles select,#obNew{width:100%;min-height:44px;font-size:16px;margin:4px 0}#obEmpty{color:#087064;background:#e1f6ef;padding:12px;border-radius:10px}</style><style>#polyPanel{margin:12px 0 18px;padding:12px;background:#f4f8fc;border:1px solid #d5e3ed;border-radius:15px;color:#15324d;min-width:0}#polyPanel output{font-size:14px;font-weight:700;color:#00786b}#polyTypes,.polyBtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}#polyPanel button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 1px;min-height:43px;border-radius:9px;background:white;border:1px solid #d6e1ea;color:#1b425c;font-size:12px;white-space:normal}#polyPanel button[aria-pressed=true]{background:#dcf6ee;border-color:#008874;color:#006957}#polyPanel button:disabled{opacity:.48}#polyPanel #polyApply{background:#08776b;color:white}#polyPad{width:100%;display:block;background:#102940;touch-action:none;user-select:none;border-radius:10px;cursor:crosshair}#polyEdges{display:flex;gap:4px;overflow:auto;padding:7px 0;flex-wrap:wrap;max-height:88px}#polyEdges span{font-size:12px;background:#deebf5;padding:4px;border-radius:5px}#polyPanel small,#polyPanel p{font-size:12px;line-height:1.5}#polyHelp{margin:3px 0;color:#2d526f}</style></head><body class="loading11"><div id="boot11">
-<strong>Tài Solar Engineering Pro</strong>
-<p>Ứng dụng cần chạy JavaScript. Nếu bạn vẫn thấy thông báo này, hãy mở liên kết bằng Safari hoặc Chrome và tải lại trang.</p>
-<a href="./">Mở lại ứng dụng</a></div><header><nav><div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="#ffbf42" stroke-width="3.5"><path d="M2 30h44M8 37h32M15 44h18M10 25a14 14 0 0128 0M24 1v6M8 7l5 5M40 7l-5 5M1 19l6 2M47 19l-6 2"/></svg><div>TÀI SOLAR<small>Engineering Pro</small></div></div><div class="actions"><button type="button" id="glintSwitch" aria-label="Hiệu ứng ánh sáng" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.5C11.3 11 12 11.7 18.5 13 12 14.3 11.3 15 10 21.5 8.7 15 8 14.3 1.5 13 8 11.7 8.7 11 10 4.5Z"/><path d="M19 2v6m-3-3h6M19 17v4m-2-2h4"/></svg></button><button id="pSave">Lưu dự án</button><button id="save">Lưu mẫu</button><button class="primary" id="pdf">In / PDF</button></div></nav></header><div id="mobile11" role="navigation" aria-label="Chuyển công cụ">
-<button data-go="projectTab"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></svg>Dự án</button>
-<button data-go="roofTab"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>Mái 3D</button>
-<button data-go="designTab"><svg viewBox="0 0 24 24"><path d="M4 4h16l2 13H2L4 4Zm-1 6h18M9 4L8 17m7-13 1 13M12 17v4M8 21h8"/></svg>MPPT</button>
-<button id="tools11" aria-expanded="false" aria-controls="more11"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Công cụ</button>
-<div id="more11" hidden><button data-go="energyTab">Sản lượng & chi phí</button><button data-go="wireTab">Dây & sụt áp</button><button data-go="batTab">Pin lưu trữ</button><button data-go="eqTab">Thiết bị</button></div>
-</div>
-<main class="wrap"><div class="lead row"><div><h1>Điện mặt trời mái nhà</h1><span id="pTag"></span><p id="leadPV">TP.HCM · Mô phỏng hòa lưới không lưu trữ · Dữ liệu mẫu</p></div><div id="notice" role="status"></div></div>
-<style>
-.switch{display:flex;gap:6px;margin-bottom:18px;background:#e2eaf3;padding:5px;border-radius:12px;width:fit-content}.switch button{background:none;border:none}.switch [aria-pressed=true]{background:#14375b;color:white}.switch button:disabled{opacity:.5}
-#designer .panel{min-width:0}#designer h2{margin-bottom:8px}.pair label{min-width:0}.entry input{padding:0}.banner{border-radius:15px;background:#102d50;color:white;padding:20px}.banner small{color:#a9cee9}.banner strong{display:block;font-size:24px;margin-top:4px}.banner p{color:#dcecff;margin-top:5px}.flag{padding:12px 14px;border-radius:9px;color:#00604b;background:#e0f7ef;font-weight:600;font-size:14px}.flag.warn{background:#fff0d7;color:#844100}.flag.fail{background:#ffe4e3;color:#9c2424}.mppt{background:#f3f7fc;border-radius:10px;padding:14px;margin:14px 0}.mppt label{margin-top:8px}.mppt .entry{background:white;padding:8px}.track{display:flex;align-items:center;gap:7px;margin:12px 0}.wire{flex:1;min-width:0;border-right:2px solid #ffbc43;padding:5px 0}.series{display:flex;align-items:center;gap:2px;margin:5px 0}.pvcell{height:34px;flex:1;max-width:27px;border:1px solid #89caff;border-radius:2px;background:linear-gradient(#b8dbff77 1px,transparent 1px) 0 0/100% 25%,linear-gradient(90deg,#b8dbff77 1px,transparent 1px) 0 0/50% 100%,#2060a4}.leadwire{height:2px;background:#ffbc43;flex:1}.inverter{background:#f4f9ff;color:#173c63;padding:10px;border-radius:6px;font-size:14px;font-weight:700}.diagram{margin:16px 0;background:#102d50;padding:16px;border-radius:12px;color:#fff}.diagram small{color:#c6e1ff}.diagram .row{font-size:14px}.diagram .track+.track{border-top:1px solid #547394;padding-top:12px}.alerttext{color:#ad251c}.oktext{color:#027159}.tableline{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #e5ecf3;font-size:14px}.tableline b{text-align:right}.tableline small{display:block;font-size:13px}.guide{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.guide button{background:#edf6ff;color:#154f84;border-color:#abcce8;padding:8px}.guide button:hover{background:#cfe9ff}#designer summary{font-size:16px}#designer .panel p+p{margin-top:8px}a{color:#145ea3}
-@media(max-width:500px){.switch{width:100%}.switch button{flex:1;padding:9px 4px}.banner strong{font-size:21px}.banner{padding:15px}.entry{padding:8px}.diagram{padding:12px}.inverter{font-size:12px}.pair{gap:8px}.series{gap:1px}.pvcell{height:26px}}@media print{.switch,.guide,#pick,.link{display:none}.panel,.mppt,.diagram,.tableline{break-inside:avoid}.layout{grid-template-columns:36% 1fr}}
-</style>
-<div class="switch"><button id="projectTab" aria-pressed="false">Dự án</button><button id="designTab" aria-pressed="true">Chuỗi pin & MPPT</button><button id="energyTab" aria-pressed="false">Sản lượng & chi phí</button><button id="wireTab">Dây & sụt áp</button><button id="batTab">Battery Lab</button><button id="eqTab">Thiết bị</button><button id="roofTab">Mái 3D & bóng che</button></div><style>
-#save{display:none!important}
-.switch{max-width:100%;flex-wrap:wrap}.switch button{padding:10px 12px}
-#projectTab{font-weight:750}
-#project10{--navy:#10334f;--accent:#007464;--stroke:#d9e3ed;--muted:#577088;color:var(--navy)}
-#project10 button{font-size:14px;padding:9px 12px}
-#project10 button:disabled{opacity:.48;cursor:not-allowed}
-#project10 button:active{transform:translateY(1px)}
-#project10 .sea10{background:var(--accent);color:#fff;border-color:var(--accent)}
-#project10 .dark10{background:#153c5d;color:#fff;border-color:#153c5d}
-#project10 .bar10{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#project10 .spread10{justify-content:space-between}
-#project10 .panel{min-width:0;padding:18px;border-radius:15px}
-#project10 .grid10{display:grid;grid-template-columns:minmax(220px,275px) minmax(0,1fr);gap:17px;align-items:start}
-#project10 .pile10{display:grid;gap:14px;min-width:0}
-#project10 .side10{padding:16px}
-#project10 .side10 h2{font-size:17px}
-#project10 .side10 button{font-size:13px;padding:8px 10px}
-#project10 input:not([type=checkbox]),#project10 select,#project10 textarea{
- display:block;width:100%;min-width:0;color:#122f4b;border:1px solid #ccdae5;border-radius:8px;background:#f8fafc;padding:9px 10px;font:400 15px/1.35 "Segoe UI",Arial,sans-serif;margin-top:5px}
-#project10 textarea{resize:vertical;min-height:78px}
-#project10 label{margin:0;min-width:0;display:block;font-weight:600;font-size:13px;color:#3f5a73}
-#project10 .fields10{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
-#project10 .span10{grid-column:1/-1}
-#project10 input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;vertical-align:middle}
-#project10 #pSearch{margin:14px 0 10px}
-#pList{max-height:405px;overflow:auto;display:grid;gap:7px}
-#project10 #pList button{padding:12px 10px;width:100%;text-align:left;min-width:0;overflow-wrap:anywhere}
-#pList button[aria-pressed=true]{border-color:#0a8c7b;background:#eaf8f5;box-shadow:inset 3px 0 #0a8c7b}
-#pList b{display:block;color:#143959;font-size:14px}
-#pList small{display:block;font-size:12px;margin-top:4px}
-#project10 hr{margin:15px 0}
-#project10 .sub10{font-size:13px;color:var(--muted);line-height:1.55;margin-top:8px;overflow-wrap:anywhere}
-#project10 .hero10{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,40%);background:#102f4b;color:white;overflow:hidden;border-radius:16px}
-#pCover{padding:22px 5px 22px 23px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-#pCover h2{font-size:clamp(21px,2.3vw,30px);letter-spacing:-.8px;overflow-wrap:anywhere;line-height:1.17}
-#pCover p{color:#c1d6ea;overflow-wrap:anywhere}
-#pCover small{color:#80e1ca;letter-spacing:1.3px;text-transform:uppercase;font-size:11px;font-weight:700}
-#project10 #pArt{display:grid;place-items:center;min-width:0;background:#112940;border:0;padding:0;overflow:hidden;border-radius:0}
-#pArt svg{width:100%;height:auto;pointer-events:none;display:block}
-#project10 .nums10{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#project10 .nums10>div{background:white;border:1px solid var(--stroke);border-radius:13px;padding:15px;overflow-wrap:anywhere}
-#project10 .nums10 b{display:block;letter-spacing:-.6px;font-size:clamp(18px,1.7vw,23px);font-variant-numeric:tabular-nums;margin-top:5px}
-#project10 .nums10 small{font-size:13px}
-#pBudget,#pGrand{color:var(--accent)}
-#project10 .tabs10{display:flex;gap:4px;border-bottom:1px solid #cbd9e5;flex-wrap:wrap}
-#project10 .tabs10 button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#557189;padding:9px 14px}
-#project10 .tabs10 button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent)}
-#project10 .note10,#pState{padding:10px 13px;background:#e5f5f1;border-radius:10px;color:#065f53;font-size:13px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
-#project10 .caution10,#pState.caution10{background:#fff2d9;color:#784216}
-#pState{margin:0 0 12px}
-#project10 .pDanger{color:#a42f2f}
-#project10 .item10{display:grid;grid-template-columns: minmax(150px,1fr) 87px 118px 128px;gap:9px;align-items:center;border-bottom:1px solid #e0e9f0;padding:11px 0;font-size:14px;overflow-wrap:anywhere}
-#project10 .item10 input{margin:0;padding:7px 6px;font-size:14px;min-width:0}
-#project10 .item10 input[type=number]{text-align:right;appearance:textfield;-moz-appearance:textfield}
-#project10 .item10 input::-webkit-inner-spin-button{appearance:none}
-#project10 .item10 .qty10 input{display:inline-block;width:100%}
-#project10 .item10 input::placeholder{font-size:12px}#project10 .item10 input[data-k=qty]::placeholder{font-size:14px;color:#174867;opacity:1}#project10 .item10 input[data-k=qty]:placeholder-shown{background:#ecf6fa}#project10 .item10 input:invalid{border-color:#bd572f}
-#project10 .item10 b{font-size:14px}
-#project10 .item10 .small10{color:var(--muted);font-size:12px;display:block;margin-top:3px}
-#project10 .item10 .num10{text-align:right;font-variant-numeric:tabular-nums}
-#project10 .item10 label span{display:none}
-#project10 .item10 button{padding:3px 7px;font-size:12px}
-#project10 .extra10{display:grid;gap:5px;min-width:0}
-#project10 .extra10 .bar10{gap:5px}
-#project10 .extra10 select{width:auto;margin:0;padding:5px;font-size:13px}
-#project10 .extra10 input[data-k="unit"]{width:62px}
-#project10 .title10{font-size:12px;background:#edf3f8;padding:9px 6px;font-weight:700;border-radius:6px;margin-top:14px}
-#project10 .foot10{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:12px 0}
-#project10 .summary10{margin:12px 0 0 auto;width:min(100%,410px)}
-#project10 .summary10 div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:14px;border-bottom:1px solid var(--stroke)}
-#project10 .summary10 .balance10{font-size:17px;border:0;padding:11px;background:#eaf8f4;border-radius:8px;margin-top:7px}
-#project10 .paper10{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-#project10 .paper10>article{border:1px solid var(--stroke);border-top:4px solid #2a648b;border-radius:11px;padding:15px;display:flex;flex-direction:column;gap:10px}
-#project10 .paper10>article+article{border-top-color:var(--accent)}
-#project10 .paper10 p{font-size:14px;flex:1}
-#project10 .paper10 h3{font-size:17px;margin:0}
-#pTag{font-size:13px;font-weight:600;color:#147568;max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;display:block}
-@media(max-width:1060px){#project10 .grid10{grid-template-columns:225px minmax(0,1fr)}#project10 .item10{grid-template-columns:minmax(120px,1fr) 80px 105px 102px}#project10 .panel{padding:14px}}
-@media(max-width:870px){#project10 .grid10{grid-template-columns:1fr}#pList{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));max-height:188px}#project10 .side10{padding:13px}#project10 .side10 hr{margin:9px 0}#project10 .side10 .sub10{font-size:12px}.switch{display:flex;flex-wrap:wrap}}
-@media(max-width:600px){
-#project10 .fields10,#project10 .paper10{grid-template-columns:1fr}
-#project10 .hero10{grid-template-columns:1fr}
-#project10 #pArt{display:none}
-#pCover{padding:18px}
-#project10 .nums10{gap:5px}
-#project10 .nums10>div{padding:10px 7px}
-#project10 .nums10 b{font-size:15px;letter-spacing:-.4px}
-#project10 .nums10 small{font-size:11px}
-#project10 .tabs10{gap:0;justify-content:space-between}
-#project10 .tabs10 button{font-size:13px;padding:9px 6px}
-#project10 .item10{grid-template-columns:minmax(65px,.7fr) minmax(100px,1fr) minmax(91px,1fr);gap:6px}
-#project10 .item10>div:first-child{grid-column:1/-1}
-#project10 .item10 label span{display:block;font-size:11px;}
-#project10 .item10.title10{display:none}
-#project10 .item10 b{font-size:13px}
-#project10 .item10 input,#project10 input:not([type=checkbox]),#project10 select,#project10 textarea{font-size:16px}
-#pList{display:flex;overflow-x:auto}#project10 #pList button{flex:0 0 73%}
-#project10 .side10 #pSearch{margin:8px 0}
-#project10 .panel{padding:13px}
-#project10 .summary10 .balance10{font-size:15px}
-}
-@media print{#pSave,#pTag,#pState,#project10 .side10,#project10 button,#project10 .tabs10{display:none!important}#project10 .grid10{display:block}}
-</style>
-<div id="pState" role="status" hidden></div>
-<section id="project10" hidden>
-<div class="grid10">
-<aside class="panel side10">
-<div class="bar10 spread10"><h2 id="shelfTitle11"><span id="pCount">Dự án</span></h2><button id="shelf11" aria-controls="shelfBody11" aria-expanded="false"><span id="shelfLabel11">Danh sách</span><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></button><button class="sea10" id="pNew">+ Tạo mới</button></div>
-<div id="shelfBody11"><input id="pSearch" placeholder="Tìm tên, mã, khách hàng…" aria-label="Tìm dự án" type="search" maxlength="80">
-<div id="pList"></div>
-<hr>
-<div class="bar10"><button id="pClone">Nhân bản</button><button id="pDelete" class="pDanger">Xóa dự án</button></div>
-<hr>
-<div class="bar10"><button id="pBackup">Sao lưu tất cả</button><button id="pImport">Nhập JSON</button></div>
-<input type="file" accept="application/json,.json" id="pFile" hidden>
-<p class="sub10" id="pStore">Dữ liệu lưu trên trình duyệt này. Sao lưu trước khi đổi thiết bị hoặc trình duyệt.</p></div>
-</aside>
-<div class="pile10">
-<div class="hero10"><div id="pCover"><small id="pLabel"></small><h2 id="pTitle"></h2><p id="pSub"></p><div class="bar10"><button class="primary" id="pRoof">Mở mái 3D</button><button id="pPv">Xem MPPT</button></div></div><button id="pArt" title="Mở mặt mái" aria-label="Mở mặt mái"></button></div>
-<div class="nums10"><div><small>Công suất DC</small><b id="pKW"></b></div><div><small>Điện năm ước tính</small><b id="pYield"></b></div><div><small id="pMoneyCap">Tổng dự toán</small><b id="pBudget"></b></div></div>
-<div class="tabs10"><button id="pTab0">Tổng quan</button><button id="pTab1">Vật tư & dự toán</button><button id="pTab2">Hồ sơ PDF</button></div>
-<div id="pCheck" class="note10" role="status"></div>
-<article id="pPane0" class="panel">
-<div class="bar10 spread10"><h2>Thông tin dự án</h2><button id="pToCost" class="sea10">Lập dự toán</button></div>
-<div class="fields10" id="pInfo"></div>
-<hr><h2>Cấu hình đang dùng</h2><p id="pSummary" class="sub10"></p>
-<div class="bar10" style="margin-top:12px"><button id="pEquip">Chọn thiết bị</button><button id="pEnergy">Sản lượng</button><button id="pVisitCost">Xem khối lượng</button></div>
-<p class="sub10">Dự án mới bắt đầu với cấu hình 8 tấm để bạn chỉnh sửa và bảng giá trống. Mỗi dự án có thông số MPPT, nguồn bức xạ, mái, dây, pin lưu trữ và bảng giá riêng. Khi thay đổi thiết kế, quay lại Dự án để xem khối lượng mới.</p>
-</article>
-<article id="pPane1" class="panel" hidden>
-<div class="bar10 spread10"><h2>Khối lượng và đơn giá</h2><button id="pCsv">Tải CSV</button></div>
-<p class="sub10" id="pBasis"></p><p class="sub10">Các ô xanh hiển thị số lượng tự tính. Nhập số khác để cố định, xóa số đó để tính lại.</p>
-<div class="fields10" id="pRoutes"></div>
-<div class="bar10 spread10"><label><input type="checkbox" id="pBattery"> Tính pin lưu trữ từ Battery Lab</label><button id="pFromWire">Lấy chiều dài tuyến dây</button></div>
-<details><summary>Cách tính và chỉnh khối lượng</summary><p class="sub10">Số tấm và số chuỗi lấy từ MPPT. Cáp DC tính hai cực × số chuỗi × chiều dài một chiều trung bình. Cáp AC tính theo chiều dài một tuyến cáp nhiều lõi. Cộng phần dự phòng rồi làm tròn lên mét. Gá đỡ tính theo bộ cho từng tấm, đầu nối tính một cặp mỗi chuỗi. Đây là quy ước để dự toán sơ bộ, cần đối chiếu bản vẽ và phạm vi cung cấp.</p><p class="sub10">Nhập đè số lượng để cố định một dòng. Xóa số đã nhập để quay lại tính tự động. Các dòng số lượng bằng 0 sẽ ẩn trong PDF. Đơn giá nhập bằng đồng trước thuế. Thuế tính trên số tiền sau chiết khấu.</p></details>
-<div class="item10 title10"><div>Hạng mục</div><span>Số lượng</span><span class="num10">Đơn giá (đ)</span><span class="num10">Thành tiền</span></div>
-<div id="pRows"></div>
-<div class="foot10"><button id="pExtra">+ Thêm dòng</button><button id="pClear">Xóa giá mẫu / đơn giá</button><button id="pUnfix">Tính lại số lượng</button></div>
-<div class="fields10" id="pFees"></div>
-<div class="summary10" id="pSum"></div>
-<div class="foot10"><button id="pCapital">Dùng tổng làm vốn đầu tư</button><button id="pToDocs" class="sea10">Lập hồ sơ</button></div>
-<p class="sub10" id="pCapitalNote"></p>
-</article>
-<article class="panel" id="pPane2" hidden>
-<h2>Hồ sơ và điều kiện báo giá</h2>
-<div id="pTerms" class="fields10"></div>
-<label><input id="pDemo" type="checkbox"> Đánh dấu dữ liệu mẫu trên cả hai PDF</label>
-<div class="paper10">
-<article><h3>Báo cáo kỹ thuật</h3><p>Thiết bị, bố trí mái 2D, bóng che, sản lượng 12 tháng và bảng kiểm từng MPPT.</p><button id="pTech" class="dark10">Tải PDF kỹ thuật</button></article>
-<article><h3>Báo giá khách hàng</h3><p>Khối lượng, đơn giá, chiết khấu, thuế, tổng giá trị, thời gian hiệu lực và điều kiện.</p><button class="sea10" id="pQuote">Tải PDF báo giá</button></article>
-</div>
-<p class="sub10" id="pDocState"></p>
-</article>
-</div>
-</div>
-</section><style>
-#roof{--ink:#112e4b;--edge:#dbe5ef;--teal:#007964}
-#roof .panel{min-width:0;padding:19px}#roof .row{flex-wrap:wrap;gap:7px}#roof .rTitle{font-size:17px;display:flex;gap:9px;align-items:center}
-#roof .rTitle svg{width:20px;flex:none;color:#1677a4}#roof h3{margin:0;font-size:16px}
-#roof select{background:#f7f9fc;border:1px solid #d7e1eb;width:100%;padding:10px 8px;border-radius:8px;display:block;margin-top:5px;font-size:15px;min-width:0}
-#roof .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#roof .entry{padding:8px 10px}#roof label{min-width:0;margin-top:10px}#roof .entry input{padding:0}
-#roof hr{margin:18px 0 14px}#roof .sub,#roof small,#roof p{line-height:1.5}#roof p{margin-top:6px}#roof .rBrand{font-size:13px;color:#426079;background:#eaf3fa;padding:7px 11px;border-radius:6px;letter-spacing:.1px}
-#roof .areas{border:1px solid var(--edge);border-radius:10px;background:#f5f8fc;padding:12px;margin-top:10px}
-#roof .areas input{background:white}#roof .areas .entry{background:white}
-#roof .areas b:before{content:'';display:inline-block;width:10px;height:10px;background:#f27253;border-radius:3px;margin-right:7px}#roof .remove{padding:4px 9px;color:#a23826;font-size:13px}
-#roof .rHead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-#roof .rHead button{padding:7px 11px;font-size:14px;display:inline-flex;align-items:center;gap:6px}#roof .rHead button svg{width:16px}
-#roof .rNums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid var(--edge);border-radius:14px;padding:16px 0;box-shadow:0 2px 7px #12365a06}
-#roof .rNums>div{padding:0 clamp(11px,2vw,24px);display:flex;flex-direction:column;gap:3px;min-width:0}
-#roof .rNums>div+div{border-left:1px solid var(--edge)}#roof .rNums b{color:var(--ink);font-size:clamp(22px,2.4vw,30px);letter-spacing:-1px;line-height:1.25;overflow-wrap:anywhere}
-#roof .rNums>div:nth-child(2) b{color:var(--teal)}#roof .rNums small{font-size:13px}
-#roof .rModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
-#roof .rModes button{display:flex;align-items:center;gap:10px;justify-content:center;padding:9px 6px;font-size:14px;color:#49637e;line-height:1.4;text-align:left}
-#roof .rModes button[aria-pressed=true]{border-color:#2476c3;color:#105caa;background:#ebf5ff;box-shadow:inset 0 0 0 1px #2476c3}
-#roof .rModes button svg{width:26px;flex:none}#roof .rModes b{display:block;font-weight:700}
-#roof .rPlan{border-radius:12px;overflow:hidden;background:#0e263f;position:relative}
-#roof .rPlan svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
-.rPlan [data-ob]{touch-action:none;cursor:grab}.rPlan [data-ob]:active{cursor:grabbing}.rPlan [data-cell]{cursor:pointer}.rPlan [data-cell]:hover,.rPlan [data-cell]:focus-visible{filter:brightness(1.32);outline:0}
-#roof .rKey{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;margin:12px 0 6px;color:#415973}
-#roof .rKey i{display:inline-block;width:11px;height:11px;vertical-align:0;background:var(--chip);margin-right:6px;border-radius:3px}
-#roof .rInfo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid #e1e8ef;margin-top:13px;padding-top:13px}#roof .rInfo>div{flex:1 1 210px}
-#roof button:disabled{opacity:.5;cursor:not-allowed}
-#roof .rLine{padding:9px 0;display:flex;justify-content:space-between;border-bottom:1px solid #e4edf5;font-size:14px;gap:10px}
-#roof .rLine b{text-align:right}#roof .rLine:last-child{border:none}#roof details p{margin-top:11px}
-#roof .rOpt{font-size:13px;margin-top:7px;color:#546d86}
-#roof .rHead .actions{gap:6px}#roof #rAreaDetails{margin-top:7px}
-@media(min-width:1050px){#roof.layout{grid-template-columns:342px minmax(0,1fr)}}
-@media(max-width:1049px) and (min-width:781px){#roof.layout{grid-template-columns:290px minmax(0,1fr);gap:12px}#roof .panel{padding:13px}#roof .rModes button svg{display:none}#roof .rNums b{font-size:21px}}
-@media(max-width:780px){#roof.layout{display:flex;flex-direction:column;gap:13px}#roof .panel{padding:14px}#roof .rNums{padding:13px 0}#roof .rNums b{font-size:20px}#roof .rNums small,#roof .rNums span{font-size:12px}#roof .rNums>div{padding:0 8px}#roof .rModes{gap:5px}#roof .rModes button{font-size:13px;gap:4px;flex-direction:column;text-align:center;padding:7px 2px}#roof .rModes button svg{width:22px}#roof .rKey{gap:6px 10px}#roof .rInfo button.primary{width:100%}#roof .rInfo{gap:5px}#roof .rPlan{margin:0 -5px}.switch{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media print{#roof button,#roof .rModes,.switch,#rHint{display:none!important}#roof .panel{break-inside:avoid}#roof .rPlan{break-inside:avoid}#roof.layout{display:grid;grid-template-columns:30% 1fr}#roof .rNums b{font-size:20px}}
-</style>
-<style>
-#roof .sunDock{background:#eef5fc;border:1px solid #dce8f5;border-radius:12px;margin:10px 0 12px;padding:12px 15px}
-#roof .sunDock input{margin:8px 0 0;padding:0;cursor:pointer;accent-color:#116db6}
-#roof .sunDock label{display:flex;justify-content:space-between;align-items:center;margin:0;font-size:15px;flex-wrap:wrap;gap:6px}
-#roof .sunDock output{font-size:19px;color:#124a84;font-weight:750}
-#roof .sunTicks{display:flex;justify-content:space-between;gap:4px}
-#roof .sunTicks button{padding:2px 6px;border:0;background:transparent;font-size:13px;color:#375878}
-#roof .sunTicks button:hover{color:#0066a9;background:#dceaf6}
-#roof .sunDock .shMeasure{margin-top:9px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #cbdbee;padding-top:8px;font-size:14px;gap:8px}
-.shMeasure b{display:block;color:#0b345c;font-size:17px}
-#roof .shBox{margin-top:13px}
-#roof #shDate{width:100%;min-width:0;display:block;border:1px solid #d7e1eb;border-radius:8px;padding:8px;background:#f7f9fc;margin-top:5px;font:inherit;font-size:16px}
-#roof .shTable{width:100%;font-size:14px;border-collapse:collapse;margin:10px 0}
-.shTable td,.shTable th{padding:9px 5px;border-bottom:1px solid #d7e5ed;text-align:right}
-.shTable td:first-child,.shTable th:first-child{text-align:left}
-#roof .shBand{display:flex;align-items:stretch;height:91px;gap:3px;background:repeating-linear-gradient(to top,#dbe6f2 0 1px,transparent 1px 25%);padding:0 1px;margin-top:16px}
-.shBand button{border-radius:5px 5px 0 0;flex:1;min-width:0;padding:0;display:flex;align-items:flex-end;background:transparent;border:none}
-.shBand i{background:#6352a3;border-radius:3px 3px 0 0;display:block;width:100%}
-.shBand button[aria-pressed=true]{background:#fef1cf;outline:1px solid #ce830b}
-.shBand button:hover{background:#eee8ff}.shBand button.dim{background:#e2e9f2}
-.shCaption{display:flex;justify-content:space-between;font-size:13px;color:#4c6883}
-#roof .shBarActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-#roof #shTrace{color:#374e69;background:#f2f5fb;padding:9px 12px;border-radius:8px;margin:10px 0}
-#roof .shOn{color:#68469a;background:#faf6ff;border:1px solid #cbbce1;font-size:13px;padding:7px 10px}
-#roof .shOn[aria-pressed=false]{color:#52617a;background:#fff}
-#roof .shDay p{font-size:14px}
-#roof .shDay .shScore{color:#432c7d;font-weight:650}
-#roof .shDateRow{display:flex;gap:5px;margin:7px 0;flex-wrap:wrap}
-#roof .shDateRow button{font-size:13px;padding:4px 9px}
-@media(max-width:550px){#roof .sunDock{padding:9px}#roof .sunDock .shMeasure,.shTable td,.shTable th{font-size:12px}#roof .shMeasure b{font-size:15px}.shBand{gap:1px}#roof .sunTicks button{padding:4px 2px}}
-@media print{#roof .shBand button{display:flex!important}#roof .sunTicks,#shMinute{display:none}#roof .shDay{break-inside:avoid}}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài Solar Engineering Pro · Điện mặt trời mái nhà</title>
+  <meta name="description" content="Công cụ thiết kế điện mặt trời mái nhà 3D, mô phỏng bóng che 30 phút, phân bổ MPPT, tính dây DC/AC, pin lưu trữ, xuất SVG/DXF, báo giá PDF và tính hoàn vốn theo bậc giá điện EVN.">
+  <meta name="tai-api-base" content="">
+  <link rel="canonical" href="https://nvht2707.github.io/solar/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0e243e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tài Solar">
 
-#roof .roofJump{display:none}
-#roof .shDetail{max-height:242px;overflow:auto}
-#roof .shDetail thead{position:sticky;top:0;background:white}
-#roof details>summary{font-size:15px;line-height:1.45}
-#roof #shHow{margin:9px 0 12px}
-#roof #shDelta{font-size:14px;color:#12655c;border-left:3px solid #008d7e;padding:8px 11px;margin:10px 0;background:#ecf9f6;border-radius:0 7px 7px 0}
-@media screen and (max-width:780px){
-#roof.layout{align-items:stretch}
-#roof .roofJump{display:block;font-size:14px;background:#edf6ff;color:#14588f;margin:10px 0 0;padding:8px;width:100%}
-#roof #shSetup{margin:0 0 8px}
-#roof #shDate,#roof select{font-size:16px}
-#roof .shTable th{font-size:12px;padding:8px 3px}
-#roof .shBarActions button{padding:10px 9px}
-}
-</style><style>
-#studio9{margin-top:14px;min-width:0}
-#studio9 .top9,#studio9 .act9,#studio9 .mode9,#studio9 .tools9{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
-#studio9 .top9{justify-content:space-between;margin:0 0 10px}
-#studio9 .mode9{padding:4px;background:#e5edf6;border-radius:11px;gap:1px}
-#studio9 .top9 button,#studio9 .tools9 button,#studio9 select{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:8px;font-size:14px;line-height:1.3;font-weight:600;padding:8px 12px;min-height:38px}
-#studio9 .mode9 button{background:transparent;border:0;color:#4b657d;min-height:33px;padding:6px 13px}
-#studio9 .mode9 button[aria-pressed=true]{background:#123452;color:#fff}
-#studio9 .top9 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
-#studio9 select{width:auto;margin:0;padding:6px;color:#183a58}
-#studio9 button.play9{color:#132e48;background:#ffc555;border-color:#ecaf3b;min-width:112px}
-#studio9 .play9[aria-pressed=true]{background:#154472;border-color:#154472;color:white}
-#studio9 button.enlarge9{padding:9px}
-#stage9,#studio9 .rPlan{border-radius:12px;background:#0a1d32;overflow:hidden;isolation:isolate}
-#stage9{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:3px;aspect-ratio:1100/720}
-#stage9:focus-visible{outline:3px solid #379be2}
-#stage9:active{cursor:grabbing}
-#stage9 svg{pointer-events:none;width:100%;height:100%;display:block}
-#studio9 .tools9{margin:11px 0 4px}
-#studio9 .tools9 button{padding:7px 10px;min-height:36px;color:#215176;font-size:13px}
-#studio9 .tools9 button[aria-pressed=true]{background:#e3f2ff;border-color:#5099cd;color:#004998}
-#studio9 #dPlus,#studio9 #dMinus{font-size:20px;line-height:1;width:36px}
-#studio9 #dExport{margin-left:auto;color:#006954;border-color:#97cabe}
-#studio9 .cam9{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin:4px 1px 2px}
-#studio9 .cam9 label{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:13px;margin:4px 0;color:#44617c}
-#studio9 .cam9 output{font-size:14px}
-#studio9 .cam9 input{grid-column:1/-1;padding:0;margin:5px 0 2px;accent-color:#286792;cursor:pointer}
-#studio9 .sunDock{margin:12px 0}
-#studio9 .sunDock label{margin:0}
-#studio9 .sunDock .shMeasure b{font-variant-numeric:tabular-nums}
-#studio9 .sunDock #shMinute{padding:0}
-#roof .help9{font-size:13px}
-#roof .help9 summary{color:#215176;font-size:14px;justify-content:flex-start;margin-top:9px}
-@media screen and (max-width:780px){
-#roof.layout>.stack{order:-1}
-#roof #shSetup{margin:0 0 10px}
-#roof .rModes{margin:10px 0 5px}
-#studio9{margin-top:8px}
-#studio9 .top9 button,#studio9 select{font-size:13px;padding:6px 9px}
-#studio9 .top9,#studio9 .act9,#studio9 .tools9{gap:5px}
-#studio9 .top9 svg{width:16px;height:16px}
-#studio9 .top9 button.play9{min-width:96px}
-#studio9 .tools9 button{font-size:12px;min-height:36px;padding:6px 8px}
-#studio9 .mode9 button{padding:5px 8px}
-#studio9 select{padding:4px 2px;font-size:14px}
-#studio9 #dExport{margin:0}
-#studio9 .cam9{gap:16px}
-#studio9 .sunDock{padding:8px 10px}
-#studio9 .tools9{margin-top:8px}
-#studio9 .rPlan{margin:0}
-#studio9 .sunTicks button{min-height:27px}
-}
-@media screen and (max-width:435px){
-#studio9 .mode9 button svg{display:none}
-#studio9 .mode9 button{padding:6px 9px}
-#studio9 #dSpeed{font-size:12px;width:63px}
-#studio9 .enlarge9{padding:7px}
-#studio9 .top9 button.play9{min-width:90px;padding:6px}
-}
-@media screen and (max-width:360px){
-#studio9 .top9 button.play9{min-width:0}
-#studio9 .mode9 button{padding:5px 6px}
-#studio9 .top9,.act9{gap:3px}
-#studio9 .top9 .act9{gap:3px}
-}
-@media screen{
-body.wide9{overflow:hidden}
-#roof #studio9.wide9{position:fixed;inset:0;background:#f4f8fc;z-index:9999;overflow:auto;overscroll-behavior:contain;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));margin:0;display:flex;flex-direction:column;align-items:center}
-#studio9.wide9>*{width:min(1160px,100%);flex-shrink:0}
-#studio9.wide9 #stage9,#studio9.wide9 .rPlan{width:min(100%,max(625px,calc((100dvh - 315px)*1.53)));max-width:1450px}
-#studio9.wide9 .cam9{margin:0}
-#studio9.wide9 .top9{margin-bottom:8px}
-#studio9.wide9 .sunDock{margin:5px 0}
-#studio9.wide9 #dWide{background:#123452;color:white}
-}
-@media screen and (orientation:landscape) and (max-height:580px){
-#roof #studio9.wide9{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,34%);grid-template-rows:auto auto 1fr;align-content:start;gap:8px 14px;padding:8px 12px}
-#studio9.wide9 #stage9,#studio9.wide9 .rPlan{grid-column:1;grid-row:1/4;width:100%;align-self:start}
-#studio9.wide9 .top9,#studio9.wide9 .sunDock,#studio9.wide9 #dControls{grid-column:2;align-self:start;margin:0}
-#studio9.wide9 .mode9{display:none}
-#studio9.wide9 .tools9{margin:0}
-#studio9.wide9 #dExport,#studio9.wide9 #dIds{display:none}
-#studio9.wide9 .sunDock .shMeasure{display:none}
-#studio9.wide9 .sunDock label{font-size:12px}
-#studio9.wide9 .sunDock output{font-size:15px}
-}
-@media print{#studio9 .top9,#dControls,#roof .help9,#rHint9{display:none!important}#studio9,#stage9{break-inside:avoid}#stage9{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-</style><section id="roof" class="layout" hidden>
-<aside class="panel"><div class="row"><h2 class="rTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 13 12 4l10 9M5 11v10h14V11M9 21v-7h6v7"/></svg> Mặt mái</h2><button class="link" id="rReset">Đặt lại mái</button></div>
-<button id="shView" class="link roofJump">Xem mô phỏng</button><form id="rForm"><div class="pair" id="rShape"></div><section id="polyPanel">
-<div class="row"><b>Đường biên mái</b><output id="polySize"></output></div>
-<div id="polyTypes"></div>
-<svg id="polyPad" viewBox="0 0 320 254" aria-label="Vẽ và kéo đỉnh mái" role="group"></svg>
-<div id="polyEdges"></div>
-<p id="polyHelp" role="status"></p>
-<div class="polyBtns"><button type="button" id="polyUndo">Lùi 1 bước</button><button type="button" id="polyCancel">Hủy</button><button type="button" id="polyApply">Áp dụng</button></div>
-<small>Khung vẽ theo Rộng X và Dài Y. Đổi khung sẽ co giãn đường biên. Áp dụng sẽ xếp lại pin trên một mặt mái.</small>
-</section>
-<p>Nhập kích thước đo dọc bề mặt mái chữ nhật. Mép chừa áp dụng cho cả bốn cạnh.</p><hr>
-<h2 class="rTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14l3 13H2zM3 10h18M10 4l-1 13m5-13 1 13M12 17v4m-5 0h10"/></svg>Tấm pin</h2>
-<label>Hãng và model<select id="rModel"></select></label><div id="rSpec" class="rOpt"></div>
-<div id="rCustom" hidden><div class="pair" id="rDim"></div><div id="rPower"></div></div>
-<hr><h2 class="rTitle">Lối đi bảo trì</h2>
-<label>Hướng lối đi<select id="rWay"><option value="y">Dọc mái</option><option value="x">Ngang mái</option><option value="off">Không có lối đi</option></select></label>
-<div id="rLane" class="pair"></div><p id="rLaneTip"></p>
-<hr><h2 class="rTitle">Vị trí và hướng mái</h2><label>Địa điểm · UTC+7<select id="shCity"><option value="0">TP.HCM</option><option value="1">Hà Nội</option><option value="2">Đà Nẵng</option><option value="3">Nha Trang</option><option value="4">Cần Thơ</option><option value="5">Phan Rang</option><option value="6">Nhập tọa độ</option></select></label>
-<div class="pair" id="shLocation"></div><div class="pair" id="shAngle"></div>
-<p>Hướng lên là phương vị khi nhìn từ mép dưới lên mép trên bản vẽ, tính từ Bắc theo chiều kim đồng hồ. Mái dốc xuống phía dưới hình.</p>
-<label>Ngày khảo sát<input id="shDate" required type="date" min="2000-01-01" max="2099-12-31" value="2026-06-21"></label>
-<div class="shDateRow"><button type="button" data-day="03-20">20/3</button><button type="button" data-day="06-21">21/6</button><button type="button" data-day="09-23">23/9</button><button type="button" data-day="12-21">21/12</button></div><hr><div class="row"><h2 class="rTitle">Vật cản trên mái</h2><button id="rAdd" type="button" class="link">+ Thêm</button></div>
-<div class="obtools"><label>Loại muốn thêm<select id="obNew"></select></label><button type="button" class="link" id="obClear">Xóa tất cả</button></div><p id="obEmpty">Mái trống · Chọn loại rồi nhấn + Thêm nếu cần.</p><p>Kéo trực tiếp trên mái 3D hoặc nhập X, Y. Bồn và ống dùng bóng hình trụ, chừa chỗ theo khung chữ nhật. Kích thước gợi ý chỉ để minh họa.</p><p>Nhập kích thước vật cản và chiều cao thẳng đứng trên mặt pin. Nhập cao 0 để chỉ chừa chỗ. X đo từ trái, Y đo từ trên.</p>
-<div id="rObstacles"></div></form></aside>
-<div class="stack">
-<div id="rError" hidden class="flag fail" role="alert"></div>
-<div class="stack" id="rOut">
-<div class="rNums" aria-live="polite"><div><span class="sub">Số tấm chọn</span><b id="rN"></b><small id="rFit"></small></div><div><span class="sub">Công suất DC</span><b id="rKW"></b><small id="rMax"></small></div><div><span class="sub">Diện tích pin</span><b id="rSurface"></b><small id="rRatio"></small></div></div>
-<article class="panel"><div class="rHead"><h2>Thiết kế mặt mái</h2><div class="actions"><button id="rSvg">SVG 2D</button><button id="rDxf"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M4 15 10 3l6 12M2 17h16M6 12h8"/></svg>DXF · AutoCAD</button></div></div>
-<div class="rModes">
-<button data-or="portrait"><svg viewBox="0 0 30 26" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="3" y="3" width="10" height="20" rx="1"/><rect x="17" y="3" width="10" height="20" rx="1"/></svg><span>Đặt dọc<b id="rPor"></b></span></button>
-<button data-or="landscape"><svg viewBox="0 0 30 26" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="4" y="2" width="22" height="9" rx="1"/><rect x="4" y="15" width="22" height="9" rx="1"/></svg><span>Đặt ngang<b id="rLan"></b></span></button>
-<button data-or="auto"><svg viewBox="0 0 30 26" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="2" y="3" width="9" height="20" rx="1"/><rect x="15" y="3" width="13" height="8" rx="1"/><rect x="15" y="15" width="13" height="8" rx="1"/></svg><span>Tự phối<b id="rMix"></b></span></button>
-</div>
-<button id="shSetup" class="link roofJump">Chỉnh thông số mái</button><section id="studio9" aria-label="Mô phỏng mặt mái">
-<div class="top9">
-<div class="mode9" role="group" aria-label="Kiểu hiển thị">
-<button id="d3View" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5M3 7l9 5"/></svg>3D</button>
-<button id="d2View" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM12 3v18M3 12h18"/></svg>2D</button>
-</div>
-<div class="act9">
-<button id="dPlay" class="play9" aria-pressed="false">▶ Phát bóng</button>
-<select id="dSpeed" aria-label="Tốc độ mô phỏng bóng" title="Tốc độ thời gian"><option value="15">Chậm</option><option value="45" selected>Vừa</option><option value="90">Nhanh</option></select>
-<button id="dWide" class="enlarge9" aria-pressed="false" aria-label="Mở rộng khung nhìn" title="Mở rộng khung nhìn"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-</div></div>
-<div id="stage9" tabindex="0" role="group" aria-label="Mái 3D. Dùng phím mũi tên để xoay, dấu cộng hoặc trừ để thu phóng, Home để đặt lại."></div>
-<div id="rCanvas" class="rPlan" hidden></div>
-<div id="dControls">
-<div class="tools9">
-<button id="dSpin" aria-pressed="false">↻ Xoay 360°</button>
-<button id="dIds" aria-pressed="false">Số tấm</button>
-<button id="dMinus" aria-label="Thu nhỏ" title="Thu nhỏ">−</button>
-<button id="dPlus" aria-label="Phóng to" title="Phóng to">+</button>
-<button id="dHome" title="Đưa về góc nhìn mặc định">Đặt lại góc</button>
-<button id="dExport" title="Tải hình SVG ở góc nhìn hiện tại">Tải ảnh 3D</button>
-</div>
-<div class="cam9">
-<label for="dYaw">Xoay <output id="dYawVal">30°</output><input type="range" min="0" max="359" value="30" id="dYaw"></label>
-<label for="dPitch">Góc nhìn <output id="dPitchVal">38°</output><input type="range" min="10" max="89" value="38" id="dPitch"></label>
-</div></div>
-<div class="sunDock">
-<div class="row"><label for="shMinute">Giờ Việt Nam &nbsp;<output id="shClock"></output></label><button id="shToggle" class="shOn" aria-pressed="true">Ẩn bóng đổ</button></div>
-<input id="shMinute" type="range" min="0" max="1439" step="1" value="480">
-<div class="sunTicks"><button data-minute="0">0h</button><button data-minute="360">6h</button><button data-minute="720">12h</button><button data-minute="1080">18h</button><button data-minute="1439">23h59</button></div>
-<div class="shMeasure" aria-live="polite"><div>Góc cao<b id="shEl"></b></div><div>Tấm bị che<b id="shHit"></b></div><div>Diện tích bị che<b id="shPct"></b></div></div>
-</div></section>
-<div class="rKey"><span id="shLegend"><i style="--chip:#493a74"></i>Bóng đổ · viền vàng trên tấm bị che</span><span><i style="--chip:#2476c3"></i>Tấm pin</span><span><i style="--chip:#ecb343"></i>Lối đi</span><span><i style="--chip:#f27253"></i>Vật cản</span><span><i style="--chip:#91aabe"></i>Mép chừa</span></div>
-<p id="rHint9">Kéo để xoay, chụm hoặc tách hai ngón để thu phóng. Kéo vật cản để di chuyển. Đổi vị trí sẽ xếp lại các tấm. Chọn tấm ở <b>2D</b>.</p>
-<details class="help9"><summary>Điều khiển và cách đọc mô hình</summary>
-<p><b>Phát bóng</b> chạy từ giờ đang chọn đến 19h rồi lặp lại từ 5h. Nếu đang ngoài khoảng này, đồng hồ bắt đầu từ 5h. Chậm, Vừa và Nhanh tương ứng 15, 45 và 90 phút mô phỏng mỗi giây. Tua bằng thanh giờ để tạm dừng. Bật <b>Xoay 360°</b> để quan sát cùng lúc.</p>
-<p>Trong 3D, kéo ngang để xoay quanh mái và kéo lên để nhìn từ trên cao. Phím mũi tên và dấu +, − cũng điều khiển góc nhìn. Khi phóng to, kéo bằng hai ngón hoặc giữ Shift và kéo chuột để dịch hình. Bấm Home để đặt lại góc. Bấm Esc để thu gọn.</p>
-<p>Mũi tên đỏ chỉ Bắc. Chấm vàng chỉ phương vị Mặt Trời. Góc cạnh đồng hồ là độ cao Mặt Trời so với chân trời. Giờ địa phương dùng UTC+7. Góc nhìn được giới hạn để luôn thấy mặt trên của mái. Đổi góc nhìn không làm thay đổi hướng mái hay kết quả tính.</p>
-<p>Mô hình dùng phép chiếu song song. Chiều cao vật cản đo thẳng đứng từ mặt pin. Khe tế bào, độ dày viền mái, lưới nền và màu ánh sáng chỉ để minh họa. Tấm và bóng nằm trên một mặt phẳng. Hình 3D dùng để xem bố trí sơ bộ. Xem bảng diện tích bị che để đối chiếu các tấm khuất sau vật cản.</p></details>
-<p id="rHint" hidden>Kéo vùng cam để di chuyển. Chạm từng tấm để bỏ hoặc đặt lại. Khi đổi hình học hay hướng xếp, ứng dụng sẽ xếp lại toàn bộ.</p>
-<div class="rInfo"><div><b id="rModeInfo"></b><p id="rApplyNote"></p></div><button class="link" id="rTarget">Theo số tấm MPPT</button><button class="link" id="rRestore">Chọn lại tất cả</button><button class="primary" id="rApply">Chuyển sang MPPT</button></div></article>
-<article class="panel shDay"><div class="rHead"><h2>Bóng trên dàn pin</h2><button id="shCsv">Tải CSV · 30 phút</button></div>
-<p id="shTrace"></p>
-<div class="shBarActions"><b>Diện tích bị che</b><span class="sub" id="shScale"></span></div>
-<div id="shBand" class="shBand" aria-label="Diện tích che theo thời gian"></div><div class="shCaption"><span>05:00</span><span>08:30</span><span>12:00</span><span>15:30</span><span>19:00</span></div>
-<p id="shPeak" class="shScore"></p><p>Chọn cột để xem bóng mỗi 30 phút. Màu xám là thời điểm không có nắng trực tiếp lên mặt mái. Vạch xanh thấp nhất biểu thị 0%.</p>
-<div class="shBarActions"><button class="primary" id="shBest">Ưu tiên vị trí ít bóng</button><button class="link" id="shExport">Tải hình có bóng</button></div>
-<p id="shHow"></p><p id="shDelta" hidden></p>
-<details id="shPanelInfo"><summary id="shPanelHead">Chi tiết từng tấm bị che</summary>
-<div class="shDetail"><table class="shTable"><thead><tr><th>Tấm số</th><th>Diện tích che</th><th>% của tấm</th></tr></thead><tbody id="shPerPanel"></tbody></table></div></details>
-<details><summary>So sánh hướng xếp tại giờ đang xem</summary><table class="shTable"><thead><tr><th>Bố trí</th><th>Số tấm</th><th>Bị che</th><th>% diện tích</th></tr></thead><tbody id="shCompare"></tbody></table><p>So sánh khi lấp đầy từng phương án, trước khi bỏ tấm thủ công.</p></details>
-<details><summary>Cách tính và giới hạn</summary>
-<p>Phương vị Mặt Trời tính theo chiều kim đồng hồ từ Bắc, góc cao tính từ đường chân trời. Tọa độ các thành phố chỉ gần đúng. Thời gian dùng UTC+7, kể cả khi nhập tọa độ riêng. <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">Công thức vị trí Mặt Trời của NOAA</a>.</p>
-<p>Vật cản là khối đứng đặc, chiều cao đo thẳng đứng từ mặt pin. Mặt pin và mái đồng phẳng. Mái ngang có độ dài bóng bằng chiều cao chia tan(góc cao). Với mái nghiêng, phần mềm chiếu theo tia nắng lên mặt mái. Nếu đã cộng khoảng chừa vào vùng cản, bóng sẽ được tính trên cả khoảng chừa.</p>
-<p>Tỷ lệ che = diện tích bóng trên các tấm đã chọn / diện tích các tấm đó. Phần giao nhau giữa nhiều bóng chỉ tính một lần. Giờ không có nắng trực tiếp hoặc không có tấm sẽ hiện dấu gạch ngang. Chưa tính mây, bóng từ công trình bên ngoài, ánh sáng tán xạ, diode bypass và đặc tính điện của chuỗi. Kết quả không được trừ thẳng vào sản lượng điện.</p></details></article><article class="panel"><div class="row"><h2>Diện tích mặt mái</h2><span class="rBrand" id="rName"></span></div><div id="rAreaDetails"></div>
-<p id="rCaution" class="flag warn" hidden></p></article>
-<details class="panel"><summary>Cách xếp tấm và giới hạn của bản vẽ</summary>
-<p>Ứng dụng xếp tấm song song với mặt mái. Kích thước mái tính theo mét, tấm pin và khe hở tính theo milimét. Cạnh dài đặt dọc theo Y hoặc nằm ngang theo X. Vùng vật cản và lối đi được trừ phần giao nhau đúng một lần.</p>
-<p>Phần mềm thử xếp theo hàng và theo cột, có thể xen kẽ các hàng ngang và dọc ở chế độ Tự phối. Số tấm tối đa hiển thị là kết quả tốt nhất trong các cách xếp đã thử. Công suất DC = số tấm đã chọn × Wp / 1.000.</p>
-<p>DXF dùng đơn vị mm, gốc ở góc dưới bên trái. Các lớp ROOF, SETBACK, AISLE, OBSTACLE và MODULE chứa đường bao. Bản SVG có chú thích và số thứ tự tấm.</p>
-<p>Đây là mặt bằng sơ bộ. Kích thước mẫu không phải quy định thi công. Chưa tính tải trọng, gió, ảnh hưởng bóng lên điện năng, độ nghiêng giá đỡ, vị trí kẹp và yêu cầu tiếp cận tại công trình. Kiểm tra lại chuỗi, giới hạn điện và kết cấu trước khi sử dụng thực tế.</p></details>
-</div></div></section><style>
-#equipment .eqgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}#equipment .panel{min-width:0}#equipment .row{flex-wrap:wrap}#equipment .eqHead{border-radius:13px;background:linear-gradient(120deg,#112c4c,#1a548c);display:flex;align-items:center;justify-content:space-between;color:white;padding:18px 20px;min-height:125px;gap:6px}#equipment .eqHead.teal{background:linear-gradient(110deg,#0d3045,#116963)}.eqHead small{color:#d4eeff}.eqHead h2{font-size:23px}.eqHead svg{width:100px;flex:none}.eqHead span{color:#ffcf72;font-weight:650;display:block}.eqInputs{display:grid;grid-template-columns:1fr 1.65fr;gap:12px;margin:0 0 12px}.eqInputs label{min-width:0}.eqInputs select,#equipment input{display:block;width:100%;min-width:0;border:1px solid #cedbe9;background:#f6f9fd;border-radius:8px;padding:10px;margin-top:5px;font-size:16px}#equipment .line b{font-size:15px}#equipment p{margin:9px 0}#equipment a{font-size:14px;font-weight:600}#equipment .switcher{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#equipment .switcher button{padding:8px 12px;background:#eef6ff;color:#135591}#equipment .eqBase{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}#equipment .eqBase .actions{flex-wrap:wrap}#eqApplied{margin:0 0 15px}#eqApplied p{margin:6px 0}#eqApplied b{overflow-wrap:anywhere}#eqApplied .row{flex-wrap:wrap}#equipment .eqGuide{font-size:14px;color:#415774}.eqLabel{background:#fff2d7;color:#80430c;padding:10px 12px;border-radius:8px;font-size:14px}#equipment .eqPick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0 0}
-@media(max-width:820px){#equipment .eqgrid,#equipment .eqBase{grid-template-columns:1fr}.eqHead svg{width:80px}#equipment .panel{padding:14px}.eqInputs{grid-template-columns:1fr}.eqInputs label{margin-top:7px}.switch{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.switch button{font-size:13px;padding:8px 4px}#equipment .eqHead{padding:14px}.eqHead h2{font-size:20px}}
-@media print{#equipment .eqgrid{grid-template-columns:1fr 1fr}#equipment button,#equipment .switcher{display:none}.switch{display:none!important}}
-</style>
-<section id="equipment" hidden>
-<div class="panel"><div class="row"><h2>Thư viện thiết bị</h2><span class="sub">14 tấm pin · 15 inverter · 4 hãng</span></div>
-<p>Chọn thiết bị để xem thông số. Chỉ khi bấm áp dụng, cấu hình PV mới thay đổi.</p>
-<div class="switcher"><button id="eqDemo">LONGi 620 W + SolaX 6 kVA</button><button id="eqDemo2">Trina 450 W + Huawei 5 kW</button><button id="eqList">Tải danh mục CSV</button></div></div>
-<div class="eqgrid"><article class="panel"><div class="eqHead"><div><small>TẤM PIN · STC</small><h2 id="eqPName"></h2><span id="eqPWatts"></span></div><svg viewBox="0 0 110 92" aria-hidden="true"><circle cx="81" cy="22" r="18" fill="#ffc45f"/><path d="M46 55v27m-20 0h44" stroke="#b1c9dd" stroke-width="5"/><g transform="translate(28 21) skewX(-20)" stroke="#d5eaff"><rect width="77" height="49" fill="#2266ae" stroke-width="3"/><path d="M0 12H77M0 24H77M0 36H77M15 0V49M30 0V49M46 0V49M61 0V49"/></g></svg></div>
-<div class="eqInputs"><label>Hãng<select id="pBrand"></select></label><label>Mã tấm pin<select id="pModel"></select></label></div>
-<div id="pParams"></div><p id="pDetail"></p>
-<div class="eqPick"><a id="pSheet" target="_blank" rel="noopener">Tài liệu tấm pin</a><button id="rPickModel">Thử trên mái</button><button id="pApply">Chỉ áp dụng tấm pin</button></div></article>
-<article class="panel"><div class="eqHead teal"><div><small>INVERTER · MỘT PHA</small><h2 id="eqIName"></h2><span id="eqIWatts"></span></div><svg viewBox="0 0 110 92" aria-hidden="true"><path d="M38 67v20m11-20v20m20-20v20" stroke="#b0d8de" stroke-width="5"/><rect x="20" y="6" width="70" height="67" rx="11" fill="#daf2f1"/><rect x="25" y="6" width="65" height="60" rx="9" fill="white"/><rect x="36" y="27" width="43" height="18" rx="5" fill="#193850"/><path d="M41 36q4-10 9 0t9 0" stroke="#5ee9c8" stroke-width="2" fill="none"/><circle cx="71" cy="36" r="3" fill="#66efca"/></svg></div>
-<div class="eqInputs"><label>Hãng<select id="iBrand"></select></label><label>Mã inverter<select id="iModel"></select></label></div>
-<div id="iParams"></div><p id="iDetail"></p>
-<div class="eqPick"><a id="iSheet" target="_blank" rel="noopener">Tài liệu inverter</a><button id="iApply">Chỉ áp dụng inverter</button></div></article></div>
-<div class="panel"><div class="eqBase"><div><h2 id="eqPreview"></h2><p id="eqDesc"></p></div><button class="primary" id="bothApply">Áp dụng cả hai vào MPPT</button></div>
-<div class="flag" id="eqWarn"></div><p class="eqGuide">Kiểm tra nhanh theo một chuỗi tại STC và tổng Wp. Bấm áp dụng để kiểm tra từng MPPT theo nhiệt độ, cách chia chuỗi và hệ số Isc hiện tại. Inverter trong thư viện không tự thay đổi thông số dự phòng của Battery Lab.</p>
-<div class="eqLabel">βVmp không có trong hai bảng thông số tấm pin. Khi áp dụng, phần mềm giữ hệ số người dùng nhập. Xác minh với hãng trước khi dùng kết quả ngoài bài tập.</div></div></section><style>
-@media(max-width:690px){.switch{display:grid;grid-template-columns:1fr 1fr}.switch button{font-size:14px;padding:9px}}
-#bat .panel{min-width:0}#bat .row{flex-wrap:wrap}#bat select{display:block;border:1px solid #ccdbe8;border-radius:8px;background:white;width:100%;padding:10px;margin-top:6px}#bat .entry{padding:8px}#bat .entry input{min-width:0}#bat p{margin-top:9px}#bat .pair{gap:10px}#bat .pair label{min-width:0}#bat .metric{overflow-wrap:anywhere}#bat .metric b{font-size:clamp(19px,2vw,26px)}
-#bHero{background:linear-gradient(115deg,#0c2947,#135165);color:white;border-radius:16px;padding:22px;display:grid;grid-template-columns:1fr 32%;gap:14px;align-items:center}#bHero small,#bHero p{color:#d0e8f2}#bTime{display:block;font-size:clamp(28px,3.4vw,46px);letter-spacing:-1px;font-weight:700}#packB{padding:5px;border-radius:10px;border:3px solid #bbefe7;position:relative;margin-right:9px}#packB:after{content:'';background:#bbefe7;position:absolute;right:-10px;top:31%;height:38%;width:6px;border-radius:0 4px 4px 0}#bCells{display:flex;gap:3px;height:clamp(36px,5vw,62px)}#bCells i{flex:1;border-radius:2px;background:#ffffff26}#bat .bMini{text-align:center;display:block;margin-top:6px}
-#bPlot{width:100%;display:block;margin-top:12px}#bat .keyB{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;color:#405873;font-size:14px}.keyB span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--tone);margin-right:6px}#bat table{width:100%;font-size:14px;border-collapse:collapse}#bat th,#bat td{text-align:right;padding:11px 4px;border-bottom:1px solid #d9e6ee}#bat th:first-child,#bat td:first-child{text-align:left}#bat tr.cur{background:#e3f4f2}#bat .tableline{grid-template-columns:1fr 1.4fr}#bat .tableline b{overflow-wrap:anywhere}#bReport{display:grid;gap:8px}#bat hr{margin:17px 0 10px}#bat summary{margin-top:8px}#bat .guide{margin-top:7px}#bat .guide button{padding:6px 9px}#bat input[type=range]{accent-color:#00796e}#bat output{color:#006a60}
-@media(max-width:520px){#bHero{padding:15px;grid-template-columns:1fr 30%;gap:8px}#bTime{font-size:25px}#bCells{gap:1px}#bat th,#bat td{padding:9px 2px;font-size:12px}#bat .metric b{font-size:17px}#bat .metric p{margin-top:0}#bat .panel{padding:13px}#bat .tableline{grid-template-columns:1fr 1fr}#bPlot{min-height:160px}}
-@media print{#bCursor,#bat button,#bAt{display:none}#bHero,#bat article{break-inside:avoid}#bat .panel{padding:10px}}
-</style>
-<section id="bat" class="layout" hidden>
-<aside class="panel"><div class="row"><h2>Điện dự phòng</h2><button class="link" id="bReset">Đặt lại pin</button></div>
-<form id="bForm"><div id="bLoads" class="pair"></div>
-<div class="guide"><button type="button" data-load="300">300 W</button><button type="button" data-load="800">800 W</button><button type="button" data-load="1500">1.500 W</button></div>
-<p>Tải AC liên tục trong thời gian mất điện. Giả định không có điện mặt trời hỗ trợ.</p>
-<hr><h2>Bộ lưu trữ</h2>
-<label>Mẫu giả định<select id="bChem"><option>LiFePO₄</option><option>Lithium-ion NMC</option><option>Ắc quy chì</option></select></label>
-<div id="bPack" class="pair"></div>
-<label for="bSoc" class="row">SOC ban đầu <output id="bSocVal"></output></label><input id="bSoc" type="range" min="0" max="100" value="90">
-<div id="bBasic" class="pair"></div>
-<p id="bFloor"></p>
-<hr><h2>Giới hạn công suất</h2><div id="bPower"></div>
-<p>Công suất sạc là phần AC còn dành cho pin sau khi cấp tải, đã tính giới hạn bộ sạc.</p>
-<details id="bMore"><summary>Hiệu suất giả định</summary><div id="bEta" class="pair"></div><p>Hiệu suất xả tính từ pin đến tải AC. Hiệu suất sạc tính từ nguồn AC vào pin.</p></details>
-</form>
-<p>Đổi mẫu sẽ nạp lại DoD và hiệu suất. Các giá trị khác giữ nguyên để so sánh cùng dung lượng.</p><p id="bSaved" role="status"></p></aside>
-<div class="stack"><div hidden id="bInvalid" class="flag fail" role="alert"></div><div id="bResult" class="stack">
-<div id="bHero"><div><small>Thời gian cấp đủ tải liên tục</small><strong id="bTime"></strong><p id="bSummary"></p></div><div><div id="packB"><div id="bCells"></div></div><small id="bPercent" class="bMini"></small></div></div>
-<div class="metrics"><div class="panel metric"><p>Dung lượng</p><b id="bEnergy"></b><small id="bAh"></small></div><div class="panel metric"><p>Điện AC khả dụng</p><b id="bAvailable"></b><small>Sau hao hụt xả</small></div><div class="panel metric"><p>Số bộ tối thiểu</p><b id="bCount"></b><small id="bTotal"></small></div></div>
-<div id="bReport" aria-live="polite"></div>
-<article class="panel"><div class="row"><h2>Chu kỳ xả và sạc lại</h2><button class="link" id="bCsv">Tải CSV</button></div>
-<div class="keyB"><span style="--tone:#2374c9">Xả pin</span><span style="--tone:#dc8410">Thiếu điện</span><span style="--tone:#008573">Sạc lại</span></div>
-<svg id="bPlot" viewBox="0 0 600 210" role="img" aria-label="Trạng thái sạc theo thời gian từ lúc mất điện"></svg>
-<label id="bAt" for="bCursor" class="row">Xem theo thời gian <output id="bRead"></output></label><input id="bCursor" type="range" min="0" max="1000" value="0">
-<div class="details" id="bPoint"></div><p id="bEnd"></p></article>
-<article class="panel"><h2>So sánh công nghệ</h2><p>Cùng kWh danh định, SOC đầu và tải. Dòng đang chọn dùng thông số bạn đã chỉnh. Các dòng khác dùng giả định mẫu.</p>
-<table><thead><tr><th>Loại pin</th><th>DoD</th><th>η chu kỳ</th><th>Giờ cấp đủ</th><th>Số bộ¹</th></tr></thead><tbody id="bCompare"></tbody></table>
-<p>¹ Số bộ xét cả năng lượng và công suất xả, giả định công suất các bộ cộng được. Dấu — khi cấu hình không thể cấp đủ tải. Các mẫu chỉ minh họa, không đại diện mọi sản phẩm.</p></article>
-<article class="panel"><h2>Kiểm tra phép tính</h2><div id="bCalc"></div>
-<p>Ah quy đổi tại điện áp danh định một bộ. DoD là độ sâu xả cho phép, SOC là phần trăm điện còn lại. SOC sàn = 100% − DoD. Không nhân DoD lần nữa khi đã trừ SOC sàn.</p>
-<details><summary>Công thức và phạm vi áp dụng</summary><p>E₁ = V × Ah / 1.000. Với f = max(0, SOC đầu − SOC sàn) / 100, điện AC dùng được = E₁ × số bộ × f × η xả. Thời gian lý thuyết = điện AC dùng được / tải kW.</p>
-<p>Số bộ theo năng lượng = làm tròn lên [tải kW × giờ / (E₁ × f × η xả)]. Số bộ theo công suất = làm tròn lên [tải kW / (kW xả DC mỗi bộ × η xả)]. Lấy số lớn hơn nếu inverter đủ công suất. Thời gian sạc lại SOC ban đầu = điện đã rút khỏi pin / (công suất sạc AC × η sạc).</p>
-<p>Mô hình công suất không đổi, ngắt toàn bộ tải khi quá công suất. Không xét dòng khởi động, suy giảm, nhiệt độ, tự tiêu thụ, đặc tính xả của ắc quy chì hay sạc giảm dòng. Bảng so sánh giữ nguyên giới hạn công suất từng bộ. Chưa xác nhận tương thích điện áp, BMS hoặc giới hạn ghép bộ. Không dùng để quyết định đấu nối.</p>
-<p>Battery Lab mô phỏng một lần mất điện độc lập. Mục sản lượng năm vẫn tính hệ không lưu trữ.</p></details></article>
-</div></div></section>
-<style>
-.switch{flex-wrap:wrap}.switch button{font-size:14px}#wire select{display:block;max-width:100%;width:100%;border:1px solid #cedce9;border-radius:8px;background:white;padding:10px;font-size:16px;margin:5px 0}#wire .row{flex-wrap:wrap}#wire .panel{min-width:0}
-#wire .entry{background:white}#wire .banner{background:linear-gradient(120deg,#112b49,#15518c);position:relative;overflow:hidden}#wire .banner strong{font-size:34px;color:#fff}#wire .banner small{color:#cbe8ff}#wire .banner p{color:white}#wire .metric{min-width:0;overflow-wrap:anywhere}
-#wire .scale{height:12px;border-radius:5px;background:#ffffff38;position:relative;margin:18px 0 8px}#fillW{height:100%;background:#6ee5ca;border-radius:5px}#markW{position:absolute;top:-5px;height:22px;border-left:3px solid white}
-#wire table{width:100%;font-size:14px;border-collapse:collapse;margin:12px 0}#wire td,#wire th{padding:10px 5px;text-align:right;border-bottom:1px solid #dae4ee}#wire th:first-child,#wire td:first-child{text-align:left}#wire th{color:#495f79}#wire tr.chosen{background:#e6f3ff}#wire p{margin-top:9px}.material{display:flex;gap:6px}#wire button[aria-pressed=true]{background:#15518c;color:white}#wire .subtle{margin:12px 0;color:#48647c;font-size:14px}.choice{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.choice button{padding:8px 12px}.choice .active{background:#16569b;color:white}#wire .flag{margin:12px 0}#wire .entry input{width:100%}#wire .line{overflow-wrap:anywhere}#wire .line b{font-size:14px}
-@media(max-width:580px){.switch{width:100%;flex-wrap:nowrap}.switch button{font-size:13px;line-height:1.4;padding:7px 3px;flex:1}.switch button:last-child{flex:.9}#wire .metric b{font-size:17px}#wire td,#wire th{padding:8px 3px;font-size:13px}#wire .line b{text-align:left}}
-@media print{#wire .choice,#wire button{display:none}#wire .panel{break-inside:avoid}#wire .banner strong{font-size:25px}}
-</style><section id="wire" class="layout" hidden>
-<div class="panel"><div class="row"><h2>Thông số tuyến dây</h2><button id="wReset" class="link">Đặt lại dây</button></div>
-<label>Loại mạch<select id="wMode"><option value="dc">DC · một chiều</option><option value="one">AC · một pha</option><option value="three">AC · ba pha cân bằng</option></select></label>
-<div id="wImport"></div><p id="origin" aria-live="polite"></p>
-<form id="wireForm"><div id="wTop"></div><div id="wAC" class="pair"></div>
-<div class="pair" id="wPair"></div>
-<label>Vật liệu dây dẫn<select id="wMetal"><option value="cu">Đồng (Cu)</option><option value="al">Nhôm (Al)</option></select></label>
-<label>Tiết diện đang xét (mm²)<select id="wSize"></select></label>
-<div id="wLimit"></div></form>
-<p>Chiều dài tính từ đầu đến cuối tuyến, không nhân đôi. Ngưỡng sụt áp do bạn đặt để khảo sát.</p>
-<hr><button id="wSave">Lưu cấu hình dây</button><p id="saveNote" role="status"></p></div>
-<div class="stack"><div class="flag fail" id="wErr" hidden role="alert"></div><div id="wOut" class="stack">
-<div class="banner"><small id="wTitle"></small><strong id="wDrop"></strong><p id="wVolt"></p><div class="scale"><div id="fillW"></div><i id="markW"></i></div><div class="row"><small>0%</small><small id="wTarget"></small><small id="maxW"></small></div></div>
-<div class="metrics"><div class="panel metric"><p>Dòng điện</p><b id="wAmp"></b><small>A · mỗi dây</small></div><div class="panel metric"><p>Tổn thất nhiệt</p><b id="wLoss"></b><small>W · toàn tuyến</small></div><div class="panel metric"><p>Cỡ theo sụt áp</p><b id="wMin"></b><small>mm² · trong danh sách</small></div></div>
-<article class="panel"><h2>So sánh đồng và nhôm</h2><div id="wStatus" class="flag" role="status"></div>
-<table><thead><tr><th>Vật liệu</th><th>ΔU (%)</th><th>Mất (W)</th><th>Cỡ¹ (mm²)</th></tr></thead><tbody id="wTable"></tbody></table>
-<p>¹ Cỡ nhỏ nhất thỏa mục tiêu sụt áp trong danh sách. Hai cột giữa dùng cùng tiết diện đang xét.</p>
-<div class="choice" id="wChoices"></div>
-<p><b>Chỉ dùng để học.</b> Chưa kiểm tra khả năng tải dòng, cách lắp đặt, nhiệt độ, bó cáp, ngắn mạch, bảo vệ hay đầu nối phù hợp với nhôm. Không chọn dây thi công chỉ từ kết quả này.</p></article>
-<article class="panel"><div class="row"><h2>Phép tính từng bước</h2><button class="link" id="wCsv">Tải CSV</button></div><div id="wSteps"></div><p id="wExplain"></p></article>
-</div>
-<details class="panel"><summary>Giả định và tài liệu tham khảo</summary>
-<p>P là công suất tác dụng truyền qua tuyến. U là điện áp DC, điện áp một pha hoặc điện áp dây–dây của hệ ba pha cân bằng. Dùng tải hình sin có cosφ trễ. X là điện kháng mỗi dây theo km, bỏ qua ở DC.</p>
-<p>Dùng điện trở quy ước R = 23,7/S cho đồng và 37,6/S cho nhôm (Ω/km), S tính bằng mm². X mặc định 0,08 Ω/km chỉ là giả định AC. Dữ liệu thực có thể khác theo loại cáp và nhiệt độ.</p>
-<p>Với nguồn PV phát lên lưới, có thể xuất hiện tăng áp ở đầu inverter. Công cụ này chỉ tính độ lớn chênh áp xấp xỉ theo mô hình tải, không mô phỏng điện áp lưới. Tổn thất tại một điểm làm việc chưa được trừ vào sản lượng năm.</p>
-<p><a href="https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions" target="_blank" rel="noopener">Schneider Electric · Công thức sụt áp</a></p></details>
-</div></section><div id="designer" class="layout">
-<aside class="panel"><div class="row"><h2>Cấu hình PV</h2><button class="link" id="clearPV">Đặt lại PV</button></div>
-<p>Chọn mã ở mục Thiết bị hoặc nhập tay theo tài liệu hãng.</p>
-<form id="pvform"><div class="pair" id="systemPV"></div><hr><h2>Tấm pin tại STC</h2><div class="pair" id="modulePV"></div>
-<hr><h2>Nhiệt độ tế bào</h2><div class="pair" id="tempPV"></div><p style="margin-top:10px">Nhập nhiệt độ cell, không dùng nhiệt độ không khí thay cho nhiệt độ cell nóng nhất.</p>
-<hr><h2>Inverter</h2><div class="pair" id="inverterPV"></div><p style="margin-top:10px">Các MPPT giả định có cùng giới hạn. Dòng điện giới hạn tính cho mỗi MPPT.</p></form>
-</aside>
-<div class="stack">
-<div class="panel" id="eqApplied"><div class="row"><h2>Thông số khớp với</h2><button class="link" id="eqBack">Chọn thiết bị</button></div><b id="eqActiveP"></b> · <b id="eqActiveI"></b><p id="eqInfo"></p><div id="eqOver" class="flag warn" hidden></div></div>
-<div id="badpv" class="flag fail" hidden role="alert"></div>
-<div class="banner" id="summaryPV" aria-live="polite"></div>
-<div class="panel"><div class="row"><h2>Phân bổ chuỗi</h2><button class="primary" id="pick">Tự chia chuỗi</button></div>
-<p>Mỗi MPPT nhận các chuỗi cùng số tấm. Đặt số chuỗi bằng 0 để bỏ trống MPPT.</p>
-<div id="tracks"></div><div id="match" role="status"></div><div id="suggest"></div>
-</div>
-<div id="analysisPV" class="stack"></div>
-<details class="panel" id="explain"><summary>Đọc công thức và thông số</summary>
-<p><b>STC</b> là điều kiện thử chuẩn. Voc là điện áp hở mạch, Isc là dòng ngắn mạch. Vmp và Imp là điện áp và dòng tại điểm công suất cực đại. MPPT là bộ dò điểm công suất cực đại của inverter.</p>
-<p><b>Điện áp theo nhiệt độ</b><br>V(T) = V tại STC × [1 + β/100 × (T − 25)]. Dùng riêng βVoc và βVmp theo %/°C. Không dùng hệ số nhiệt công suất thay cho βVmp. Mô hình tuyến tính này giả định hệ số âm hoặc bằng 0 và bỏ qua thay đổi bức xạ.</p>
-<p><b>Nối tiếp S tấm</b><br>Điện áp chuỗi = S × điện áp một tấm. Cận dưới S = làm tròn lên (MPPT min / Vmp nóng). Cận trên S = làm tròn xuống giá trị nhỏ hơn giữa DC max / Voc lạnh và MPPT max / Vmp lạnh.</p>
-<p><b>Song song P chuỗi</b><br>Imp tổng = P × Imp. Isc tổng tại STC = P × Isc. Dòng kiểm tra = Isc tổng × k. Hệ số k để khảo sát dự phòng theo giả định của bạn, mặc định 1 chỉ so sánh tại STC. Cần đối chiếu điều kiện bức xạ, nhiệt độ, pin hai mặt và hướng dẫn hãng khi chọn k.</p>
-<p><b>Giới hạn</b><br>Vượt dòng làm việc có thể gây giới hạn công suất. Vượt Voc tối đa hoặc Isc cho phép là cảnh báo riêng. Chưa kiểm tra điện áp khởi động, công suất DC tối đa, giới hạn từng đầu cắm, dung sai, bảo vệ hoặc dây dẫn. Tỷ lệ DC/AC chỉ để tham khảo. Sơ đồ nguyên lý phục vụ học tập, không dùng làm bản vẽ thi công.</p>
-<p>Đọc thêm <a href="https://www.pvsyst.com/help/project-design/grid-connected-system-definition/array-voltage-sizing-according-to-inverter.html" target="_blank" rel="noopener">PVsyst · Giới hạn điện áp chuỗi</a> và <a href="https://manuals.sma.de/SBSExx-US-50/en-US/12406857099.html" target="_blank" rel="noopener">SMA · Yêu cầu đầu vào theo mẫu máy</a>.</p></details>
-</div></div><div id="oldPV" hidden><style>
-#sunLab{margin-bottom:18px}#sunLab .row{flex-wrap:wrap}#sunLab select,#sunLab input{color:#102d50;width:100%;min-width:0;font-size:16px;background:#f6f9fc;border-radius:8px;border:1px solid #cfdde9;padding:9px;margin-top:4px}#sunLab label{min-width:0;margin:0}#sunLab .locgrid{display:grid;grid-template-columns:1.6fr repeat(5,1fr);gap:12px;margin:16px 0}#sunLab p{margin-top:8px}#sunLab .srcline{background:#eaf4ff;border-radius:10px;padding:12px 15px;margin-top:14px;overflow-wrap:anywhere}#sunLab summary{padding-top:10px;font-size:15px}#sunLab .actions{flex-wrap:wrap;justify-content:flex-start;margin-top:10px}#sunLab button:disabled{opacity:.55}#solarBadge{font-size:14px;color:#126b60;font-weight:700}#solarMsg{font-weight:600}#solarMsg.err{color:#9c241b}#solarTable{border-collapse:collapse;width:100%;font-size:14px;margin-top:14px}#solarTable td,#solarTable th{text-align:right;padding:6px 4px;border-bottom:1px solid #d6e3ee}#solarTable td:first-child,#solarTable th:first-child{text-align:left}#solarTable th{background:#eff6ff}#sunLab a{font-size:14px}#sunLab .modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}#sunLab .modes button[aria-pressed=true]{background:#15518c;color:white;border-color:#15518c}#solarNet{padding:8px 0}#sunLab .sStat{display:flex;gap:12px;flex-wrap:wrap;align-items:center}#sunLab .sStat b{font-size:22px;letter-spacing:-.5px}
-@media(max-width:940px){#sunLab .locgrid{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){#sunLab .locgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#sunLab .modes button{padding:8px;font-size:13px}#solarTable{font-size:12px}#sunLab .sStat{gap:5px}#sunLab .sStat b{font-size:18px}}@media print{#solarNet,#sunLab .modes,#solarMsg,#sunLab button{display:none}#sunLab{break-inside:avoid}}
-</style>
-<section class="panel" id="sunLab">
-<div class="row"><h2>Bức xạ mặt trời</h2><span id="solarBadge"></span></div>
-<div class="modes"><button id="citySolar">TP.HCM ngoại tuyến</button><button id="onlineSolar" aria-expanded="false">Tra theo vị trí</button><button id="handSolar">Nhập PSH</button><button id="storedSolar" hidden>Dùng bản đã tải</button></div>
-<div id="solarNet" hidden>
-<div class="locgrid">
-<label>Vị trí gần đúng<select id="sPlace"><option>TP.HCM</option><option>Hà Nội</option><option>Đà Nẵng</option><option>Nha Trang</option><option>Cần Thơ</option><option>Phan Rang</option><option>Nhập tọa độ</option></select></label>
-<label>Vĩ độ (°)<input id="sLat" type="number" required min="-90" max="90" step="any" value="10.8231"></label>
-<label>Kinh độ (°)<input id="sLon" type="number" required min="-180" max="180" step="any" value="106.6297"></label>
-<label>Năm<select id="sYear"></select></label>
-<label>Độ nghiêng (°)<input id="sTilt" type="number" required min="0" max="90" step="any" value="10"></label>
-<label>Hướng mái<select id="sAz"><option value="0">Nam</option><option value="-45">Đông Nam</option><option value="-90">Đông</option><option value="-135">Đông Bắc</option><option value="180">Bắc</option><option value="135">Tây Bắc</option><option value="90">Tây</option><option value="45">Tây Nam</option></select></label>
-</div>
-<div class="actions"><button id="sLoad" class="primary">Tải dữ liệu năm</button><a id="sRaw" target="_blank" rel="noopener">Mở dữ liệu gốc</a><button id="sFile">Nhập JSON gốc</button><input type="file" hidden id="sJson" accept=".json,application/json"></div>
-<p>Open-Meteo nhận tọa độ và thông số mái khi bạn tải hoặc mở dữ liệu gốc. Dùng giờ Việt Nam UTC+7. Độ nghiêng tính từ phương ngang. Nếu trình duyệt chặn tải trực tiếp, hãy mở dữ liệu gốc, lưu JSON rồi nhập lại với cùng thông số.</p>
-<p>Dữ liệu lịch sử theo giờ từ mô hình ERA5, không phải số đo tại mái. Đổi thông số rồi bấm tải để áp dụng. <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Open-Meteo · CC BY 4.0</a></p>
-</div>
-<p id="solarMsg" role="status"></p>
-<div class="srcline"><div class="sStat"><b id="totalRad"></b><span id="avgRad"></span></div><p id="sourceRad"></p></div>
-<details id="sDetails"><summary>Bảng bức xạ 12 tháng và cách tính</summary>
-<table id="solarTable"><thead><tr><th>Tháng</th><th>Ngày</th><th>kWh/m²</th><th>PSH (h/ngày)</th></tr></thead><tbody id="radBody"></tbody></table>
-<p>Điện tháng (kWh) ≈ công suất (kWp) × tổng bức xạ tháng (kWh/m²) ÷ 1 kW/m² × PR. Dữ liệu theo giờ được cộng theo tháng rồi chia 1.000 để đổi Wh/m² thành kWh/m². Không tính bóng che cục bộ hay cắt đỉnh inverter.</p>
-<p><a href="https://congbao.hochiminhcity.gov.vn/DKC.MFiles.CB/Gazette/DownLoadFileResult/32738#page=74" target="_blank" rel="noopener">Công báo TP.HCM · Quyết định 2305/QĐ-UBND năm 2012</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Dữ liệu thời tiết Open-Meteo</a></p></details></section><div class="layout"><aside class="panel"><div class="row"><h2>Thông số hệ thống</h2><button class="link" id="reset">Đặt lại PV</button></div>
-<form id="form"><div class="pair" id="modules"></div><div id="setup"></div><hr><h2>Chi phí & tiêu thụ</h2><div id="cost"></div></form>
-<p style="margin-top:14px">Tỷ lệ tự dùng là phần điện mặt trời được dùng ngay tại nhà. Điện dư tạm tính 0 đồng.</p><p class="bad" hidden id="error" role="alert"></p></aside>
-<section class="stack" id="results"><div class="hero"><p>Sản lượng điện ước tính</p><b id="annual"></b> <span>kWh/năm</span><p id="daily"></p><div class="tag" id="capacity"></div>
-<svg viewBox="0 0 430 250" aria-hidden="true"><defs>
-<radialGradient id="halo"><stop stop-color="#ffcc78" stop-opacity=".68"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
-<linearGradient id="cell" x2="1" y2="1"><stop stop-color="#3586d3"/><stop offset="1" stop-color="#112a62"/></linearGradient>
-<pattern id="cells" width="17" height="15" patternUnits="userSpaceOnUse"><path d="M17 0H0V15" stroke="#b8e3ff" stroke-width="1" fill="none"/></pattern>
-<g id="module"><rect width="85" height="60" fill="url(#cell)"/><rect width="85" height="60" fill="url(#cells)" stroke="#d4edff" stroke-width="2"/></g></defs>
-<circle cx="317" cy="83" r="123" fill="url(#halo)"/><circle cx="317" cy="83" r="41" fill="#ffcb61"/>
-<path d="M0 216L110 145L164 166L272 90L363 132L430 88V250H0" fill="#386eb0" opacity=".7"/><path d="M0 245L127 192L210 204L384 135L430 146V250H0" fill="#133c72"/>
-<path d="M112 160v64m213-71v77M112 219l90-78m123 83-75-66" stroke="#92bada" stroke-width="7"/>
-<g transform="matrix(.89 -.13 -.49 .8 102 130)"><rect x="-3" y="4" width="360" height="129" fill="#759abc"/>
-<use href="#module" x="0" y="0"/><use href="#module" x="89" y="0"/><use href="#module" x="178" y="0"/><use href="#module" x="267" y="0"/><use href="#module" x="0" y="64"/><use href="#module" x="89" y="64"/><use href="#module" x="178" y="64"/><use href="#module" x="267" y="64"/></g></svg></div>
-<div class="metrics"><div class="panel metric"><p>Điện tự dùng</p><b id="use"></b><small>kWh/năm</small></div><div class="panel metric"><p>Tiết kiệm</p><b id="money"></b><small>triệu đồng/năm</small></div><div class="panel metric"><p>Hoàn vốn</p><b id="years"></b><small>năm · đơn giản</small></div></div>
-<article class="panel"><div class="row"><h2>Sản lượng theo tháng</h2><div class="tabs"><button id="energy" aria-pressed="true">kWh</button><button id="cash" aria-pressed="false">Tiền điện</button></div></div>
-<div class="legend" id="legend"></div><div class="plot" id="plot"></div><div class="details" id="point"></div>
-<p id="radNote" style="margin-top:12px">Chọn cột để xem từng tháng. Mô hình dùng cùng số giờ nắng đỉnh mỗi ngày, nên chênh lệch giữa các tháng chỉ do số ngày.</p></article>
-<article class="panel"><div class="row"><h2>Kiểm tra phép tính</h2><button class="link" id="csv">Tải CSV</button></div><div id="math"></div></article>
-</section></div>
-<details class="panel" style="margin-top:18px"><summary>Cách đọc kết quả và giới hạn mô phỏng</summary><p>PSH là số giờ nắng đỉnh tương đương trên mặt phẳng tấm pin mỗi ngày. PR là tỷ lệ hiệu suất tổng hợp sau tổn thất. Với PR 80%, mô hình giả định mất 20% sản lượng lý tưởng. Chế độ PSH cố định dùng năm 365 ngày.</p><p>Giá điện là mức chi phí tránh được trên mỗi kWh tự dùng. Hoàn vốn đơn giản chưa xét lãi vay, thay thiết bị, bảo trì, suy giảm hay biến động giá điện. Tỷ lệ DC/AC chỉ để tham khảo, chưa kiểm tra giới hạn điện áp, dòng điện hay mô phỏng cắt đỉnh.</p><p>Đây là ước tính học tập. Không thay thế khảo sát tại công trình. Có thể tra bức xạ tại <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener">PVGIS</a>. Nếu dùng dữ liệu bức xạ để tính PSH, đừng nhập sản lượng đã trừ tổn thất thay cho PSH.</p></details></div>
-<footer>Tài Solar Engineering Pro · V1.2 · Dữ liệu lưu trên trình duyệt này. Sao lưu JSON để chuyển máy.</footer></main>
-<link rel="stylesheet" href="./mobile.css"><link rel="stylesheet" href="./lights.css"><script src="./solar.js?v=20261225"></script><script src="./lights.js"></script><link rel="stylesheet" href="./home.css?v=20261223b"><script src="./home.js?v=20261225"></script><link rel="stylesheet" href="./evn-roi.css?v=20261223b"><script src="./evn-roi.js?v=20261223b"></script></body></html>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TAI.WORLD">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:url" content="https://nvht2707.github.io/solar/">
+  <meta property="og:title" content="Tài Solar Engineering Pro · Thiết kế điện mặt trời mái nhà">
+  <meta property="og:description" content="Bố trí pin mái 3D/2D, mô phỏng bóng che, MPPT, dây DC/AC, pin lưu trữ, báo giá PDF, dữ liệu Open-Meteo & bậc giá điện EVN 5 bậc.">
+  <meta property="og:image" content="https://nvht2707.github.io/tai-solar.webp">
+  <meta property="og:image:width" content="846">
+  <meta property="og:image:height" content="373">
+  <meta property="og:image:alt" content="Tài Solar Engineering Pro - Thiết kế điện mặt trời mái nhà 3D">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tài Solar Engineering Pro · Thiết kế điện mặt trời mái nhà">
+  <meta name="twitter:description" content="Thiết kế mái 3D/2D, bóng che, MPPT, dây DC/AC, báo giá PDF và hoàn vốn EVN.">
+  <meta name="twitter:image" content="https://nvht2707.github.io/tai-solar.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./solax-ui.css">
+  <link rel="stylesheet" href="./lights.css">
+  <link rel="stylesheet" href="./home.css">
+  <script>
+    try {
+      var t = localStorage.getItem('tai-solar-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body class="loading11">
+  <a class="skip-link" href="#mainContent">Bỏ qua đến nội dung chính</a>
+
+  <div id="boot11">
+    <strong>Tài Solar Engineering Pro</strong>
+    <p>Ứng dụng cần chạy JavaScript. Nếu bạn vẫn thấy thông báo này, hãy mở liên kết bằng Safari hoặc Chrome và tải lại trang.</p>
+    <a href="./">Mở lại ứng dụng</a>
+  </div>
+
+  <header>
+    <nav aria-label="Điều hướng chính">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#ffbf42" stroke-width="3.5" aria-hidden="true">
+          <path d="M2 30h44M8 37h32M15 44h18M10 25a14 14 0 0128 0M24 1v6M8 7l5 5M40 7l-5 5M1 19l6 2M47 19l-6 2"/>
+        </svg>
+        <div>TÀI SOLAR<small>Engineering Pro</small></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="glintSwitch" aria-label="Hiệu ứng ánh sáng" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 4.5C11.3 11 12 11.7 18.5 13 12 14.3 11.3 15 10 21.5 8.7 15 8 14.3 1.5 13 8 11.7 8.7 11 10 4.5Z"/>
+            <path d="M19 2v6m-3-3h6M19 17v4m-2-2h4"/>
+          </svg>
+        </button>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Chuyển giao diện sáng tối" aria-pressed="false" title="Chuyển giao diện sáng tối">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>
+          </svg>
+        </button>
+        <button type="button" id="cloudShare" title="Lưu và chia sẻ liên kết cấu hình"><span>Chia sẻ</span> ↗</button>
+        <button type="button" id="pSave">Lưu dự án</button>
+        <button type="button" id="save">Lưu mẫu</button>
+        <button type="button" class="primary" id="pdf">In / PDF</button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="mobile11" role="navigation" aria-label="Chuyển công cụ">
+    <button type="button" data-go="projectTab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></svg>Dự án
+    </button>
+    <button type="button" data-go="roofTab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>Mái 3D
+    </button>
+    <button type="button" data-go="designTab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l2 13H2L4 4Zm-1 6h18M9 4L8 17m7-13 1 13M12 17v4M8 21h8"/></svg>MPPT
+    </button>
+    <button type="button" id="tools11" aria-expanded="false" aria-controls="more11">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Công cụ
+    </button>
+    <div id="more11" hidden>
+      <button type="button" data-go="energyTab">Sản lượng &amp; chi phí</button>
+      <button type="button" data-go="wireTab">Dây &amp; sụt áp</button>
+      <button type="button" data-go="batTab">Pin lưu trữ</button>
+      <button type="button" data-go="eqTab">Thiết bị</button>
+    </div>
+  </div>
+
+  <main class="wrap" id="mainContent">
+    <div class="lead row">
+      <div>
+        <h1>Điện mặt trời mái nhà</h1>
+        <span id="pTag"></span>
+        <p id="leadPV">TP.HCM · Mô phỏng hòa lưới không lưu trữ · Dữ liệu mẫu</p>
+      </div>
+      <div id="notice" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="switch" role="tablist" aria-label="Phân hệ công cụ">
+      <button type="button" id="projectTab" aria-pressed="false">Dự án</button>
+      <button type="button" id="designTab" aria-pressed="true">Chuỗi pin &amp; MPPT</button>
+      <button type="button" id="energyTab" aria-pressed="false">Sản lượng &amp; chi phí</button>
+      <button type="button" id="wireTab" aria-pressed="false">Dây &amp; sụt áp</button>
+      <button type="button" id="batTab" aria-pressed="false">Battery Lab</button>
+      <button type="button" id="eqTab" aria-pressed="false">Thiết bị</button>
+      <button type="button" id="roofTab" aria-pressed="false">Mái 3D &amp; bóng che</button>
+    </div>
+
+    <div id="pState" role="status" aria-live="polite" hidden></div>
+
+    <!-- 1. Project & Quotation Workspace -->
+    <section id="project10" hidden>
+      <div class="grid10">
+        <aside class="panel side10">
+          <div class="bar10 spread10">
+            <h2 id="shelfTitle11"><span id="pCount">Dự án</span></h2>
+            <button type="button" id="shelf11" aria-controls="shelfBody11" aria-expanded="false">
+              <span id="shelfLabel11">Danh sách</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+            </button>
+            <button type="button" class="sea10" id="pNew">+ Tạo mới</button>
+          </div>
+          <div id="shelfBody11">
+            <input id="pSearch" placeholder="Tìm tên, mã, khách hàng…" aria-label="Tìm dự án" type="search" maxlength="80">
+            <div id="pList"></div>
+            <hr>
+            <div class="bar10">
+              <button type="button" id="pClone">Nhân bản</button>
+              <button type="button" id="pDelete" class="pDanger">Xóa dự án</button>
+            </div>
+            <hr>
+            <div class="bar10">
+              <button type="button" id="pBackup">Sao lưu tất cả</button>
+              <button type="button" id="pImport">Nhập JSON</button>
+            </div>
+            <input type="file" accept="application/json,.json" id="pFile" hidden>
+            <p class="sub10" id="pStore">Dữ liệu lưu trên trình duyệt này. Sao lưu trước khi đổi thiết bị hoặc trình duyệt.</p>
+          </div>
+        </aside>
+
+        <div class="pile10">
+          <div class="hero10">
+            <div id="pCover">
+              <small id="pLabel"></small>
+              <h2 id="pTitle"></h2>
+              <p id="pSub"></p>
+              <div class="bar10">
+                <button type="button" class="primary" id="pRoof">Mở mái 3D</button>
+                <button type="button" id="pPv">Xem MPPT</button>
+              </div>
+            </div>
+            <button type="button" id="pArt" title="Mở mặt mái" aria-label="Mở mặt mái"></button>
+          </div>
+
+          <div class="nums10">
+            <div><small>Công suất DC</small><b id="pKW"></b></div>
+            <div><small>Điện năm ước tính</small><b id="pYield"></b></div>
+            <div><small id="pMoneyCap">Tổng dự toán</small><b id="pBudget"></b></div>
+          </div>
+
+          <div class="tabs10">
+            <button type="button" id="pTab0">Tổng quan</button>
+            <button type="button" id="pTab1">Vật tư &amp; dự toán</button>
+            <button type="button" id="pTab2">Hồ sơ PDF</button>
+          </div>
+
+          <div id="pCheck" class="note10" role="status"></div>
+
+          <article id="pPane0" class="panel">
+            <div class="bar10 spread10">
+              <h2>Thông tin dự án</h2>
+              <button type="button" id="pToCost" class="sea10">Lập dự toán</button>
+            </div>
+            <div class="fields10" id="pInfo"></div>
+            <hr>
+            <h2>Cấu hình đang dùng</h2>
+            <p id="pSummary" class="sub10"></p>
+            <div class="bar10" style="margin-top:12px">
+              <button type="button" id="pEquip">Chọn thiết bị</button>
+              <button type="button" id="pEnergy">Sản lượng</button>
+              <button type="button" id="pVisitCost">Xem khối lượng</button>
+            </div>
+            <p class="sub10">Dự án mới bắt đầu với cấu hình 8 tấm để bạn chỉnh sửa và bảng giá trống. Mỗi dự án có thông số MPPT, nguồn bức xạ, mái, dây, pin lưu trữ và bảng giá riêng. Khi thay đổi thiết kế, quay lại Dự án để xem khối lượng mới.</p>
+          </article>
+
+          <article id="pPane1" class="panel" hidden>
+            <div class="bar10 spread10">
+              <h2>Khối lượng và đơn giá</h2>
+              <button type="button" id="pCsv">Tải CSV</button>
+            </div>
+            <p class="sub10" id="pBasis"></p>
+            <p class="sub10">Các ô xanh hiển thị số lượng tự tính. Nhập số khác để cố định, xóa số đó để tính lại.</p>
+            <div class="fields10" id="pRoutes"></div>
+            <div class="bar10 spread10">
+              <label><input type="checkbox" id="pBattery"> Tính pin lưu trữ từ Battery Lab</label>
+              <button type="button" id="pFromWire">Lấy chiều dài tuyến dây</button>
+            </div>
+            <details>
+              <summary>Cách tính và chỉnh khối lượng</summary>
+              <p class="sub10">Số tấm và số chuỗi lấy từ MPPT. Cáp DC tính hai cực × số chuỗi × chiều dài một chiều trung bình. Cáp AC tính theo chiều dài một tuyến cáp nhiều lõi. Cộng phần dự phòng rồi làm tròn lên mét. Gá đỡ tính theo bộ cho từng tấm, đầu nối tính một cặp mỗi chuỗi. Đây là quy ước để dự toán sơ bộ, cần đối chiếu bản vẽ và phạm vi cung cấp.</p>
+              <p class="sub10">Nhập đè số lượng để cố định một dòng. Xóa số đã nhập để quay lại tính tự động. Các dòng số lượng bằng 0 sẽ ẩn trong PDF. Đơn giá nhập bằng đồng trước thuế. Thuế tính trên số tiền sau chiết khấu.</p>
+            </details>
+            <div class="item10 title10">
+              <div>Hạng mục</div><span>Số lượng</span><span class="num10">Đơn giá (đ)</span><span class="num10">Thành tiền</span>
+            </div>
+            <div id="pRows"></div>
+            <div class="foot10">
+              <button type="button" id="pExtra">+ Thêm dòng</button>
+              <button type="button" id="pClear">Xóa giá mẫu / đơn giá</button>
+              <button type="button" id="pUnfix">Tính lại số lượng</button>
+            </div>
+            <div class="fields10" id="pFees"></div>
+            <div class="summary10" id="pSum"></div>
+            <div class="foot10">
+              <button type="button" id="pCapital">Dùng tổng làm vốn đầu tư</button>
+              <button type="button" id="pToDocs" class="sea10">Lập hồ sơ</button>
+            </div>
+            <p class="sub10" id="pCapitalNote"></p>
+          </article>
+
+          <article class="panel" id="pPane2" hidden>
+            <h2>Hồ sơ và điều kiện báo giá</h2>
+            <div id="pTerms" class="fields10"></div>
+            <label><input id="pDemo" type="checkbox"> Đánh dấu dữ liệu mẫu trên cả hai PDF</label>
+            <div class="paper10">
+              <article>
+                <h3>Báo cáo kỹ thuật</h3>
+                <p>Thiết bị, bố trí mái 2D, bóng che, sản lượng 12 tháng và bảng kiểm từng MPPT.</p>
+                <button type="button" id="pTech" class="dark10">Tải PDF kỹ thuật</button>
+              </article>
+              <article>
+                <h3>Báo giá khách hàng</h3>
+                <p>Khối lượng, đơn giá, chiết khấu, thuế, tổng giá trị, thời gian hiệu lực và điều kiện.</p>
+                <button type="button" class="sea10" id="pQuote">Tải PDF báo giá</button>
+              </article>
+            </div>
+            <p class="sub10" id="pDocState"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 3D Roof & Shading Designer -->
+    <section id="roof" class="layout" hidden>
+      <aside class="panel">
+        <div class="row">
+          <h2 class="rTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 13 12 4l10 9M5 11v10h14V11M9 21v-7h6v7"/></svg> Mặt mái
+          </h2>
+          <button type="button" class="link" id="rReset">Đặt lại mái</button>
+        </div>
+        <button type="button" id="shView" class="link roofJump">Xem mô phỏng</button>
+        <form id="rForm">
+          <div class="pair" id="rShape"></div>
+          <section id="polyPanel">
+            <div class="row"><b>Đường biên mái</b><output id="polySize"></output></div>
+            <div id="polyTypes"></div>
+            <svg id="polyPad" viewBox="0 0 320 254" aria-label="Vẽ và kéo đỉnh mái" role="group"></svg>
+            <div id="polyEdges"></div>
+            <p id="polyHelp" role="status"></p>
+            <div class="polyBtns">
+              <button type="button" id="polyUndo">Lùi 1 bước</button>
+              <button type="button" id="polyCancel">Hủy</button>
+              <button type="button" id="polyApply">Áp dụng</button>
+            </div>
+            <small>Khung vẽ theo Rộng X và Dài Y. Đổi khung sẽ co giãn đường biên. Áp dụng sẽ xếp lại pin trên một mặt mái.</small>
+          </section>
+          <p>Nhập kích thước đo dọc bề mặt mái chữ nhật. Mép chừa áp dụng cho cả bốn cạnh.</p>
+          <hr>
+          <h2 class="rTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14l3 13H2zM3 10h18M10 4l-1 13m5-13 1 13M12 17v4m-5 0h10"/></svg> Tấm pin
+          </h2>
+          <label>Hãng và model<select id="rModel"></select></label>
+          <div id="rSpec" class="rOpt"></div>
+          <div id="rCustom" hidden>
+            <div class="pair" id="rDim"></div>
+            <div id="rPower"></div>
+          </div>
+          <hr>
+          <h2 class="rTitle">Lối đi bảo trì</h2>
+          <label>Hướng lối đi
+            <select id="rWay">
+              <option value="y">Dọc mái</option>
+              <option value="x">Ngang mái</option>
+              <option value="off">Không có lối đi</option>
+            </select>
+          </label>
+          <div id="rLane" class="pair"></div>
+          <p id="rLaneTip"></p>
+          <hr>
+          <h2 class="rTitle">Vị trí và hướng mái</h2>
+          <label>Địa điểm · UTC+7
+            <select id="shCity">
+              <option value="0">TP.HCM</option>
+              <option value="1">Hà Nội</option>
+              <option value="2">Đà Nẵng</option>
+              <option value="3">Nha Trang</option>
+              <option value="4">Cần Thơ</option>
+              <option value="5">Phan Rang</option>
+              <option value="6">Nhập tọa độ</option>
+            </select>
+          </label>
+          <div class="pair" id="shLocation"></div>
+          <div class="pair" id="shAngle"></div>
+          <p>Hướng lên là phương vị khi nhìn từ mép dưới lên mép trên bản vẽ, tính từ Bắc theo chiều kim đồng hồ. Mái dốc xuống phía dưới hình.</p>
+          <label>Ngày khảo sát<input id="shDate" required type="date" min="2000-01-01" max="2099-12-31" value="2026-06-21"></label>
+          <div class="shDateRow">
+            <button type="button" data-day="03-20">20/3</button>
+            <button type="button" data-day="06-21">21/6</button>
+            <button type="button" data-day="09-23">23/9</button>
+            <button type="button" data-day="12-21">21/12</button>
+          </div>
+          <hr>
+          <div class="row">
+            <h2 class="rTitle">Vật cản trên mái</h2>
+            <button id="rAdd" type="button" class="link">+ Thêm</button>
+          </div>
+          <div class="obtools">
+            <label>Loại muốn thêm<select id="obNew"></select></label>
+            <button type="button" class="link" id="obClear">Xóa tất cả</button>
+          </div>
+          <p id="obEmpty">Mái trống · Chọn loại rồi nhấn + Thêm nếu cần.</p>
+          <p>Kéo trực tiếp trên mái 3D hoặc nhập X, Y. Bồn và ống dùng bóng hình trụ, chừa chỗ theo khung chữ nhật. Kích thước gợi ý chỉ để minh họa.</p>
+          <p>Nhập kích thước vật cản và chiều cao thẳng đứng trên mặt pin. Nhập cao 0 để chỉ chừa chỗ. X đo từ trái, Y đo từ trên.</p>
+          <div id="rObstacles"></div>
+        </form>
+      </aside>
+
+      <div class="stack">
+        <div id="rError" hidden class="flag fail" role="alert"></div>
+        <div class="stack" id="rOut">
+          <div class="rNums" aria-live="polite">
+            <div><span class="sub">Số tấm chọn</span><b id="rN"></b><small id="rFit"></small></div>
+            <div><span class="sub">Công suất DC</span><b id="rKW"></b><small id="rMax"></small></div>
+            <div><span class="sub">Diện tích pin</span><b id="rSurface"></b><small id="rRatio"></small></div>
+          </div>
+
+          <article class="panel">
+            <div class="rHead">
+              <h2>Thiết kế mặt mái</h2>
+              <div class="actions">
+                <button type="button" id="rSvg">SVG 2D</button>
+                <button type="button" id="rDxf">
+                  <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M4 15 10 3l6 12M2 17h16M6 12h8"/></svg>DXF · AutoCAD
+                </button>
+              </div>
+            </div>
+            <div class="rModes">
+              <button type="button" data-or="portrait">
+                <svg viewBox="0 0 30 26" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="3" y="3" width="10" height="20" rx="1"/><rect x="17" y="3" width="10" height="20" rx="1"/></svg>
+                <span>Đặt dọc<b id="rPor"></b></span>
+              </button>
+              <button type="button" data-or="landscape">
+                <svg viewBox="0 0 30 26" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="4" y="2" width="22" height="9" rx="1"/><rect x="4" y="15" width="22" height="9" rx="1"/></svg>
+                <span>Đặt ngang<b id="rLan"></b></span>
+              </button>
+              <button type="button" data-or="auto">
+                <svg viewBox="0 0 30 26" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="2" y="3" width="9" height="20" rx="1"/><rect x="15" y="3" width="13" height="8" rx="1"/><rect x="15" y="15" width="13" height="8" rx="1"/></svg>
+                <span>Tự phối<b id="rMix"></b></span>
+              </button>
+            </div>
+            <button type="button" id="shSetup" class="link roofJump">Chỉnh thông số mái</button>
+
+            <section id="studio9" aria-label="Mô phỏng mặt mái">
+              <div class="top9">
+                <div class="mode9" role="group" aria-label="Kiểu hiển thị">
+                  <button type="button" id="d3View" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5M3 7l9 5"/></svg>3D</button>
+                  <button type="button" id="d2View" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM12 3v18M3 12h18"/></svg>2D</button>
+                </div>
+                <div class="act9">
+                  <button type="button" id="dPlay" class="play9" aria-pressed="false">▶ Phát bóng</button>
+                  <select id="dSpeed" aria-label="Tốc độ mô phỏng bóng" title="Tốc độ thời gian">
+                    <option value="15">Chậm</option>
+                    <option value="45" selected>Vừa</option>
+                    <option value="90">Nhanh</option>
+                  </select>
+                  <button type="button" id="dWide" class="enlarge9" aria-pressed="false" aria-label="Mở rộng khung nhìn" title="Mở rộng khung nhìn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div id="stage9" tabindex="0" role="group" aria-label="Mái 3D. Dùng phím mũi tên để xoay, dấu cộng hoặc trừ để thu phóng, Home để đặt lại."></div>
+              <div id="rCanvas" class="rPlan" hidden></div>
+              <div id="dControls">
+                <div class="tools9">
+                  <button type="button" id="dSpin" aria-pressed="false">↻ Xoay 360°</button>
+                  <button type="button" id="dIds" aria-pressed="false">Số tấm</button>
+                  <button type="button" id="dMinus" aria-label="Thu nhỏ" title="Thu nhỏ">−</button>
+                  <button type="button" id="dPlus" aria-label="Phóng to" title="Phóng to">+</button>
+                  <button type="button" id="dHome" title="Đưa về góc nhìn mặc định">Đặt lại góc</button>
+                  <button type="button" id="dExport" title="Tải hình SVG ở góc nhìn hiện tại">Tải ảnh 3D</button>
+                </div>
+                <div class="cam9">
+                  <label for="dYaw">Xoay <output id="dYawVal">30°</output><input type="range" min="0" max="359" value="30" id="dYaw"></label>
+                  <label for="dPitch">Góc nhìn <output id="dPitchVal">38°</output><input type="range" min="10" max="89" value="38" id="dPitch"></label>
+                </div>
+              </div>
+              <div class="sunDock">
+                <div class="row">
+                  <label for="shMinute">Giờ Việt Nam &nbsp;<output id="shClock"></output></label>
+                  <button type="button" id="shToggle" class="shOn" aria-pressed="true">Ẩn bóng đổ</button>
+                </div>
+                <input id="shMinute" type="range" min="0" max="1439" step="1" value="480">
+                <div class="sunTicks">
+                  <button type="button" data-minute="0">0h</button>
+                  <button type="button" data-minute="360">6h</button>
+                  <button type="button" data-minute="720">12h</button>
+                  <button type="button" data-minute="1080">18h</button>
+                  <button type="button" data-minute="1439">23h59</button>
+                </div>
+                <div class="shMeasure" aria-live="polite">
+                  <div>Góc cao<b id="shEl"></b></div>
+                  <div>Tấm bị che<b id="shHit"></b></div>
+                  <div>Diện tích bị che<b id="shPct"></b></div>
+                </div>
+              </div>
+            </section>
+
+            <div class="rKey">
+              <span id="shLegend"><i style="--chip:#493a74"></i>Bóng đổ · viền vàng trên tấm bị che</span>
+              <span><i style="--chip:#2476c3"></i>Tấm pin</span>
+              <span><i style="--chip:#ecb343"></i>Lối đi</span>
+              <span><i style="--chip:#f27253"></i>Vật cản</span>
+              <span><i style="--chip:#91aabe"></i>Mép chừa</span>
+            </div>
+            <p id="rHint9">Kéo để xoay, chụm hoặc tách hai ngón để thu phóng. Kéo vật cản để di chuyển. Đổi vị trí sẽ xếp lại các tấm. Chọn tấm ở <b>2D</b>.</p>
+            <details class="help9">
+              <summary>Điều khiển và cách đọc mô hình</summary>
+              <p><b>Phát bóng</b> chạy từ giờ đang chọn đến 19h rồi lặp lại từ 5h. Nếu đang ngoài khoảng này, đồng hồ bắt đầu từ 5h. Chậm, Vừa và Nhanh tương ứng 15, 45 và 90 phút mô phỏng mỗi giây. Tua bằng thanh giờ để tạm dừng. Bật <b>Xoay 360°</b> để quan sát cùng lúc.</p>
+              <p>Trong 3D, kéo ngang để xoay quanh mái và kéo lên để nhìn từ trên cao. Phím mũi tên và dấu +, − cũng điều khiển góc nhìn. Khi phóng to, kéo bằng hai ngón hoặc giữ Shift và kéo chuột để dịch hình. Bấm Home để đặt lại góc. Bấm Esc để thu gọn.</p>
+              <p>Mũi tên đỏ chỉ Bắc. Chấm vàng chỉ phương vị Mặt Trời. Góc cạnh đồng hồ là độ cao Mặt Trời so với chân trời. Giờ địa phương dùng UTC+7. Góc nhìn được giới hạn để luôn thấy mặt trên của mái. Đổi góc nhìn không làm thay đổi hướng mái hay kết quả tính.</p>
+              <p>Mô hình dùng phép chiếu song song. Chiều cao vật cản đo thẳng đứng từ mặt pin. Khe tế bào, độ dày viền mái, lưới nền và màu ánh sáng chỉ để minh họa. Tấm và bóng nằm trên một mặt phẳng. Hình 3D dùng để xem bố trí sơ bộ. Xem bảng diện tích bị che để đối chiếu các tấm khuất sau vật cản.</p>
+            </details>
+            <p id="rHint" hidden>Kéo vùng cam để di chuyển. Chạm từng tấm để bỏ hoặc đặt lại. Khi đổi hình học hay hướng xếp, ứng dụng sẽ xếp lại toàn bộ.</p>
+            <div class="rInfo">
+              <div><b id="rModeInfo"></b><p id="rApplyNote"></p></div>
+              <button type="button" class="link" id="rTarget">Theo số tấm MPPT</button>
+              <button type="button" class="link" id="rRestore">Chọn lại tất cả</button>
+              <button type="button" class="primary" id="rApply">Chuyển sang MPPT</button>
+            </div>
+          </article>
+
+          <article class="panel shDay">
+            <div class="rHead">
+              <h2>Bóng trên dàn pin</h2>
+              <button type="button" id="shCsv">Tải CSV · 30 phút</button>
+            </div>
+            <p id="shTrace"></p>
+            <div class="shBarActions"><b>Diện tích bị che</b><span class="sub" id="shScale"></span></div>
+            <div id="shBand" class="shBand" aria-label="Diện tích che theo thời gian"></div>
+            <div class="shCaption"><span>05:00</span><span>08:30</span><span>12:00</span><span>15:30</span><span>19:00</span></div>
+            <p id="shPeak" class="shScore"></p>
+            <p>Chọn cột để xem bóng mỗi 30 phút. Màu xám là thời điểm không có nắng trực tiếp lên mặt mái. Vạch xanh thấp nhất biểu thị 0%.</p>
+            <div class="shBarActions">
+              <button type="button" class="primary" id="shBest">Ưu tiên vị trí ít bóng</button>
+              <button type="button" class="link" id="shExport">Tải hình có bóng</button>
+            </div>
+            <p id="shHow"></p>
+            <p id="shDelta" hidden></p>
+            <details id="shPanelInfo">
+              <summary id="shPanelHead">Chi tiết từng tấm bị che</summary>
+              <div class="shDetail">
+                <table class="shTable">
+                  <thead><tr><th>Tấm số</th><th>Diện tích che</th><th>% của tấm</th></tr></thead>
+                  <tbody id="shPerPanel"></tbody>
+                </table>
+              </div>
+            </details>
+            <details>
+              <summary>So sánh hướng xếp tại giờ đang xem</summary>
+              <table class="shTable">
+                <thead><tr><th>Bố trí</th><th>Số tấm</th><th>Bị che</th><th>% diện tích</th></tr></thead>
+                <tbody id="shCompare"></tbody>
+              </table>
+              <p>So sánh khi lấp đầy từng phương án, trước khi bỏ tấm thủ công.</p>
+            </details>
+            <details>
+              <summary>Cách tính và giới hạn</summary>
+              <p>Phương vị Mặt Trời tính theo chiều kim đồng hồ từ Bắc, góc cao tính từ đường chân trời. Tọa độ các thành phố chỉ gần đúng. Thời gian dùng UTC+7, kể cả khi nhập tọa độ riêng. <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">Công thức vị trí Mặt Trời của NOAA</a>.</p>
+              <p>Vật cản là khối đứng đặc, chiều cao đo thẳng đứng từ mặt pin. Mặt pin và mái đồng phẳng. Mái ngang có độ dài bóng bằng chiều cao chia tan(góc cao). Với mái nghiêng, phần mềm chiếu theo tia nắng lên mặt mái. Nếu đã cộng khoảng chừa vào vùng cản, bóng sẽ được tính trên cả khoảng chừa.</p>
+              <p>Tỷ lệ che = diện tích bóng trên các tấm đã chọn / diện tích các tấm đó. Phần giao nhau giữa nhiều bóng chỉ tính một lần. Giờ không có nắng trực tiếp hoặc không có tấm sẽ hiện dấu gạch ngang. Chưa tính mây, bóng từ công trình bên ngoài, ánh sáng tán xạ, diode bypass và đặc tính điện của chuỗi. Kết quả không được trừ thẳng vào sản lượng điện.</p>
+            </details>
+          </article>
+
+          <article class="panel">
+            <div class="row"><h2>Diện tích mặt mái</h2><span class="rBrand" id="rName"></span></div>
+            <div id="rAreaDetails"></div>
+            <p id="rCaution" class="flag warn" hidden></p>
+          </article>
+
+          <details class="panel">
+            <summary>Cách xếp tấm và giới hạn của bản vẽ</summary>
+            <p>Ứng dụng xếp tấm song song với mặt mái. Kích thước mái tính theo mét, tấm pin và khe hở tính theo milimét. Cạnh dài đặt dọc theo Y hoặc nằm ngang theo X. Vùng vật cản và lối đi được trừ phần giao nhau đúng một lần.</p>
+            <p>Phần mềm thử xếp theo hàng và theo cột, có thể xen kẽ các hàng ngang và dọc ở chế độ Tự phối. Số tấm tối đa hiển thị là kết quả tốt nhất trong các cách xếp đã thử. Công suất DC = số tấm đã chọn × Wp / 1.000.</p>
+            <p>DXF dùng đơn vị mm, gốc ở góc dưới bên trái. Các lớp ROOF, SETBACK, AISLE, OBSTACLE và MODULE chứa đường bao. Bản SVG có chú thích và số thứ tự tấm.</p>
+            <p>Đây là mặt bằng sơ bộ. Kích thước mẫu không phải quy định thi công. Chưa tính tải trọng, gió, ảnh hưởng bóng lên điện năng, độ nghiêng giá đỡ, vị trí kẹp và yêu cầu tiếp cận tại công trình. Kiểm tra lại chuỗi, giới hạn điện và kết cấu trước khi sử dụng thực tế.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Equipment Library -->
+    <section id="equipment" hidden>
+      <div class="panel">
+        <div class="row"><h2>Thư viện thiết bị</h2><span class="sub">14 tấm pin · 15 inverter · 4 hãng</span></div>
+        <p>Chọn thiết bị để xem thông số. Chỉ khi bấm áp dụng, cấu hình PV mới thay đổi.</p>
+        <div class="switcher">
+          <button type="button" id="eqDemo">LONGi 620 W + SolaX 6 kVA</button>
+          <button type="button" id="eqDemo2">Trina 450 W + Huawei 5 kW</button>
+          <button type="button" id="eqList">Tải danh mục CSV</button>
+        </div>
+      </div>
+      <div class="eqgrid">
+        <article class="panel">
+          <div class="eqHead">
+            <div><small>TẤM PIN · STC</small><h2 id="eqPName"></h2><span id="eqPWatts"></span></div>
+            <svg viewBox="0 0 110 92" aria-hidden="true">
+              <circle cx="81" cy="22" r="18" fill="#ffc45f"/>
+              <path d="M46 55v27m-20 0h44" stroke="#b1c9dd" stroke-width="5"/>
+              <g transform="translate(28 21) skewX(-20)" stroke="#d5eaff">
+                <rect width="77" height="49" fill="#2266ae" stroke-width="3"/>
+                <path d="M0 12H77M0 24H77M0 36H77M15 0V49M30 0V49M46 0V49M61 0V49"/>
+              </g>
+            </svg>
+          </div>
+          <div class="eqInputs">
+            <label>Hãng<select id="pBrand"></select></label>
+            <label>Mã tấm pin<select id="pModel"></select></label>
+          </div>
+          <div id="pParams"></div>
+          <p id="pDetail"></p>
+          <div class="eqPick">
+            <a id="pSheet" target="_blank" rel="noopener">Tài liệu tấm pin</a>
+            <button type="button" id="rPickModel">Thử trên mái</button>
+            <button type="button" id="pApply">Chỉ áp dụng tấm pin</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="eqHead teal">
+            <div><small>INVERTER · MỘT PHA</small><h2 id="eqIName"></h2><span id="eqIWatts"></span></div>
+            <svg viewBox="0 0 110 92" aria-hidden="true">
+              <path d="M38 67v20m11-20v20m20-20v20" stroke="#b0d8de" stroke-width="5"/>
+              <rect x="20" y="6" width="70" height="67" rx="11" fill="#daf2f1"/>
+              <rect x="25" y="6" width="65" height="60" rx="9" fill="white"/>
+              <rect x="36" y="27" width="43" height="18" rx="5" fill="#193850"/>
+              <path d="M41 36q4-10 9 0t9 0" stroke="#5ee9c8" stroke-width="2" fill="none"/>
+              <circle cx="71" cy="36" r="3" fill="#66efca"/>
+            </svg>
+          </div>
+          <div class="eqInputs">
+            <label>Hãng<select id="iBrand"></select></label>
+            <label>Mã inverter<select id="iModel"></select></label>
+          </div>
+          <div id="iParams"></div>
+          <p id="iDetail"></p>
+          <div class="eqPick">
+            <a id="iSheet" target="_blank" rel="noopener">Tài liệu inverter</a>
+            <button type="button" id="iApply">Chỉ áp dụng inverter</button>
+          </div>
+        </article>
+      </div>
+      <div class="panel">
+        <div class="eqBase">
+          <div><h2 id="eqPreview"></h2><p id="eqDesc"></p></div>
+          <button type="button" class="primary" id="bothApply">Áp dụng cả hai vào MPPT</button>
+        </div>
+        <div class="flag" id="eqWarn"></div>
+        <p class="eqGuide">Kiểm tra nhanh theo một chuỗi tại STC và tổng Wp. Bấm áp dụng để kiểm tra từng MPPT theo nhiệt độ, cách chia chuỗi và hệ số Isc hiện tại. Inverter trong thư viện không tự thay đổi thông số dự phòng của Battery Lab.</p>
+        <div class="eqLabel">βVmp không có trong hai bảng thông số tấm pin. Khi áp dụng, phần mềm giữ hệ số người dùng nhập. Xác minh với hãng trước khi dùng kết quả ngoài bài tập.</div>
+      </div>
+    </section>
+
+    <!-- 4. Battery Lab -->
+    <section id="bat" class="layout" hidden>
+      <aside class="panel">
+        <div class="row"><h2>Điện dự phòng</h2><button type="button" class="link" id="bReset">Đặt lại pin</button></div>
+        <form id="bForm">
+          <div id="bLoads" class="pair"></div>
+          <div class="guide">
+            <button type="button" data-load="300">300 W</button>
+            <button type="button" data-load="800">800 W</button>
+            <button type="button" data-load="1500">1.500 W</button>
+          </div>
+          <p>Tải AC liên tục trong thời gian mất điện. Giả định không có điện mặt trời hỗ trợ.</p>
+          <hr>
+          <h2>Bộ lưu trữ</h2>
+          <label>Mẫu giả định<select id="bChem"><option>LiFePO₄</option><option>Lithium-ion NMC</option><option>Ắc quy chì</option></select></label>
+          <div id="bPack" class="pair"></div>
+          <label for="bSoc" class="row">SOC ban đầu <output id="bSocVal"></output></label>
+          <input id="bSoc" type="range" min="0" max="100" value="90">
+          <div id="bBasic" class="pair"></div>
+          <p id="bFloor"></p>
+          <hr>
+          <h2>Giới hạn công suất</h2>
+          <div id="bPower"></div>
+          <p>Công suất sạc là phần AC còn dành cho pin sau khi cấp tải, đã tính giới hạn bộ sạc.</p>
+          <details id="bMore">
+            <summary>Hiệu suất giả định</summary>
+            <div id="bEta" class="pair"></div>
+            <p>Hiệu suất xả tính từ pin đến tải AC. Hiệu suất sạc tính từ nguồn AC vào pin.</p>
+          </details>
+        </form>
+        <p>Đổi mẫu sẽ nạp lại DoD và hiệu suất. Các giá trị khác giữ nguyên để so sánh cùng dung lượng.</p>
+        <p id="bSaved" role="status"></p>
+      </aside>
+      <div class="stack">
+        <div hidden id="bInvalid" class="flag fail" role="alert"></div>
+        <div id="bResult" class="stack">
+          <div id="bHero">
+            <div><small>Thời gian cấp đủ tải liên tục</small><strong id="bTime"></strong><p id="bSummary"></p></div>
+            <div><div id="packB"><div id="bCells"></div></div><small id="bPercent" class="bMini"></small></div>
+          </div>
+          <div class="metrics">
+            <div class="panel metric"><p>Dung lượng</p><b id="bEnergy"></b><small id="bAh"></small></div>
+            <div class="panel metric"><p>Điện AC khả dụng</p><b id="bAvailable"></b><small>Sau hao hụt xả</small></div>
+            <div class="panel metric"><p>Số bộ tối thiểu</p><b id="bCount"></b><small id="bTotal"></small></div>
+          </div>
+          <div id="bReport" aria-live="polite"></div>
+          <article class="panel">
+            <div class="row"><h2>Chu kỳ xả và sạc lại</h2><button type="button" class="link" id="bCsv">Tải CSV</button></div>
+            <div class="keyB"><span style="--tone:#2374c9">Xả pin</span><span style="--tone:#dc8410">Thiếu điện</span><span style="--tone:#008573">Sạc lại</span></div>
+            <svg id="bPlot" viewBox="0 0 600 210" role="img" aria-label="Trạng thái sạc theo thời gian từ lúc mất điện"></svg>
+            <label id="bAt" for="bCursor" class="row">Xem theo thời gian <output id="bRead"></output></label>
+            <input id="bCursor" type="range" min="0" max="1000" value="0">
+            <div class="details" id="bPoint"></div>
+            <p id="bEnd"></p>
+          </article>
+          <article class="panel">
+            <h2>So sánh công nghệ</h2>
+            <p>Cùng kWh danh định, SOC đầu và tải. Dòng đang chọn dùng thông số bạn đã chỉnh. Các dòng khác dùng giả định mẫu.</p>
+            <table>
+              <thead><tr><th>Loại pin</th><th>DoD</th><th>η chu kỳ</th><th>Giờ cấp đủ</th><th>Số bộ¹</th></tr></thead>
+              <tbody id="bCompare"></tbody>
+            </table>
+            <p>¹ Số bộ xét cả năng lượng và công suất xả, giả định công suất các bộ cộng được. Dấu — khi cấu hình không thể cấp đủ tải. Các mẫu chỉ minh họa, không đại diện mọi sản phẩm.</p>
+          </article>
+          <article class="panel">
+            <h2>Kiểm tra phép tính</h2>
+            <div id="bCalc"></div>
+            <p>Ah quy đổi tại điện áp danh định một bộ. DoD là độ sâu xả cho phép, SOC là phần trăm điện còn lại. SOC sàn = 100% − DoD. Không nhân DoD lần nữa khi đã trừ SOC sàn.</p>
+            <details>
+              <summary>Công thức và phạm vi áp dụng</summary>
+              <p>E₁ = V × Ah / 1.000. Với f = max(0, SOC đầu − SOC sàn) / 100, điện AC dùng được = E₁ × số bộ × f × η xả. Thời gian lý thuyết = điện AC dùng được / tải kW.</p>
+              <p>Số bộ theo năng lượng = làm tròn lên [tải kW × giờ / (E₁ × f × η xả)]. Số bộ theo công suất = làm tròn lên [tải kW / (kW xả DC mỗi bộ × η xả)]. Lấy số lớn hơn nếu inverter đủ công suất. Thời gian sạc lại SOC ban đầu = điện đã rút khỏi pin / (công suất sạc AC × η sạc).</p>
+              <p>Mô hình công suất không đổi, ngắt toàn bộ tải khi quá công suất. Không xét dòng khởi động, suy giảm, nhiệt độ, tự tiêu thụ, đặc tính xả của ắc quy chì hay sạc giảm dòng. Bảng so sánh giữ nguyên giới hạn công suất từng bộ. Chưa xác nhận tương thích điện áp, BMS hoặc giới hạn ghép bộ. Không dùng để quyết định đấu nối.</p>
+              <p>Battery Lab mô phỏng một lần mất điện độc lập. Mục sản lượng năm vẫn tính hệ không lưu trữ.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Wire & Voltage Drop -->
+    <section id="wire" class="layout" hidden>
+      <div class="panel">
+        <div class="row"><h2>Thông số tuyến dây</h2><button type="button" id="wReset" class="link">Đặt lại dây</button></div>
+        <label>Loại mạch
+          <select id="wMode">
+            <option value="dc">DC · một chiều</option>
+            <option value="one">AC · một pha</option>
+            <option value="three">AC · ba pha cân bằng</option>
+          </select>
+        </label>
+        <div id="wImport"></div>
+        <p id="origin" aria-live="polite"></p>
+        <form id="wireForm">
+          <div id="wTop"></div>
+          <div id="wAC" class="pair"></div>
+          <div class="pair" id="wPair"></div>
+          <label>Vật liệu dây dẫn<select id="wMetal"><option value="cu">Đồng (Cu)</option><option value="al">Nhôm (Al)</option></select></label>
+          <label>Tiết diện đang xét (mm²)<select id="wSize"></select></label>
+          <div id="wLimit"></div>
+        </form>
+        <p>Chiều dài tính từ đầu đến cuối tuyến, không nhân đôi. Ngưỡng sụt áp do bạn đặt để khảo sát.</p>
+        <hr>
+        <button type="button" id="wSave">Lưu cấu hình dây</button>
+        <p id="saveNote" role="status"></p>
+      </div>
+      <div class="stack">
+        <div class="flag fail" id="wErr" hidden role="alert"></div>
+        <div id="wOut" class="stack">
+          <div class="banner">
+            <small id="wTitle"></small>
+            <strong id="wDrop"></strong>
+            <p id="wVolt"></p>
+            <div class="scale"><div id="fillW"></div><i id="markW"></i></div>
+            <div class="row"><small>0%</small><small id="wTarget"></small><small id="maxW"></small></div>
+          </div>
+          <div class="metrics">
+            <div class="panel metric"><p>Dòng điện</p><b id="wAmp"></b><small>A · mỗi dây</small></div>
+            <div class="panel metric"><p>Tổn thất nhiệt</p><b id="wLoss"></b><small>W · toàn tuyến</small></div>
+            <div class="panel metric"><p>Cỡ theo sụt áp</p><b id="wMin"></b><small>mm² · trong danh sách</small></div>
+          </div>
+          <article class="panel">
+            <h2>So sánh đồng và nhôm</h2>
+            <div id="wStatus" class="flag" role="status"></div>
+            <table>
+              <thead><tr><th>Vật liệu</th><th>ΔU (%)</th><th>Mất (W)</th><th>Cỡ¹ (mm²)</th></tr></thead>
+              <tbody id="wTable"></tbody>
+            </table>
+            <p>¹ Cỡ nhỏ nhất thỏa mục tiêu sụt áp trong danh sách. Hai cột giữa dùng cùng tiết diện đang xét.</p>
+            <div class="choice" id="wChoices"></div>
+            <p><b>Chỉ dùng để học.</b> Chưa kiểm tra khả năng tải dòng, cách lắp đặt, nhiệt độ, bó cáp, ngắn mạch, bảo vệ hay đầu nối phù hợp với nhôm. Không chọn dây thi công chỉ từ kết quả này.</p>
+          </article>
+          <article class="panel">
+            <div class="row"><h2>Phép tính từng bước</h2><button type="button" class="link" id="wCsv">Tải CSV</button></div>
+            <div id="wSteps"></div>
+            <p id="wExplain"></p>
+          </article>
+        </div>
+        <details class="panel">
+          <summary>Giả định và tài liệu tham khảo</summary>
+          <p>P là công suất tác dụng truyền qua tuyến. U là điện áp DC, điện áp một pha hoặc điện áp dây–dây của hệ ba pha cân bằng. Dùng tải hình sin có cosφ trễ. X là điện kháng mỗi dây theo km, bỏ qua ở DC.</p>
+          <p>Dùng điện trở quy ước R = 23,7/S cho đồng và 37,6/S cho nhôm (Ω/km), S tính bằng mm². X mặc định 0,08 Ω/km chỉ là giả định AC. Dữ liệu thực có thể khác theo loại cáp và nhiệt độ.</p>
+          <p>Với nguồn PV phát lên lưới, có thể xuất hiện tăng áp ở đầu inverter. Công cụ này chỉ tính độ lớn chênh áp xấp xỉ theo mô hình tải, không mô phỏng điện áp lưới. Tổn thất tại một điểm làm việc chưa được trừ vào sản lượng năm.</p>
+          <p><a href="https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions" target="_blank" rel="noopener">Schneider Electric · Công thức sụt áp</a></p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. PV String & MPPT Designer -->
+    <div id="designer" class="layout">
+      <aside class="panel">
+        <div class="row"><h2>Cấu hình PV</h2><button type="button" class="link" id="clearPV">Đặt lại PV</button></div>
+        <p>Chọn mã ở mục Thiết bị hoặc nhập tay theo tài liệu hãng.</p>
+        <form id="pvform">
+          <div class="pair" id="systemPV"></div>
+          <hr>
+          <h2>Tấm pin tại STC</h2>
+          <div class="pair" id="modulePV"></div>
+          <hr>
+          <h2>Nhiệt độ tế bào</h2>
+          <div class="pair" id="tempPV"></div>
+          <p style="margin-top:10px">Nhập nhiệt độ cell, không dùng nhiệt độ không khí thay cho nhiệt độ cell nóng nhất.</p>
+          <hr>
+          <h2>Inverter</h2>
+          <div class="pair" id="inverterPV"></div>
+          <p style="margin-top:10px">Các MPPT giả định có cùng giới hạn. Dòng điện giới hạn tính cho mỗi MPPT.</p>
+        </form>
+      </aside>
+      <div class="stack">
+        <div class="panel" id="eqApplied">
+          <div class="row"><h2>Thông số khớp với</h2><button type="button" class="link" id="eqBack">Chọn thiết bị</button></div>
+          <b id="eqActiveP"></b> · <b id="eqActiveI"></b>
+          <p id="eqInfo"></p>
+          <div id="eqOver" class="flag warn" hidden></div>
+        </div>
+        <div id="badpv" class="flag fail" hidden role="alert"></div>
+        <div class="banner" id="summaryPV" aria-live="polite"></div>
+        <div class="panel">
+          <div class="row"><h2>Phân bổ chuỗi</h2><button type="button" class="primary" id="pick">Tự chia chuỗi</button></div>
+          <p>Mỗi MPPT nhận các chuỗi cùng số tấm. Đặt số chuỗi bằng 0 để bỏ trống MPPT.</p>
+          <div id="tracks"></div>
+          <div id="match" role="status"></div>
+          <div id="suggest"></div>
+        </div>
+        <div id="analysisPV" class="stack"></div>
+        <details class="panel" id="explain">
+          <summary>Đọc công thức và thông số</summary>
+          <p><b>STC</b> là điều kiện thử chuẩn. Voc là điện áp hở mạch, Isc là dòng ngắn mạch. Vmp và Imp là điện áp và dòng tại điểm công suất cực đại. MPPT là bộ dò điểm công suất cực đại của inverter.</p>
+          <p><b>Điện áp theo nhiệt độ</b><br>V(T) = V tại STC × [1 + β/100 × (T − 25)]. Dùng riêng βVoc và βVmp theo %/°C. Không dùng hệ số nhiệt công suất thay cho βVmp. Mô hình tuyến tính này giả định hệ số âm hoặc bằng 0 và bỏ qua thay đổi bức xạ.</p>
+          <p><b>Nối tiếp S tấm</b><br>Điện áp chuỗi = S × điện áp một tấm. Cận dưới S = làm tròn lên (MPPT min / Vmp nóng). Cận trên S = làm tròn xuống giá trị nhỏ hơn giữa DC max / Voc lạnh và MPPT max / Vmp lạnh.</p>
+          <p><b>Song song P chuỗi</b><br>Imp tổng = P × Imp. Isc tổng tại STC = P × Isc. Dòng kiểm tra = Isc tổng × k. Hệ số k để khảo sát dự phòng theo giả định của bạn, mặc định 1 chỉ so sánh tại STC. Cần đối chiếu điều kiện bức xạ, nhiệt độ, pin hai mặt và hướng dẫn hãng khi chọn k.</p>
+          <p><b>Giới hạn</b><br>Vượt dòng làm việc có thể gây giới hạn công suất. Vượt Voc tối đa hoặc Isc cho phép là cảnh báo riêng. Chưa kiểm tra điện áp khởi động, công suất DC tối đa, giới hạn từng đầu cắm, dung sai, bảo vệ hoặc dây dẫn. Tỷ lệ DC/AC chỉ để tham khảo. Sơ đồ nguyên lý phục vụ học tập, không dùng làm bản vẽ thi công.</p>
+          <p>Đọc thêm <a href="https://www.pvsyst.com/help/project-design/grid-connected-system-definition/array-voltage-sizing-according-to-inverter.html" target="_blank" rel="noopener">PVsyst · Giới hạn điện áp chuỗi</a> và <a href="https://manuals.sma.de/SBSExx-US-50/en-US/12406857099.html" target="_blank" rel="noopener">SMA · Yêu cầu đầu vào theo mẫu máy</a>.</p>
+        </details>
+      </div>
+    </div>
+
+    <!-- 7. Yield, Irradiance & Cost / EVN ROI -->
+    <div id="oldPV" hidden>
+      <section class="panel" id="sunLab">
+        <div class="row"><h2>Bức xạ mặt trời</h2><span id="solarBadge"></span></div>
+        <div class="modes">
+          <button type="button" id="citySolar">TP.HCM ngoại tuyến</button>
+          <button type="button" id="onlineSolar" aria-expanded="false">Tra theo vị trí</button>
+          <button type="button" id="handSolar">Nhập PSH</button>
+          <button type="button" id="storedSolar" hidden>Dùng bản đã tải</button>
+        </div>
+        <div id="solarNet" hidden>
+          <div class="locgrid">
+            <label>Vị trí gần đúng
+              <select id="sPlace">
+                <option>TP.HCM</option>
+                <option>Hà Nội</option>
+                <option>Đà Nẵng</option>
+                <option>Nha Trang</option>
+                <option>Cần Thơ</option>
+                <option>Phan Rang</option>
+                <option>Nhập tọa độ</option>
+              </select>
+            </label>
+            <label>Vĩ độ (°)<input id="sLat" type="number" required min="-90" max="90" step="any" value="10.8231"></label>
+            <label>Kinh độ (°)<input id="sLon" type="number" required min="-180" max="180" step="any" value="106.6297"></label>
+            <label>Năm<select id="sYear"></select></label>
+            <label>Độ nghiêng (°)<input id="sTilt" type="number" required min="0" max="90" step="any" value="10"></label>
+            <label>Hướng mái
+              <select id="sAz">
+                <option value="0">Nam</option>
+                <option value="-45">Đông Nam</option>
+                <option value="-90">Đông</option>
+                <option value="-135">Đông Bắc</option>
+                <option value="180">Bắc</option>
+                <option value="135">Tây Bắc</option>
+                <option value="90">Tây</option>
+                <option value="45">Tây Nam</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="button" id="sLoad" class="primary">Tải dữ liệu năm</button>
+            <a id="sRaw" target="_blank" rel="noopener">Mở dữ liệu gốc</a>
+            <button type="button" id="sFile">Nhập JSON gốc</button>
+            <input type="file" hidden id="sJson" accept=".json,application/json">
+          </div>
+          <p>Open-Meteo nhận tọa độ và thông số mái khi bạn tải hoặc mở dữ liệu gốc. Dùng giờ Việt Nam UTC+7. Độ nghiêng tính từ phương ngang. Nếu trình duyệt chặn tải trực tiếp, hãy mở dữ liệu gốc, lưu JSON rồi nhập lại với cùng thông số.</p>
+          <p>Dữ liệu lịch sử theo giờ từ mô hình ERA5, không phải số đo tại mái. Đổi thông số rồi bấm tải để áp dụng. <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Open-Meteo · CC BY 4.0</a></p>
+        </div>
+        <p id="solarMsg" role="status"></p>
+        <div class="srcline">
+          <div class="sStat"><b id="totalRad"></b><span id="avgRad"></span></div>
+          <p id="sourceRad"></p>
+        </div>
+        <details id="sDetails">
+          <summary>Bảng bức xạ 12 tháng và cách tính</summary>
+          <table id="solarTable">
+            <thead><tr><th>Tháng</th><th>Ngày</th><th>kWh/m²</th><th>PSH (h/ngày)</th></tr></thead>
+            <tbody id="radBody"></tbody>
+          </table>
+          <p>Điện tháng (kWh) ≈ công suất (kWp) × tổng bức xạ tháng (kWh/m²) ÷ 1 kW/m² × PR. Dữ liệu theo giờ được cộng theo tháng rồi chia 1.000 để đổi Wh/m² thành kWh/m². Không tính bóng che cục bộ hay cắt đỉnh inverter.</p>
+          <p><a href="https://congbao.hochiminhcity.gov.vn/DKC.MFiles.CB/Gazette/DownLoadFileResult/32738#page=74" target="_blank" rel="noopener">Công báo TP.HCM · Quyết định 2305/QĐ-UBND năm 2012</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Dữ liệu thời tiết Open-Meteo</a></p>
+        </details>
+      </section>
+
+      <div class="layout">
+        <aside class="panel">
+          <div class="row"><h2>Thông số hệ thống</h2><button type="button" class="link" id="reset">Đặt lại PV</button></div>
+          <form id="form">
+            <div class="pair" id="modules"></div>
+            <div id="setup"></div>
+            <hr>
+            <h2>Chi phí &amp; tiêu thụ</h2>
+            <div id="cost"></div>
+          </form>
+          <p style="margin-top:14px">Tỷ lệ tự dùng là phần điện mặt trời được dùng ngay tại nhà. Điện dư tạm tính 0 đồng.</p>
+          <p class="bad" hidden id="error" role="alert"></p>
+        </aside>
+
+        <section class="stack" id="results">
+          <div class="hero">
+            <p>Sản lượng điện ước tính</p>
+            <b id="annual"></b> <span>kWh/năm</span>
+            <p id="daily"></p>
+            <div class="tag" id="capacity"></div>
+            <svg viewBox="0 0 430 250" aria-hidden="true">
+              <defs>
+                <radialGradient id="halo"><stop stop-color="#ffcc78" stop-opacity=".68"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+                <linearGradient id="cell" x2="1" y2="1"><stop stop-color="#3586d3"/><stop offset="1" stop-color="#112a62"/></linearGradient>
+                <pattern id="cells" width="17" height="15" patternUnits="userSpaceOnUse"><path d="M17 0H0V15" stroke="#b8e3ff" stroke-width="1" fill="none"/></pattern>
+                <g id="module"><rect width="85" height="60" fill="url(#cell)"/><rect width="85" height="60" fill="url(#cells)" stroke="#d4edff" stroke-width="2"/></g>
+              </defs>
+              <circle cx="317" cy="83" r="123" fill="url(#halo)"/>
+              <circle cx="317" cy="83" r="41" fill="#ffcb61"/>
+              <path d="M0 216L110 145L164 166L272 90L363 132L430 88V250H0" fill="#386eb0" opacity=".7"/>
+              <path d="M0 245L127 192L210 204L384 135L430 146V250H0" fill="#133c72"/>
+              <path d="M112 160v64m213-71v77M112 219l90-78m123 83-75-66" stroke="#92bada" stroke-width="7"/>
+              <g transform="matrix(.89 -.13 -.49 .8 102 130)">
+                <rect x="-3" y="4" width="360" height="129" fill="#759abc"/>
+                <use href="#module" x="0" y="0"/><use href="#module" x="89" y="0"/><use href="#module" x="178" y="0"/><use href="#module" x="267" y="0"/>
+                <use href="#module" x="0" y="64"/><use href="#module" x="89" y="64"/><use href="#module" x="178" y="64"/><use href="#module" x="267" y="64"/>
+              </g>
+            </svg>
+          </div>
+          <div class="metrics">
+            <div class="panel metric"><p>Điện tự dùng</p><b id="use"></b><small>kWh/năm</small></div>
+            <div class="panel metric"><p>Tiết kiệm</p><b id="money"></b><small>triệu đồng/năm</small></div>
+            <div class="panel metric"><p>Hoàn vốn</p><b id="years"></b><small>năm · đơn giản</small></div>
+          </div>
+          <article class="panel">
+            <div class="row">
+              <h2>Sản lượng theo tháng</h2>
+              <div class="tabs">
+                <button type="button" id="energy" aria-pressed="true">kWh</button>
+                <button type="button" id="cash" aria-pressed="false">Tiền điện</button>
+              </div>
+            </div>
+            <div class="legend" id="legend"></div>
+            <div class="plot" id="plot"></div>
+            <div class="details" id="point"></div>
+            <p id="radNote" style="margin-top:12px">Chọn cột để xem từng tháng. Mô hình dùng cùng số giờ nắng đỉnh mỗi ngày, nên chênh lệch giữa các tháng chỉ do số ngày.</p>
+          </article>
+          <article class="panel">
+            <div class="row"><h2>Kiểm tra phép tính</h2><button type="button" class="link" id="csv">Tải CSV</button></div>
+            <div id="math"></div>
+          </article>
+        </section>
+      </div>
+
+      <details class="panel" style="margin-top:18px">
+        <summary>Cách đọc kết quả và giới hạn mô phỏng</summary>
+        <p>PSH là số giờ nắng đỉnh tương đương trên mặt phẳng tấm pin mỗi ngày. PR là tỷ lệ hiệu suất tổng hợp sau tổn thất. Với PR 80%, mô hình giả định mất 20% sản lượng lý tưởng. Chế độ PSH cố định dùng năm 365 ngày.</p>
+        <p>Giá điện là mức chi phí tránh được trên mỗi kWh tự dùng. Hoàn vốn đơn giản chưa xét lãi vay, thay thiết bị, bảo trì, suy giảm hay biến động giá điện. Tỷ lệ DC/AC chỉ để tham khảo, chưa kiểm tra giới hạn điện áp, dòng điện hay mô phỏng cắt đỉnh.</p>
+        <p>Đây là ước tính học tập. Không thay thế khảo sát tại công trình. Có thể tra bức xạ tại <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener">PVGIS</a>. Nếu dùng dữ liệu bức xạ để tính PSH, đừng nhập sản lượng đã trừ tổn thất thay cho PSH.</p>
+      </details>
+    </div>
+
+    <footer>Tài Solar Engineering Pro · Dữ liệu lưu trên trình duyệt này. Sao lưu JSON hoặc dùng Chia sẻ Cloud để chuyển thiết bị.</footer>
+  </main>
+
+  <script src="./solar.js"></script>
+  <script src="./lights.js"></script>
+  <script src="./home.js"></script>
+  <script src="./evn-roi.js"></script>
+  <script src="./solax-ui.js"></script>
+  <script src="./cloud-sync.js"></script>
+</body>
+</html>

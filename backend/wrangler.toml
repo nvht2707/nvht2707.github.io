@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-RATE_SALT = "tai-world-edge-v1"
+RATE_SALT = "tai-world-edge-salt"
 
 # Tạo D1 database: npx wrangler d1 create tai-world-db
 # Sau đó dán database_id vào khối dưới và chạy:

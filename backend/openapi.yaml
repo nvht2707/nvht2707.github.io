@@ -1,10 +1,11 @@
 openapi: 3.1.0
 info:
   title: TAI.WORLD & Tài Solar Backend API
-  version: 1.0.0
+  version: 2026.12
   description: >
-    Serverless Edge / Node.js API powering recruiter contact inquiries (with Telegram alert delivery),
-    cloud-shareable Tài Solar project snapshots, and cached portfolio/GitHub telemetry.
+    Lean zero-dependency Web-Standard API (shared core across Cloudflare Workers + D1 and local Node.js).
+    Powers recruiter contact inquiries (Telegram alerts), cloud-shareable Tài Solar project snapshots,
+    and cached portfolio telemetry.
 servers:
   - url: https://api.tai-world.workers.dev
     description: Cloudflare Workers Edge Production
@@ -14,59 +15,23 @@ paths:
   /api/health:
     get:
       operationId: getHealth
-      summary: Service liveness and version check
+      summary: Service liveness and runtime info
       responses:
         '200':
           description: Service healthy
-          headers:
-            X-Request-ID:
-              schema: { type: string }
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [ok, service, version, timestamp, requestId]
-                properties:
-                  ok: { type: boolean }
-                  service: { type: string }
-                  version: { type: string }
-                  runtime: { type: string }
-                  uptimeSec: { type: integer }
-                  timestamp: { type: string, format: date-time }
-                  requestId: { type: string }
 
   /api/stats:
     get:
       operationId: getPortfolioStats
-      summary: Cached GitHub profile stats and portfolio aggregate metrics
+      summary: Cached GitHub profile stats and active counts
       responses:
         '200':
-          description: Aggregate stats returned (graceful fallback if GitHub is unreachable)
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [ok, data, requestId]
-                properties:
-                  ok: { type: boolean }
-                  data:
-                    type: object
-                    properties:
-                      githubRepos: { type: integer }
-                      githubFollowers: { type: integer }
-                      sharedSolarProjects: { type: integer }
-                      inquiriesReceived: { type: integer }
-                      cachedAt: { type: string, format: date-time }
-                  requestId: { type: string }
+          description: Aggregate stats returned with graceful fallback
 
   /api/contact:
     post:
       operationId: submitContactInquiry
       summary: Submit a recruiter or collaboration inquiry
-      description: >
-        Validates payload, drops honeypot spam silently, enforces sliding-window rate limits
-        (5 requests per 15 minutes per IP), persists the inquiry, and forwards an alert to Telegram
-        when TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets are configured.
       requestBody:
         required: true
         content:
@@ -79,18 +44,24 @@ paths:
                 email: { type: string, format: email, maxLength: 254 }
                 organization: { type: string, maxLength: 120 }
                 message: { type: string, minLength: 10, maxLength: 2000 }
-                website:
-                  type: string
-                  description: Hidden honeypot field; must remain empty.
+                website: { type: string, description: Hidden honeypot field }
       responses:
-        '201':
-          description: Inquiry accepted and persisted
-        '400':
-          description: Validation error
-        '429':
-          description: Rate limit exceeded
+        '201': { description: Inquiry accepted and persisted }
+        '400': { description: Validation error }
+        '429': { description: Rate limit exceeded }
 
   /api/solar/projects:
+    get:
+      operationId: listSolarProjectSnapshots
+      summary: List recent active Tài Solar cloud snapshots (metadata only)
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 50, default: 12 }
+      responses:
+        '200': { description: List of active project metadata }
+
     post:
       operationId: createSolarProjectSnapshot
       summary: Save a shareable Tài Solar project configuration
@@ -114,12 +85,10 @@ paths:
                 city: { type: string, maxLength: 80 }
                 payload: { type: object }
       responses:
-        '201':
-          description: Snapshot saved and shareable ID returned
-        '400':
-          description: Invalid payload or exceeds 64 KB limit
-        '429':
-          description: Rate limit exceeded
+        '201': { description: Snapshot saved, returns project and one-time deleteToken }
+        '200': { description: Deduplicated response for existing Idempotency-Key }
+        '400': { description: Validation error or payload > 64 KB }
+        '429': { description: Rate limit exceeded }
 
   /api/solar/projects/{id}:
     get:
@@ -129,11 +98,24 @@ paths:
         - name: id
           in: path
           required: true
-          schema:
-            type: string
-            pattern: '^[a-z0-9-]{4,32}$'
+          schema: { type: string, pattern: '^[a-z0-9-]{4,32}$' }
       responses:
-        '200':
-          description: Snapshot found
-        '404':
-          description: Snapshot not found or expired
+        '200': { description: Snapshot found }
+        '404': { description: Snapshot not found or expired }
+
+    delete:
+      operationId: deleteSolarProjectSnapshot
+      summary: Revoke a saved Tài Solar snapshot using its delete token
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[a-z0-9-]{4,32}$' }
+        - name: X-Delete-Token
+          in: header
+          required: true
+          schema: { type: string, maxLength: 80 }
+      responses:
+        '200': { description: Snapshot deleted }
+        '403': { description: Missing or invalid delete token }
+        '404': { description: Snapshot not found }

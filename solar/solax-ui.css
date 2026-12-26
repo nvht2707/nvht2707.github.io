@@ -1,0 +1,676 @@
+/* ==========================================================================
+   TÀI SOLAR · SolaX-Inspired Deep Ocean App Interface
+   Dual-Mode (Thợ / Người dùng) · 6-Tab Bottom Dock · 3D Sun-Path Dome
+   ========================================================================== */
+
+:root {
+  --sx-bg-top: #0d3a5f;
+  --sx-bg-mid: #0a2a47;
+  --sx-bg-bot: #071729;
+  --sx-card: #0c192b;
+  --sx-card-2: #112238;
+  --sx-card-hi: #162c47;
+  --sx-border: rgba(164, 204, 240, 0.14);
+  --sx-border-hi: rgba(120, 184, 248, 0.34);
+  --sx-ink: #f4f8ff;
+  --sx-muted: #9eb9d6;
+  --sx-blue: #1c73e8;
+  --sx-blue-hi: #3b8ef7;
+  --sx-gold: #f6be3b;
+  --sx-red: #df5b52;
+  --sx-teal: #2dd4a8;
+  --sx-dock-h: 72px;
+}
+
+/* App Shell Background when in Consumer Mode */
+body.sx-user-mode {
+  background: linear-gradient(180deg, var(--sx-bg-top) 0%, var(--sx-bg-mid) 44%, var(--sx-bg-bot) 100%);
+  background-attachment: fixed;
+  color: var(--sx-ink);
+  min-height: 100dvh;
+  padding-bottom: calc(var(--sx-dock-h) + 84px + env(safe-area-inset-bottom));
+}
+body.sx-user-mode header {
+  background: rgba(11, 44, 73, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+body.sx-user-mode header nav button {
+  background: #081526;
+  border: 1px solid rgba(164, 204, 240, 0.2);
+  border-radius: 14px;
+  color: #f4f8ff;
+}
+body.sx-user-mode header nav button.primary {
+  background: #1c73e8;
+  border-color: #3b8ef7;
+  color: #ffffff;
+}
+body.sx-user-mode header nav .icon-btn {
+  border-radius: 50%;
+}
+body.sx-user-mode #mobile11,
+body.sx-user-mode main.wrap > .lead,
+body.sx-user-mode main.wrap > .switch,
+body.sx-user-mode main.wrap > #pState,
+body.sx-user-mode main.wrap > #project10,
+body.sx-user-mode main.wrap > #roof,
+body.sx-user-mode main.wrap > #equipment,
+body.sx-user-mode main.wrap > #bat,
+body.sx-user-mode main.wrap > #wire,
+body.sx-user-mode main.wrap > #designer,
+body.sx-user-mode main.wrap > #oldPV,
+body.sx-user-mode main.wrap > footer {
+  display: none !important;
+}
+body.sx-user-mode #sunBack {
+  margin: 10px 0 8px !important;
+  background: rgba(10, 22, 38, 0.65);
+  border-color: rgba(255, 215, 120, 0.25);
+  color: #ffe299;
+}
+
+body.sx-pro-mode #sxApp,
+body.sx-pro-mode #sxStickyBar,
+body.sx-pro-mode #sxDock {
+  display: none !important;
+}
+body.sunOpen #sxRoleWrap,
+body.sunOpen #sxApp,
+body.sunOpen #sxStickyBar,
+body.sunOpen #sxDock {
+  display: none !important;
+}
+
+/* Prominent Role Switcher (Thợ | Người dùng) */
+#sxRoleWrap {
+  width: min(560px, 100%);
+  margin: 12px auto 16px;
+}
+.sx-role-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #081322;
+  border: 1px solid rgba(164, 204, 240, 0.14);
+  border-radius: 16px;
+  padding: 5px;
+  gap: 5px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.sx-role-switch button {
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #c7daef;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 10px 14px;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.sx-role-switch button:hover:not(:disabled) {
+  color: #ffffff;
+  filter: none;
+}
+.sx-role-switch button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0b192c;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+/* Consumer App Container */
+#sxApp {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+/* Shared SolaX Cards */
+.sx-card {
+  background: var(--sx-card);
+  border: 1px solid var(--sx-border);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 14px 36px rgba(3, 10, 22, 0.34);
+}
+.sx-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.sx-card-head h2 {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.sx-pill-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(190, 218, 248, 0.22);
+  color: #eaf3ff;
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  font-weight: 650;
+  min-height: 40px;
+}
+.sx-pill-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(190, 218, 248, 0.42);
+  filter: none;
+}
+.sx-btn-blue {
+  background: var(--sx-blue);
+  border: 1px solid var(--sx-blue-hi);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 10px 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  min-height: 44px;
+  box-shadow: 0 6px 18px rgba(28, 115, 232, 0.32);
+}
+.sx-btn-blue:hover:not(:disabled) {
+  background: var(--sx-blue-hi);
+  filter: none;
+}
+
+/* Hero Recommendation (Tab: Nhu cầu) */
+.sx-hero-text {
+  padding: 2px 4px 0;
+}
+.sx-hero-text h1 {
+  color: #ffffff;
+  font-size: clamp(24px, 6.2vw, 31px);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+.sx-hero-text p {
+  color: #cbe0f5;
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+
+/* Interactive House Illustration Stage */
+.sx-house-stage {
+  display: grid;
+  place-items: center;
+  padding: 6px 0 2px;
+}
+.sx-house-stage svg {
+  width: min(360px, 94%);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 24px rgba(0, 10, 24, 0.28));
+}
+
+/* Roof Type Selector Grid (7 Vietnamese Roofs) */
+.sx-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c4daef;
+  margin: 0 0 10px;
+}
+.sx-roof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.sx-roof-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 5px 8px;
+  border-radius: 15px;
+  background: var(--sx-card-2);
+  border: 1.5px solid rgba(164, 204, 240, 0.14);
+  color: #e6f1ff;
+  font-size: 12px;
+  font-weight: 650;
+  min-height: 86px;
+  text-align: center;
+}
+.sx-roof-item::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sx-gold);
+}
+.sx-roof-item svg {
+  width: 58px;
+  height: 44px;
+  display: block;
+}
+.sx-roof-item[aria-pressed="true"] {
+  background: rgba(28, 115, 232, 0.2);
+  border-color: #5ca6ff;
+  box-shadow: 0 0 0 2px rgba(92, 166, 255, 0.25);
+  color: #ffffff;
+}
+
+/* Quick Form Controls inside Consumer Cards */
+.sx-field-group {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sx-border);
+}
+.sx-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sx-val-big {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--sx-gold);
+  font-variant-numeric: tabular-nums;
+}
+.sx-range {
+  width: 100%;
+  accent-color: #3b8ef7;
+  height: 28px;
+  margin: 4px 0 2px;
+  cursor: pointer;
+}
+.sx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sx-chip {
+  background: var(--sx-card-2);
+  border: 1px solid var(--sx-border);
+  color: #cfe2f7;
+  border-radius: 11px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 36px;
+}
+.sx-chip[aria-pressed="true"] {
+  background: var(--sx-blue);
+  border-color: var(--sx-blue-hi);
+  color: #ffffff;
+}
+.sx-select-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sx-select-box label {
+  margin: 0 0 5px;
+  font-size: 13px;
+  color: var(--sx-muted);
+}
+.sx-select-box select {
+  width: 100%;
+  min-height: 44px;
+  background-color: var(--sx-card-2);
+  border: 1px solid var(--sx-border);
+  border-radius: 13px;
+  color: #ffffff;
+  padding: 9px 30px 9px 12px;
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+/* Top Telemetry & Coverage Progress Strip (Tab: Nắng 3D + Biểu đồ) */
+.sx-top-strip {
+  background: rgba(8, 22, 40, 0.72);
+  border: 1px solid var(--sx-border);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+.sx-kpi-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.sx-kpi-3 b {
+  display: block;
+  font-size: clamp(19px, 4.6vw, 24px);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.sx-kpi-3 span {
+  display: block;
+  font-size: 13px;
+  color: var(--sx-muted);
+  margin-top: 2px;
+}
+.sx-bar-track {
+  margin-top: 12px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--sx-red);
+  overflow: hidden;
+}
+.sx-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f3b52f, #ffd263);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.sx-bar-cap {
+  margin-top: 7px;
+  font-size: 13.5px;
+  color: #d4e6f8;
+  font-weight: 500;
+}
+
+/* 3D Sun-Path Compass Dome (Tab: Nắng 3D — Screenshot 2!) */
+.sx-sun-dome-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2c71ba 0%, #5294cc 52%, #5ea0cf 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+#sxSunCanvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 0.82;
+  touch-action: none;
+  cursor: grab;
+}
+#sxSunCanvas:active { cursor: grabbing; }
+
+.sx-dome-note {
+  font-size: 13.5px;
+  color: #b7d0e9;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.sx-sun-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.sx-sun-metrics b {
+  display: block;
+  font-size: clamp(17px, 4.2vw, 22px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.22;
+  font-variant-numeric: tabular-nums;
+}
+.sx-sun-metrics span {
+  display: block;
+  font-size: 13px;
+  color: var(--sx-muted);
+  margin-top: 4px;
+}
+
+.sx-time-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.sx-time-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.sx-time-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sx-time-actions select {
+  min-height: 42px;
+  background-color: var(--sx-card-2);
+  border: 1px solid var(--sx-border-hi);
+  border-radius: 13px;
+  color: #ffffff;
+  padding: 6px 30px 6px 12px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* 12-Month Pill Grid (T1..T12) */
+.sx-months {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.sx-months button {
+  min-height: 44px;
+  border-radius: 13px;
+  background: var(--sx-card-2);
+  border: 1px solid var(--sx-border);
+  color: #e4f0ff;
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 8px 4px;
+}
+.sx-months button[aria-pressed="true"] {
+  background: var(--sx-blue);
+  border-color: var(--sx-blue-hi);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(28, 115, 232, 0.38);
+}
+
+/* Chart & Pricing Views inside Consumer Mode */
+.sx-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 170px;
+  padding: 14px 4px 24px;
+  border-bottom: 1px solid var(--sx-border);
+  background: repeating-linear-gradient(to top, rgba(164, 204, 240, 0.08) 0 1px, transparent 1px 25%);
+}
+.sx-chart-col {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sx-chart-col i {
+  display: block;
+  width: 78%;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #4ba3ff, #1b65cc);
+  transition: height 0.25s ease;
+}
+.sx-chart-col.peak i {
+  background: linear-gradient(180deg, #ffd366, #eb9f1e);
+}
+.sx-chart-col span {
+  position: absolute;
+  bottom: -22px;
+  font-size: 11px;
+  color: var(--sx-muted);
+  font-weight: 600;
+}
+
+.sx-price-list {
+  display: grid;
+  gap: 2px;
+}
+.sx-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--sx-border);
+  font-size: 14px;
+}
+.sx-price-row:last-child { border-bottom: 0; }
+.sx-price-row span { color: #c7dcf2; }
+.sx-price-row b { color: #ffffff; font-variant-numeric: tabular-nums; text-align: right; }
+.sx-price-total {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: rgba(45, 212, 168, 0.14);
+  border: 1px solid rgba(45, 212, 168, 0.32);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sx-price-total span { color: #a7f3de; font-weight: 650; }
+.sx-price-total b { color: #5ef2ca; font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.sx-preset-grid {
+  display: grid;
+  gap: 10px;
+}
+.sx-preset-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--sx-card-2);
+  border: 1px solid var(--sx-border);
+  color: #ffffff;
+}
+.sx-preset-card:hover:not(:disabled) {
+  border-color: var(--sx-blue-hi);
+  background: var(--sx-card-hi);
+  filter: none;
+}
+.sx-preset-card b { display: block; font-size: 15px; }
+.sx-preset-card small { display: block; color: var(--sx-muted); margin-top: 3px; font-size: 12.5px; }
+.sx-preset-tag {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(246, 190, 59, 0.16);
+  color: var(--sx-gold);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky Summary Strip above Bottom Dock (Screenshot 1 bottom!) */
+#sxStickyBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--sx-dock-h) + env(safe-area-inset-bottom));
+  z-index: 95;
+  background: rgba(11, 45, 76, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(164, 204, 240, 0.18);
+  padding: 10px 14px;
+}
+#sxStickyBar .sx-sticky-inner {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#sxStickyBar b {
+  display: block;
+  color: #ffffff;
+  font-size: clamp(16px, 4.3vw, 20px);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+#sxStickyBar span {
+  display: block;
+  color: #a9c6e4;
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+#sxStickyBar .sx-sticky-mid { text-align: center; }
+#sxStickyBar .sx-sticky-right { text-align: right; }
+
+/* Fixed 6-Tab Bottom App Dock (Screenshot 2 bottom!) */
+#sxDock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: rgba(9, 20, 35, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(164, 204, 240, 0.16);
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+}
+#sxDock .sx-dock-inner {
+  width: min(580px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+#sxDock button {
+  border: 0;
+  background: transparent;
+  color: #a4bdd8;
+  border-radius: 14px;
+  padding: 6px 2px;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+#sxDock button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#sxDock button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0b192c;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 420px) {
+  .sx-roof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sx-select-row { grid-template-columns: 1fr; }
+  #sxDock button { font-size: 10.5px; }
+}
+@media print {
+  #sxRoleWrap, #sxStickyBar, #sxDock { display: none !important; }
+}

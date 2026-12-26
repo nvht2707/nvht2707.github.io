@@ -1,5 +1,5 @@
 -- TAI.WORLD & Tài Solar · Production Database Schema
--- Compatible with Cloudflare D1 (SQLite) and easily portable to PostgreSQL.
+-- Compatible with Cloudflare D1 (SQLite) and portable to PostgreSQL.
 
 PRAGMA foreign_keys = ON;
 
@@ -23,6 +23,7 @@ CREATE INDEX IF NOT EXISTS idx_inquiries_email ON contact_inquiries (email);
 CREATE TABLE IF NOT EXISTS solar_projects (
     id TEXT PRIMARY KEY,
     idempotency_key TEXT UNIQUE,
+    delete_token_hash TEXT,
     title TEXT NOT NULL CHECK (length(trim(title)) BETWEEN 1 AND 120),
     kwp REAL NOT NULL CHECK (kwp > 0 AND kwp <= 10000),
     psh REAL NOT NULL CHECK (psh >= 1 AND psh <= 10),
@@ -36,11 +37,3 @@ CREATE TABLE IF NOT EXISTS solar_projects (
 
 CREATE INDEX IF NOT EXISTS idx_solar_projects_created ON solar_projects (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_solar_projects_expires ON solar_projects (expires_at);
-
--- 3. Privacy-Safe Daily Aggregate Telemetry (No PII)
-CREATE TABLE IF NOT EXISTS telemetry_daily (
-    event_type TEXT NOT NULL,
-    bucket_date TEXT NOT NULL,
-    count INTEGER NOT NULL DEFAULT 0 CHECK (count >= 0),
-    PRIMARY KEY (event_type, bucket_date)
-);

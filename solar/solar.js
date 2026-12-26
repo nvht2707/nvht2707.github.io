@@ -212,7 +212,7 @@ $('clearPV').onclick=$('reset').onclick=clearAll
 $('save').onclick=()=>{if(!showPV()){put('notice','Kiểm tra thông số chuỗi trước khi lưu.');return}try{localStorage.setItem(pvKey,JSON.stringify(readPV()));localStorage.setItem(key,JSON.stringify(inputs()));put('notice','Đã lưu hai mục PV trên trình duyệt này')}catch{put('notice','Trình duyệt đang chặn lưu dữ liệu')}}
 function tabPV(first){
 $('designer').hidden=!first;$('oldPV').hidden=first;$('designTab').setAttribute('aria-pressed',first);$('energyTab').setAttribute('aria-pressed',!first)
-$('leadPV').textContent=first?'Bản 1.0.1 · Kiểm tra sơ bộ cấu hình DC · Dữ liệu mẫu':'Bản 1.0.1 · Hòa lưới không lưu trữ · Sản lượng lý thuyết chưa xét cảnh báo MPPT'
+$('leadPV').textContent=first?'Kiểm tra sơ bộ cấu hình DC · Dữ liệu mẫu':'Hòa lưới không lưu trữ · Sản lượng lý thuyết chưa xét cảnh báo MPPT'
 }
 $('designTab').onclick=()=>tabPV(true);$('energyTab').onclick=()=>tabPV(false)
 syncPV();tabPV(true)
@@ -293,7 +293,7 @@ if(!w){tabPV(first);render();return}
 $('designer').hidden=$('oldPV').hidden=true
 for(let id of ['designTab','energyTab'])$(id).setAttribute('aria-pressed','false')
 $('save').disabled=false
-put('leadPV','Bản 1.0.1 · Dây dẫn và sụt áp · Tính cho một tuyến tại một điểm làm việc')
+put('leadPV','Dây dẫn và sụt áp · Tính cho một tuyến tại một điểm làm việc')
 importMenu();wireRender()}
 $('wireTab').onclick=()=>switchW(true);$('designTab').onclick=()=>switchW(false,true);$('energyTab').onclick=()=>switchW(false,false)
 switchW(true)}
@@ -364,7 +364,7 @@ $('bat').querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{$('bat_load')
 $('bReset').onclick=()=>{fs.forEach(([,id,,v])=>$('bat_'+id).value=v);$('bChem').selectedIndex=0;$('bSoc').value=90;$('bCursor').value=0;update()}
 for(let id of ['wireTab','energyTab','designTab']){let old=$(id).onclick;$(id).onclick=()=>{$('bat').hidden=true;$('batTab').setAttribute('aria-pressed','false');old()}}
 $('batTab').onclick=()=>{for(let id of ['wire','oldPV','designer'])$(id).hidden=true;for(let id of ['wireTab','designTab','energyTab'])$(id).setAttribute('aria-pressed','false')
-$('bat').hidden=false;$('batTab').setAttribute('aria-pressed','true');$('save').onclick=save;put('leadPV','Bản 1.0.1 · Battery Lab · Mô phỏng một lần mất điện');update()}
+$('bat').hidden=false;$('batTab').setAttribute('aria-pressed','true');$('save').onclick=save;put('leadPV','Battery Lab · Mô phỏng một lần mất điện');update()}
 Object.assign(bridge10,{bRead:read,bUpdate:update,bList:fs})
 $('batTab').click()}
 initB()
@@ -433,7 +433,7 @@ let a=document.createElement('a');const outBlob11=new Blob(['\uFEFF'+data.map(ro
 for(let id of ['wireTab','designTab','energyTab','batTab']){let fn=$(id).onclick;$(id).onclick=()=>{$('equipment').hidden=true;$('eqTab').setAttribute('aria-pressed','false');$('save').hidden=false;fn();tag()}}
 $('eqTab').onclick=()=>{for(let id of ['wire','designer','bat','oldPV','save'])$(id).hidden=true
 for(let id of ['wireTab','designTab','energyTab','batTab'])$(id).setAttribute('aria-pressed','false')
-$('equipment').hidden=false;$('pdf').disabled=false;$('eqTab').setAttribute('aria-pressed','true');put('leadPV','Bản 1.0.1 · Dữ liệu thiết bị theo tài liệu hãng');put('notice','');preview()}
+$('equipment').hidden=false;$('pdf').disabled=false;$('eqTab').setAttribute('aria-pressed','true');put('leadPV','Dữ liệu thiết bị theo tài liệu hãng');put('notice','');preview()}
 $('eqBack').onclick=()=>$('eqTab').click()
 $('pvform').addEventListener('input',tag);$('form').addEventListener('input',tag);$('clearPV').addEventListener('click',tag);$('reset').addEventListener('click',tag)
 fill('p',match(panels)||panels[7]);fill('i',match(invs)||invs[14]);tag();$('eqTab').click();Object.assign(bridge10,{panels,invs,fill,preview,tag});initRoof({panels,fill,preview,applyEq,selected})}
@@ -1495,7 +1495,7 @@ $('roofTab').onclick=()=>{
  for(let id of ['wire','designer','bat','oldPV','equipment'])$(id).hidden=true
  for(let id of ['wireTab','designTab','energyTab','batTab','eqTab'])$(id).setAttribute('aria-pressed','false')
  $('roof').hidden=false;$('save').hidden=false;$('save').onclick=saveRoof;$('roofTab').setAttribute('aria-pressed','true')
- put('leadPV','Bản 1.0.1 · 3D Solar Designer · Mô phỏng mái và bóng che');refresh(false)}
+ put('leadPV','3D Solar Designer · Mô phỏng mái và bóng che');refresh(false)}
 $('rPickModel').onclick=()=>{if($('rModel').value!==String(lib.panels.indexOf(lib.selected('p')))){$('rModel').value=lib.panels.indexOf(lib.selected('p'));off.clear()}$('roofTab').click()}
 if(typeof bridge10!=='undefined')Object.assign(bridge10,{readRoof:roofValues10,restoreRoof:restore,config:shConfig,stop:stop9,current:()=>current,roofFields:defaultsList,freshRoof:{...defaults,...shDefault}})
 let savedRoof=null;try{savedRoof=JSON.parse(localStorage.getItem(roofKey)||localStorage.getItem('tai-roof08')||localStorage.getItem('tai-roof07'))}catch{}
@@ -1966,7 +1966,7 @@ function initProjects10(){
   return p
  }
  function unpack(raw){
-  if(raw?.version!==1||!Array.isArray(raw.items)||!raw.items.length||raw.items.length>150)throw Error('Chọn bản sao lưu Tài Solar V1.')
+  if(raw?.version!==1||!Array.isArray(raw.items)||!raw.items.length||raw.items.length>150)throw Error('Chọn bản sao lưu Tài Solar hợp lệ.')
   raw.items.forEach(validate)
   if(new Set(raw.items.map(p=>p.id)).size!==raw.items.length)throw Error('Trùng mã dự án.')
   return raw
@@ -2111,7 +2111,7 @@ function initProjects10(){
   for(let k of tabs)$(k).setAttribute('aria-pressed','false')
   pro.hidden=false;$('projectTab').setAttribute('aria-pressed','true')
   $('pdf').disabled=false;put('pdf','Hồ sơ PDF')
-  put('leadPV','V1.2 · Quản lý dự án và lập dự toán');put('notice','')
+  put('leadPV','Quản lý dự án và lập dự toán');put('notice','')
   save();group10();list();$('pRows').replaceChildren();refresh10(true,true);sub(pane)
  }
  const tabs=['roofTab','designTab','energyTab','wireTab','batTab','eqTab']
@@ -2186,7 +2186,7 @@ function initProjects10(){
   }catch{notice10('Không tạo được tệp. Kiểm tra dữ liệu và thử lại.',true)}
  }
  $('pCsv').onclick=()=>output('csv');$('pQuote').onclick=()=>output('quote');$('pTech').onclick=()=>output('tech')
- $('pBackup').onclick=()=>{if(save(true))download10('Tai-Solar-V1-'+today10()+'.json',JSON.stringify(book,null,2),'application/json')}
+ $('pBackup').onclick=()=>{if(save(true))download10('Tai-Solar-Backup-'+today10()+'.json',JSON.stringify(book,null,2),'application/json')}
  $('pImport').onclick=()=>$('pFile').click()
  $('pFile').onchange=async()=>{
   let file=$('pFile').files[0];$('pFile').value=''
@@ -2198,7 +2198,7 @@ function initProjects10(){
    let dest=incoming.items.find(t=>t.id===incoming.active)||incoming.items[0]
    for(let q of incoming.items)q.id=code10()
    book.items.unshift(...incoming.items);open(dest);notice10('Đã thêm '+incoming.items.length+' dự án. Các dự án trước vẫn được giữ lại.')
-  }catch{notice10('Không thể nhập. Chọn JSON sao lưu từ V1.0 còn nguyên dữ liệu, tối đa 8 MB.',true)}
+  }catch{notice10('Không thể nhập. Chọn tệp JSON sao lưu Tài Solar còn nguyên dữ liệu, tối đa 8 MB.',true)}
  }
  document.addEventListener('input',e=>{if(!pro.contains(e.target))later()})
  document.addEventListener('click',e=>{if(!pro.contains(e.target)&&e.target.closest('button,[data-cell]'))later()})

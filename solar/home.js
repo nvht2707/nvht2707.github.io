@@ -9,7 +9,7 @@ const main=document.createElement('div')
 main.id='sunHome'
 main.innerHTML=`<div class="sunInner">
 <div class="sunBar">
-  <strong><i>☀</i> TÀI SOLAR <small>V1.2</small></strong>
+  <strong><i>☀</i> TÀI SOLAR <small>PRO</small></strong>
   <div class="sunBarRight">
     <button type="button" id="sunFx" aria-pressed="${fxOn}" aria-label="Bật hoặc tắt hiệu ứng chuyển động">✨ FX</button>
     <button type="button" id="sunGo">Dự án ↗</button>
@@ -70,7 +70,7 @@ document.body.append(main)
 const back=document.createElement('button')
 back.id='sunBack'
 back.type='button'
-back.textContent='⌂  Tổng quan năng lượng 3D  ·  V1.2'
+back.textContent='⌂  Tổng quan năng lượng 3D'
 document.querySelector('main.wrap').prepend(back)
 
 const canvas=$('sunModel'),ctx=canvas.getContext('2d')
