@@ -24,7 +24,7 @@
   const nav = $('nav');
   const mobile = matchMedia('(max-width: 860px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const pages = all('nav a').map(link => ({ link, section: $(link.hash.slice(1)) }));
+  const pages = all('nav a[href^="#"]').map(link => ({ link, section: $(link.hash.slice(1)) }));
   const fx = $('fx-toggle');
   const expenses = [];
   let toastTimer;
@@ -32,6 +32,7 @@
   // Live 24h Solar PV Mini-Simulator inside #about
   const pvHour = $('pv-hour');
   const pvPlay = $('pv-play');
+  const pvPlayLabel = pvPlay?.querySelector('span');
   const pvPresetBtns = all('.pv-presets button[data-kwp]');
   let pvKwp = 4.96;
   let pvTimer = 0;
@@ -87,7 +88,7 @@
       $('pv-glow').setAttribute('cy', cy);
     }
     if ($('pv-open')) {
-      $('pv-open').href = 'solar/?kwp=' + encodeURIComponent(String(pvKwp)) + '&psh=4.3&pr=80';
+      $('pv-open').href = 'solar/?kwp=' + encodeURIComponent(String(pvKwp)) + '&psh=4.33&pr=80';
     }
   }
 
@@ -97,7 +98,7 @@
     pvTimer = 0;
     if (pvPlay) {
       pvPlay.setAttribute('aria-pressed', 'false');
-      pvPlay.textContent = tr('▶ Chạy', '▶ Play');
+      if (pvPlayLabel) pvPlayLabel.textContent = tr('Chạy', 'Play');
     }
   }
 
@@ -124,6 +125,21 @@
     $('lang').title = $('lang').getAttribute('aria-label');
   }
 
+  function syncInquiryModeCopy() {
+    const note = $('form-mode-note');
+    const copyDraftBtn = $('copy-draft');
+    const submitSpan = inquirySubmit?.querySelector('span');
+    if (apiBase === null) {
+      if (note) note.hidden = false;
+      if (copyDraftBtn) copyDraftBtn.hidden = false;
+      if (submitSpan) submitSpan.textContent = tr('Soạn trong Email', 'Draft in email app');
+    } else {
+      if (note) note.hidden = true;
+      if (copyDraftBtn) copyDraftBtn.hidden = true;
+      if (submitSpan) submitSpan.textContent = tr('Gửi tin nhắn', 'Send message');
+    }
+  }
+
   function language(value) {
     root.lang = value;
     document.title = tr(titleVI, titleEN);
@@ -134,7 +150,8 @@
     for (const [el, vi, en] of placeholders) el.setAttribute('placeholder', tr(vi, en));
     $('toast').hidden = true;
     syncTools();
-    if (pvPlay) pvPlay.textContent = pvTimer ? tr('❚❚ Dừng', '❚❚ Pause') : tr('▶ Chạy', '▶ Play');
+    syncInquiryModeCopy();
+    if (pvPlayLabel) pvPlayLabel.textContent = pvTimer ? tr('Dừng', 'Pause') : tr('Chạy', 'Play');
     renderPvWidget();
     calculate();
     balance();
@@ -198,10 +215,10 @@
     for (const page of pages) {
       if (page.section && page.section.getBoundingClientRect().top <= threshold) active = page;
     }
-    if (max - scrollY < 3) {
+    if (max - scrollY < 3 && pages.length >= 5) {
       active = location.hash === '#quests' ? pages[3] : pages[4];
     }
-    if (current !== active) {
+    if (active && current !== active) {
       current?.link.removeAttribute('aria-current');
       active.link.setAttribute('aria-current', 'location');
       current = active;
@@ -216,7 +233,7 @@
     addEventListener(event, schedule, { passive: true });
   }
 
-  // Hero ambient sparks & fireflies
+  // Hero ambient sparks
   const stars = [[21,10],[34,15],[50,22],[46,42],[56,12],[62,7],[84,11],[90,23]];
   const flies = [[49,92],[53,77],[65,79],[69,70],[80,79],[85,88],[91,75],[96,64]];
   [...stars, ...flies].forEach(([x, y], i) => {
@@ -229,16 +246,6 @@
     new IntersectionObserver(([entry]) => {
       $('home').classList.toggle('paused', !entry.isIntersecting);
     }).observe($('home'));
-  }
-
-  // Subtle pointer spotlight glow on Bento Glass cards
-  for (const card of all('.glass')) {
-    card.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse' || root.dataset.fx === 'off' || reduced.matches) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - rect.left).toFixed(0) + 'px');
-      card.style.setProperty('--my', (e.clientY - rect.top).toFixed(0) + 'px');
-    });
   }
 
   // Live 24h Solar PV Mini-Simulator controls
@@ -262,7 +269,7 @@
         return;
       }
       pvPlay.setAttribute('aria-pressed', 'true');
-      pvPlay.textContent = tr('❚❚ Dừng', '❚❚ Pause');
+      if (pvPlayLabel) pvPlayLabel.textContent = tr('Dừng', 'Pause');
       pvTimer = setInterval(() => {
         const next = pvHour.valueAsNumber >= 18 ? 6 : pvHour.valueAsNumber + 0.25;
         pvHour.value = String(next);
@@ -291,7 +298,7 @@
     const co2KgYr = annual * 0.6766;
 
     $('kw').value = number(capacity) + ' kWp';
-    $('psh').value = number(sun, 1) + ' h';
+    $('psh').value = number(sun, 2) + ' h';
     $('pct').value = loss + '%';
     $('result').value = number(monthly, 0) + ' kWh';
     $('daily').textContent = number(daily, 1) + tr(' kWh/ngày · ', ' kWh/day · ') + number(annual, 0) + tr(' kWh/năm', ' kWh/yr');
@@ -433,40 +440,80 @@
     }, { passive: true });
   }
 
-  // Contact Inquiry Form -> Backend API (/api/contact) with graceful mailto fallback
+  // Contact Inquiry Form -> Backend API (/api/contact) with transparent mailto & copy fallback
   const inquiryForm = $('inquiry-form');
   const formStatus = $('form-status');
   const inquirySubmit = $('inquiry-submit');
+  const copyDraftBtn = $('copy-draft');
   const apiMeta = document.querySelector('meta[name="tai-api-base"]');
   const configuredApi = (apiMeta?.content || '').trim().replace(/\/+$/, '');
   const isLocalServer = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
   const apiBase = configuredApi || (isLocalServer ? '' : null);
 
+  function clearInvalid() {
+    for (const field of ['f-name', 'f-email', 'f-message']) {
+      const el = $(field);
+      if (el) {
+        el.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-describedby');
+      }
+    }
+  }
+
+  function flagInvalid(id, msg) {
+    clearInvalid();
+    formStatus.classList.add('err');
+    formStatus.textContent = msg;
+    const el = $(id);
+    if (el) {
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', 'form-status');
+      el.focus();
+    }
+  }
+
+  function readInquiryPayload() {
+    const fd = new FormData(inquiryForm);
+    return {
+      name: String(fd.get('name') || '').trim(),
+      email: String(fd.get('email') || '').trim(),
+      message: String(fd.get('message') || '').trim(),
+      website: String(fd.get('website') || '')
+    };
+  }
+
   if (inquiryForm && formStatus) {
+    inquiryForm.addEventListener('input', e => {
+      if (e.target.hasAttribute('aria-invalid')) {
+        e.target.removeAttribute('aria-invalid');
+        e.target.removeAttribute('aria-describedby');
+      }
+    });
+
+    if (copyDraftBtn) {
+      copyDraftBtn.onclick = () => {
+        const p = readInquiryPayload();
+        const draft = `To: 25154104@student.hcmute.edu.vn\nSubject: [TAI.WORLD] Liên hệ từ ${p.name || 'Khách'}\n\nNgười gửi: ${p.name || '—'} (${p.email || '—'})\n\n${p.message || ''}`;
+        copyText(draft, tr('Đã sao chép nội dung email', 'Email draft copied'));
+      };
+    }
+
     inquiryForm.addEventListener('submit', async e => {
       e.preventDefault();
-      const fd = new FormData(inquiryForm);
-      const payload = {
-        name: String(fd.get('name') || '').trim(),
-        email: String(fd.get('email') || '').trim(),
-        message: String(fd.get('message') || '').trim(),
-        website: String(fd.get('website') || '')
-      };
+      clearInvalid();
+      const payload = readInquiryPayload();
       formStatus.classList.remove('err');
 
       if (payload.name.length < 2) {
-        formStatus.classList.add('err');
-        formStatus.textContent = tr('Vui lòng nhập tên (ít nhất 2 ký tự).', 'Please enter your name (min 2 chars).');
+        flagInvalid('f-name', tr('Vui lòng nhập tên (ít nhất 2 ký tự).', 'Please enter your name (min 2 chars).'));
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) {
-        formStatus.classList.add('err');
-        formStatus.textContent = tr('Email chưa đúng định dạng.', 'Please enter a valid email.');
+        flagInvalid('f-email', tr('Email chưa đúng định dạng.', 'Please enter a valid email.'));
         return;
       }
       if (payload.message.length < 10) {
-        formStatus.classList.add('err');
-        formStatus.textContent = tr('Lời nhắn cần tối thiểu 10 ký tự.', 'Message needs at least 10 characters.');
+        flagInvalid('f-message', tr('Lời nhắn cần tối thiểu 10 ký tự.', 'Message needs at least 10 characters.'));
         return;
       }
 
@@ -474,7 +521,10 @@
         const subject = encodeURIComponent(`[TAI.WORLD] Liên hệ từ ${payload.name}`);
         const body = encodeURIComponent(`Người gửi: ${payload.name} (${payload.email})\n\n${payload.message}`);
         location.href = `mailto:25154104@student.hcmute.edu.vn?subject=${subject}&body=${body}`;
-        formStatus.textContent = tr('Đang mở ứng dụng Email để gửi trực tiếp.', 'Opening your email app to send directly.');
+        formStatus.textContent = tr(
+          'Đang mở ứng dụng Email. Nếu máy không tự mở, hãy bấm "Sao chép nội dung".',
+          'Opening your email app. If nothing opens, click "Copy message".'
+        );
         return;
       }
 
@@ -494,7 +544,8 @@
         formStatus.textContent = tr('Đã gửi thành công! Mình sẽ phản hồi sớm.', 'Sent! I will get back to you soon.');
       } catch (err) {
         formStatus.classList.add('err');
-        formStatus.textContent = err.message || tr('Lỗi kết nối, vui lòng gửi qua Email/Zalo.', 'Network error — please use Email or Zalo.');
+        formStatus.textContent = err.message || tr('Lỗi kết nối, vui lòng gửi qua Email/Zalo hoặc bấm Sao chép nội dung.', 'Network error — please use Email, Zalo, or Copy message.');
+        if (copyDraftBtn) copyDraftBtn.hidden = false;
       } finally {
         inquirySubmit.disabled = false;
       }

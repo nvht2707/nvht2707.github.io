@@ -3,15 +3,18 @@
 (() => {
   'use strict';
 
-  const THEME_KEY = 'tai-solar-theme';
+  const THEME_KEY = 'tai-theme-v4';
+  const LEGACY_THEME_KEY = 'tai-solar-theme';
   const TOKEN_KEY = 'tai-solar-cloud-tokens';
   const $ = id => document.getElementById(id);
 
-  // 1. Theme Toggle (Light Blueprint / SCADA Dark)
+  // 1. Theme Toggle (Light Blueprint / Dark Telemetry, synced with TAI.WORLD)
   const themeBtn = $('themeToggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   function applyTheme(mode) {
     const dark = mode === 'dark';
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (themeMeta) themeMeta.content = dark ? '#070d18' : '#f1f5fa';
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', String(dark));
       themeBtn.title = dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối';
@@ -20,9 +23,10 @@
   }
 
   let savedTheme = null;
-  try { savedTheme = localStorage.getItem(THEME_KEY); } catch {}
+  try { savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY); } catch {}
   if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
   else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
+  else applyTheme('light');
 
   themeBtn?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -101,13 +105,27 @@
 
   // 3. Auto-load shared project (?project=pv-xxxxxxxx)
   const shareId = new URLSearchParams(location.search).get('project');
-  if (shareId && /^[a-z0-9-]{4,32}$/.test(shareId) && apiBase !== null) {
-    fetch(`${apiBase}/api/solar/projects/${encodeURIComponent(shareId)}`)
-      .then(r => (r.ok ? r.json() : null))
-      .then(res => {
-        if (res?.ok && res.project) applySnapshot(res.project);
-      })
-      .catch(() => {});
+  if (shareId && /^[a-z0-9-]{4,32}$/.test(shareId)) {
+    const showCloudWarn = msg => {
+      const notice = $('notice');
+      if (notice) notice.textContent = msg;
+    };
+    if (apiBase === null) {
+      showCloudWarn('Liên kết bản lưu Cloud cần máy chủ API để tải — đang dùng cấu hình mặc định.');
+    } else {
+      fetch(`${apiBase}/api/solar/projects/${encodeURIComponent(shareId)}`)
+        .then(r => {
+          if (!r.ok) throw new Error('not_found');
+          return r.json();
+        })
+        .then(res => {
+          if (res?.ok && res.project) applySnapshot(res.project);
+          else showCloudWarn('Không tìm thấy bản lưu Cloud (liên kết có thể đã hết hạn hoặc bị thu hồi).');
+        })
+        .catch(() => {
+          showCloudWarn('Không tải được bản lưu Cloud (liên kết có thể đã hết hạn hoặc mất kết nối).');
+        });
+    }
   }
 
   // 4. Cloud Share Dialog UI

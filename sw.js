@@ -1,11 +1,20 @@
 /* TAI.WORLD Service Worker · Network-First for HTML/CSS/JS so updates appear immediately */
-const CACHE_NAME = 'tai-world-v4.0';
+const CACHE_NAME = 'tai-world-v4.1';
 const PRECACHE = [
   './',
   './index.html',
-  './tai-site.css?v=4.0',
-  './tai-site.js?v=4.0',
+  './tai-site.css?v=4.1',
+  './tai-site.js?v=4.1',
   './cv/',
+  './solar/',
+  './solar/app.css',
+  './solar/solax-ui.css',
+  './solar/home.css',
+  './solar/solar.js',
+  './solar/home.js',
+  './solar/evn-roi.js',
+  './solar/solax-ui.js',
+  './solar/cloud-sync.js',
   './favicon.svg',
   './icon-192.png',
   './site.webmanifest',
